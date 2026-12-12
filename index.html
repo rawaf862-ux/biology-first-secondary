@@ -1412,26 +1412,11 @@ async function assistantAsk(question){
  const q=String(question||'').trim();if(!q)return;
  const input=$('#assistantInput'),submit=$('#assistantSubmit');
  if(submit)submit.disabled=true;if(input)input.disabled=true;
- const relevant=rankAssistantDocs(q).slice(0,5).map(d=>({chapter:d.chapter,lesson:d.code,title:d.title,summary:d.desc,points:d.items}));
- const en=lang==='en';
- const lessonContext=relevant.map((d,i)=>`${i+1}. ${d.chapter} — ${d.lesson}: ${d.title}\n${d.summary}\n${(d.points||[]).join('\n')}`).join('\n\n');
- const prompt=(en
-  ?'You are a patient Biology 1 tutor for a first-year secondary student. Answer in clear English, explain step by step, stay scientifically accurate, and prioritize the supplied course context. If context is insufficient, say so instead of inventing textbook claims.\n\nStudent question: '
-  :'أنت معلّم أحياء 1 لطالب في الصف الأول الثانوي. أجب بالعربية الواضحة وبأسلوب مبسط، واشرح الفكرة خطوة بخطوة، والتزم بالدقة العلمية وقدّم سياق المنهج المرفق على غيره. إذا لم تكفِ المعلومات فاذكر ذلك ولا تخترع معلومة وتنسبها للكتاب.\n\nسؤال الطالب: ')
-  +q+'\n\n'+(en?'Relevant Biology 1 course notes:':'مقتطفات ذات صلة من منهج الأحياء 1:')+'\n'+(lessonContext||(en?'No matching lesson excerpt was found.':'لم يُعثر على مقتطف درس مطابق.'));
- // Open the destination synchronously from the user's click to avoid popup blockers.
- window.open('https://chatgpt.com/','_blank','noopener,noreferrer');
- let copied=false;
- try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(prompt);copied=true;}}catch(e){}
  assistantAddMessage('user',q);
- assistantAddMessage('bot',{
-  title:en?'Your question is ready in ChatGPT':'سؤالك جاهز في ChatGPT',
-  desc:(copied
-   ?(en?'I copied your question and relevant Biology 1 notes. Switch to the new ChatGPT tab and paste (⌘V).':'نسخت سؤالك ومقتطفات الدرس المناسبة. انتقل إلى تبويب ChatGPT الجديد والصق النص (⌘V).')
-   :(en?'Automatic copying was blocked. Copy the prepared prompt below and paste it into ChatGPT:':'المتصفح منع النسخ التلقائي. انسخ النص التالي والصقه في ChatGPT:'))+(!copied?'\n\n'+prompt:''),
-  points:[],source:relevant.map(x=>x.chapter+' · '+x.lesson).join(' | ')||'Biology 1'
- });
- $('#assistantStatus').textContent=en?'CHATGPT · QUESTION PREPARED':'CHATGPT · تم تجهيز السؤال';
+ const answer=assistantAnswer(q);
+ assistantAddMessage('bot',answer);
+ const en=lang==='en';
+ $('#assistantStatus').textContent=en?'BIOLOGY 1 · BOOK REFERENCE':'الأحياء 1 · مرجع المنهج';
  if(submit)submit.disabled=false;if(input)input.disabled=false;if(input)input.focus();
 }
 function updateAssistantLocale(){
@@ -1439,16 +1424,16 @@ function updateAssistantLocale(){
  const text={
   kicker:en?'BIOLOGY 1 / STUDY ASSISTANT':'BIOLOGY 1 / STUDY ASSISTANT',
   title:en?'Ask the course.':'اسأل عن المنهج.',
-  lead:en?'Ask a question. The site prepares a prompt with relevant Biology 1 notes and opens ChatGPT for the answer.':'اكتب سؤالك، وسيجهّز الموقع السؤال مع مقتطفات الدرس المناسبة ويفتح ChatGPT للإجابة.',
+  lead:en?'Ask about Biology 1 and get an answer from the course notes, right here.':'اسأل عن منهج الأحياء 1 واحصل على إجابة من محتوى الدروس هنا مباشرة.',
   panel:en?'Biology study guide':'مساعد مقرر الأحياء',
   panelSub:en?'BIOLOGY 1 · BOOK REFERENCE':'BIOLOGY 1 · مرجع الكتاب',
-  status:en?'CHATGPT · READY':'ChatGPT · جاهز',
+  status:en?'BIOLOGY 1 · BOOK REFERENCE':'الأحياء 1 · مرجع المنهج',
   welcomeTitle:en?'Hello. What are you studying?':'مرحبًا! ماذا تدرس الآن؟',
-  welcome:en?'Ask about a Biology 1 topic. The site will prepare your question and relevant lesson notes for ChatGPT.':'اسأل عن أي موضوع في الأحياء 1، وسيجهّز الموقع سؤالك ومقتطفات الدرس المناسبة لتكمل الإجابة في ChatGPT.',
+  welcome:en?'Ask about a Biology 1 topic. I will look through the lessons and show the relevant explanation here.':'اسأل عن أي موضوع في الأحياء 1، وسأبحث في الدروس وأعرض لك الشرح المناسب هنا.',
   welcomeSource:en?'SOURCE: BIOLOGY 1 · FIRST TERM COURSE NOTES':'المصدر: ملخصات كتاب الأحياء 1 · الفصل الدراسي الأول',
   inputLabel:en?'Type your question':'اكتب سؤالك',
   placeholder:en?'Example: What is the difference between observation and inference?':'مثال: ما الفرق بين الملاحظة والاستنتاج؟',
-  submit:en?'Ask ChatGPT':'اسأل ChatGPT',
+  submit:en?'Ask about Biology':'اسأل عن الأحياء',
   note:en?'Opens ChatGPT in a new tab and copies your question with relevant course notes. Paste it there to receive an answer.':'يفتح ChatGPT في تبويب جديد وينسخ سؤالك مع مقتطفات المنهج المناسبة. الصقها هناك للحصول على الإجابة.'
  };
  const set=(id,val)=>{const el=$('#'+id);if(el)el.textContent=val};
