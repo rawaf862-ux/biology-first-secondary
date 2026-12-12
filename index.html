@@ -1426,10 +1426,18 @@ async function assistantAsk(question){
   $('#assistantStatus').textContent=lang==='en'?'LOCAL AI · RUNNING ON YOUR DEVICE':'ذكاء اصطناعي محلي · يعمل على جهازك';
  }catch(error){
   const local=assistantAnswer(q);
-  const message=error&&error.message==='WEBGPU_UNAVAILABLE'
-   ?(lang==='en'?'This browser or device does not support the local AI engine. Try an up-to-date browser with WebGPU support.':'هذا المتصفح أو الجهاز لا يدعم تشغيل الذكاء الاصطناعي محليًا. جرّب متصفحًا حديثًا يدعم WebGPU.')
-   :(lang==='en'?'The local AI could not start. The course reference below is still available.':'تعذّر تشغيل الذكاء الاصطناعي المحلي. ما زال بإمكانك الاستفادة من مرجع المنهج أدناه.');
-  assistantAddMessage('bot',{title:lang==='en'?'Course reference':'مرجع من المنهج',desc:message+'\n\n'+local.desc,points:local.points||[],source:(lang==='en'?'COURSE NOTES · ':'ملخصات المنهج · ')+(local.source||'Biology 1')});
+  const code=error&&(error.code||error.message)||'UNKNOWN_ERROR';
+  let message;
+  if(code==='WEBGPU_UNAVAILABLE'){
+   message=lang==='en'?'This browser does not expose WebGPU, which this on-device AI model requires.':'هذا المتصفح لا يوفّر WebGPU، وهي تقنية يحتاجها نموذج الذكاء الاصطناعي المحلي.';
+  }else if(String(code).includes('ENGINE_LIBRARY_LOAD_FAILED')){
+   message=lang==='en'?'The AI engine library could not be downloaded. Check the connection and try again.':'تعذّر تنزيل مكتبة تشغيل الذكاء الاصطناعي. تحقق من الاتصال ثم حاول مجددًا.';
+  }else if(String(code).includes('MODEL_START_FAILED')||String(code).includes('GPU')||String(code).includes('memory')||String(code).includes('fetch')){
+   message=lang==='en'?'The AI model could not initialize on this device. It may be a graphics-memory, model-download, or browser compatibility issue.':'لم يتمكن الجهاز من تهيئة نموذج الذكاء الاصطناعي. قد تكون المشكلة في ذاكرة الرسوميات أو تنزيل النموذج أو توافق المتصفح.';
+  }else{
+   message=(lang==='en'?'Local AI error: ':'خطأ تشغيل الذكاء الاصطناعي: ')+String(error&&(error.message||error)||'Unknown error').slice(0,180);
+  }
+  assistantAddMessage('bot',{title:lang==='en'?'Course reference · AI diagnostic':'مرجع المنهج · تشخيص المساعد',desc:message+'\n\n'+local.desc,points:local.points||[],source:(lang==='en'?'COURSE NOTES · ':'ملخصات المنهج · ')+(local.source||'Biology 1')});
   $('#assistantStatus').textContent=lang==='en'?'LOCAL AI UNAVAILABLE · COURSE NOTES':'الذكاء الاصطناعي المحلي غير متاح · ملخصات المنهج';
  }
  if(submit)submit.disabled=false;if(input)input.disabled=false;if(input)input.focus();
@@ -1524,58 +1532,86 @@ let pointerTick=0,pointerTarget=null,pointerEvent=null;window.addEventListener('
 $('#navLinks').innerHTML=chapterNavMarkup(false);renderChapterRail();renderChapters();bindActivities();renderLabList();setSpecimen('euk');renderQuiz();initStory();initAssistant();observe();observeSceneMotion();
 </script>
 
-<script type="module">
-import { CreateMLCEngine } from "https://esm.run/@mlc-ai/web-llm";
-const BIOLOGY_MODEL = "Qwen2.5-1.5B-Instruct-q4f16_1-MLC";
-let biologyEngine = null;
-let biologyEnginePromise = null;
+<script>
+/* Lazy-load the local engine so module and model failures can be diagnosed. */
+(() => {
+  const BIOLOGY_MODEL = "Qwen2.5-1.5B-Instruct-q4f16_1-MLC";
+  let biologyEngine = null;
+  let biologyEnginePromise = null;
+  let engineFactoryPromise = null;
 
-async function getBiologyEngine(onProgress) {
-  if (!("gpu" in navigator)) {
-    const error = new Error("WEBGPU_UNAVAILABLE");
-    throw error;
+  async function loadEngineFactory() {
+    if (!engineFactoryPromise) {
+      engineFactoryPromise = import("https://esm.run/@mlc-ai/web-llm")
+        .then((module) => {
+          if (!module || typeof module.CreateMLCEngine !== "function") {
+            throw new Error("ENGINE_LIBRARY_EXPORT_MISSING");
+          }
+          return module.CreateMLCEngine;
+        })
+        .catch((error) => {
+          engineFactoryPromise = null;
+          const wrapped = new Error("ENGINE_LIBRARY_LOAD_FAILED: " + (error?.message || String(error)));
+          wrapped.code = "ENGINE_LIBRARY_LOAD_FAILED";
+          throw wrapped;
+        });
+    }
+    return engineFactoryPromise;
   }
-  if (biologyEngine) return biologyEngine;
-  if (!biologyEnginePromise) {
-    biologyEnginePromise = CreateMLCEngine(BIOLOGY_MODEL, {
-      initProgressCallback: (report) => {
-        if (typeof onProgress === "function") onProgress(report?.progress || 0);
-      }
-    }).then((engine) => {
-      biologyEngine = engine;
-      return engine;
-    }).catch((error) => {
-      biologyEnginePromise = null;
+
+  async function getBiologyEngine(onProgress) {
+    if (!navigator.gpu) {
+      const error = new Error("WEBGPU_UNAVAILABLE");
+      error.code = "WEBGPU_UNAVAILABLE";
       throw error;
-    });
+    }
+    if (biologyEngine) return biologyEngine;
+    if (!biologyEnginePromise) {
+      biologyEnginePromise = (async () => {
+        const CreateMLCEngine = await loadEngineFactory();
+        return CreateMLCEngine(BIOLOGY_MODEL, {
+          initProgressCallback: (report) => {
+            if (typeof onProgress === "function") onProgress(report?.progress || 0);
+          }
+        });
+      })().then((engine) => {
+        biologyEngine = engine;
+        return engine;
+      }).catch((error) => {
+        biologyEnginePromise = null;
+        const wrapped = new Error(error?.message || String(error));
+        wrapped.code = error?.code || "MODEL_START_FAILED";
+        throw wrapped;
+      });
+    }
+    return biologyEnginePromise;
   }
-  return biologyEnginePromise;
-}
 
-window.askLocalBiologyAI = async function(question, lessons, language, onProgress) {
-  const engine = await getBiologyEngine(onProgress);
-  const lessonContext = (lessons || []).map((item) => [
-    "الفصل: " + (item.chapter || ""),
-    "الدرس: " + (item.lesson || ""),
-    "العنوان: " + (item.title || ""),
-    "الملخص: " + (item.summary || ""),
-    "نقاط الدرس: " + (item.points || []).join("؛ ")
-  ].join("\n")).join("\n\n").slice(0, 9000);
+  window.askLocalBiologyAI = async function(question, lessons, language, onProgress) {
+    const engine = await getBiologyEngine(onProgress);
+    const lessonContext = (lessons || []).map((item) => [
+      "الفصل: " + (item.chapter || ""),
+      "الدرس: " + (item.lesson || ""),
+      "العنوان: " + (item.title || ""),
+      "الملخص: " + (item.summary || ""),
+      "نقاط الدرس: " + (item.points || []).join("؛ ")
+    ].join("\n")).join("\n\n").slice(0, 9000);
 
-  const systemPrompt = language === "en"
-    ? "You are a careful Biology 1 tutor for first-year secondary students. Answer clearly and briefly. Use the supplied course notes first. Never invent textbook citations. If the notes do not contain the answer, say so and distinguish general scientific knowledge from the course notes. Use age-appropriate language."
-    : "أنت معلم أحياء 1 مساعد لطلاب الصف الأول الثانوي. أجب بالعربية الواضحة والمبسطة وباختصار مفيد. اعتمد أولًا على مقتطفات المنهج المرفقة. لا تخترع معلومات ولا تدّعِ وجود مرجع في الكتاب غير موجود في السياق. إذا لم تتضمن المقتطفات الإجابة، وضّح ذلك، ويمكنك تقديم معلومة علمية عامة مع تمييزها عن محتوى المنهج. اجعل الشرح مناسبًا للمرحلة الثانوية.";
+    const systemPrompt = language === "en"
+      ? "You are a careful Biology 1 tutor for first-year secondary students. Answer clearly and briefly. Use the supplied course notes first. Never invent textbook citations. If the notes do not contain the answer, say so and distinguish general scientific knowledge from the course notes. Use age-appropriate language."
+      : "أنت معلم أحياء 1 مساعد لطلاب الصف الأول الثانوي. أجب بالعربية الواضحة والمبسطة وباختصار مفيد. اعتمد أولًا على مقتطفات المنهج المرفقة. لا تخترع معلومات ولا تدّعِ وجود مرجع في الكتاب غير موجود في السياق. إذا لم تتضمن المقتطفات الإجابة، وضّح ذلك، ويمكنك تقديم معلومة علمية عامة مع تمييزها عن محتوى المنهج. اجعل الشرح مناسبًا للمرحلة الثانوية.";
 
-  const result = await engine.chat.completions.create({
-    messages: [
-      { role: "system", content: systemPrompt + "\n\nمقتطفات المنهج:\n" + lessonContext },
-      { role: "user", content: question }
-    ],
-    temperature: 0.25,
-    max_tokens: 520
-  });
-  return result?.choices?.[0]?.message?.content || "";
-};
+    const result = await engine.chat.completions.create({
+      messages: [
+        { role: "system", content: systemPrompt + "\n\nمقتطفات المنهج:\n" + lessonContext },
+        { role: "user", content: question }
+      ],
+      temperature: 0.25,
+      max_tokens: 520
+    });
+    return result?.choices?.[0]?.message?.content || "";
+  };
+})();
 </script>
 
 </body></html>
