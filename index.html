@@ -514,6 +514,7 @@ body.dark .chapter-activities .interaction{background:rgba(255,255,255,.05);bord
 .assistant-brand small{display:block;margin-top:3px;font:700 8px ui-monospace,monospace;letter-spacing:.15em;color:#9195a5;direction:ltr;text-align:right}
 .assistant-source-tag{border:1px solid rgba(112,111,178,.18);border-radius:999px;padding:7px 11px;color:#7775b5;font-size:10px;white-space:nowrap;background:rgba(241,240,250,.68)}
 .assistant-messages{display:flex;flex-direction:column;gap:14px;padding:24px 24px 16px;min-height:210px;max-height:420px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c9c7df transparent}
+.assistant-typing-bubble{display:flex;align-items:center;gap:12px;min-height:48px;color:#777b91;font-size:11px}.assistant-typing-dots{display:inline-flex;align-items:center;gap:4px}.assistant-typing-dots i{width:5px;height:5px;border-radius:50%;background:#8985c5;animation:assistantDot 1s ease-in-out infinite}.assistant-typing-dots i:nth-child(2){animation-delay:.15s}.assistant-typing-dots i:nth-child(3){animation-delay:.3s}.assistant-bot:not(.assistant-typing){animation:assistantReveal .38s cubic-bezier(.2,.75,.25,1) both}@keyframes assistantDot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}@keyframes assistantReveal{from{opacity:0;transform:translateY(9px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
 .assistant-message{display:flex;align-items:flex-start;gap:10px;max-width:100%;min-width:0}
 .assistant-bot{align-self:stretch}
 .assistant-user{align-self:flex-start;flex-direction:row-reverse;margin-inline-start:auto;max-width:min(78%,680px)}
@@ -1437,15 +1438,29 @@ function assistantAnswer(question){
   :(desc||'هذا الموضوع وارد ضمن مرجع الأحياء 1.');
  return {title,desc:opening+explanation,points,source:`${best.chapter} · ${en?'Lesson':'الدرس'} ${best.code}`};
 }
+function assistantShowTyping(){
+ const host=$('#assistantMessages');if(!host)return null;
+ const row=document.createElement('div');row.className='assistant-message assistant-bot assistant-typing';
+ const avatar=document.createElement('div');avatar.className='assistant-avatar';avatar.textContent='B';
+ const bubble=document.createElement('div');bubble.className='assistant-bubble assistant-typing-bubble';
+ const label=document.createElement('span');label.textContent=lang==='en'?'Preparing an explanation':'أرتّب لك الإجابة';
+ const dots=document.createElement('span');dots.className='assistant-typing-dots';dots.innerHTML='<i></i><i></i><i></i>';
+ bubble.append(label,dots);row.append(avatar,bubble);host.appendChild(row);host.scrollTop=host.scrollHeight;
+ return row;
+}
 async function assistantAsk(question){
  const q=String(question||'').trim();if(!q)return;
- const input=$('#assistantInput'),submit=$('#assistantSubmit');
+ const input=$('#assistantInput'),submit=$('#assistantSubmit'),status=$('#assistantStatus');
  if(submit)submit.disabled=true;if(input)input.disabled=true;
  assistantAddMessage('user',q);
+ if(status)status.textContent=lang==='en'?'THINKING THROUGH THE COURSE…':'أراجع محتوى المنهج…';
+ const typing=assistantShowTyping();
+ await new Promise(resolve=>setTimeout(resolve,650));
  const answer=assistantAnswer(q);
+ if(typing)typing.remove();
  assistantAddMessage('bot',answer);
  const en=lang==='en';
- $('#assistantStatus').textContent=en?'BIOLOGY 1 · BOOK REFERENCE':'الأحياء 1 · مرجع المنهج';
+ if(status)status.textContent=en?'BIOLOGY 1 · BOOK REFERENCE':'الأحياء 1 · مرجع المنهج';
  if(submit)submit.disabled=false;if(input)input.disabled=false;if(input)input.focus();
 }
 function updateAssistantLocale(){
