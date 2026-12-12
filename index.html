@@ -1324,28 +1324,36 @@ function assistantDocs(){
  return docs;
 }
 const BOOK_ASSISTANT_DOCS=assistantDocs();
+const ASSISTANT_SYNONYMS={
+ 'جرثومه':['بكتيريا','بكتيري'], 'جراثيم':['بكتيريا','بكتيري'], 'ميكروب':['بكتيريا','فيروس','مخلوق دقيق'],
+ 'الميكروبات':['بكتيريا','فيروس','مخلوقات دقيقة'], 'فايروس':['فيروس','فيروسات'], 'الفايروس':['فيروس','فيروسات'],
+ 'خلية':['خلايا','خلوي'], 'خلايا':['خلية','خلوي'], 'تصنيف':['ممالك','مجالات','تصنيف حديث'],
+ 'مملكه':['ممالك','الممالك الست'], 'ممالك':['الممالك الست','تصنيف الممالك'],
+ 'تغذيه':['التغذية','ذاتية','غير ذاتية'], 'تكاثر':['التكاثر','الانشطار الثنائي','الأبواغ'],
+ 'تنفس':['الطاقة','التنفس الخلوي'], 'وراثه':['DNA','المادة الوراثية']
+};
 function rankAssistantDocs(query){
- const terms=assistantTokens(query);if(!terms.length)return [];
+ const raw=assistantTokens(query);
+ const terms=new Set(raw);
+ raw.forEach(t=>(ASSISTANT_SYNONYMS[t]||[]).forEach(x=>assistantTokens(x).forEach(y=>terms.add(y))));
  const qn=assistantNormalize(query);
  return BOOK_ASSISTANT_DOCS.map(doc=>{
   const title=assistantNormalize(doc.title+' '+doc.enTitle+' '+doc.code);
-  const unitTitle=assistantNormalize(doc.unitTitle);
   const alias=assistantNormalize(doc.alias);
   const desc=assistantNormalize(doc.desc+' '+doc.enDesc);
   const items=assistantNormalize([...(doc.items||[]),...(doc.enItems||[])].join(' '));
-  let score=0;
-  if(title && qn.includes(title))score+=10;
-  if(title && title.includes(qn) && qn.length>3)score+=8;
+  const all=title+' '+alias+' '+desc+' '+items;
+  let score=0,matched=0;
   for(const t of terms){
-   if(title.includes(t))score+=5;
-   else if(alias.includes(t))score+=3.2;
-   else if(unitTitle.includes(t))score+=2.4;
-   else if(desc.includes(t))score+=2.1;
-   else if(items.includes(t))score+=1.7;
+   if(title.includes(t)){score+=6;matched++}
+   else if(alias.includes(t)){score+=5;matched++}
+   else if(desc.includes(t)){score+=2.8;matched++}
+   else if(items.includes(t)){score+=2.1;matched++}
   }
-  if(doc.code && qn.includes(assistantNormalize(doc.code)))score+=7;
-  return {...doc,score};
- }).filter(d=>d.score>=1.7).sort((a,b)=>b.score-a.score);
+  if(doc.code&&qn.includes(assistantNormalize(doc.code)))score+=9;
+  if(qn.length>3&&title.includes(qn))score+=10;
+  return {...doc,score,matched,coverage:terms.size?matched/terms.size:0};
+ }).filter(d=>d.score>=2.1).sort((a,b)=>b.score-a.score||b.coverage-a.coverage);
 }
 function assistantAddMessage(role, payload){
  const host=$('#assistantMessages');if(!host)return;
@@ -1372,41 +1380,62 @@ function assistantChapterNumber(question){
 }
 function assistantAnswer(question){
  const en=lang==='en';
- const normalizedQuestion=assistantNormalize(question);
+ const q=assistantNormalize(question);
  const chapterNo=assistantChapterNumber(question);
- const wantsSummary=/(لخص|ملخص|ملخصه|ملخصا|اشرح الفصل|شرح الفصل|محتوى الفصل|راجع الفصل|summary|summarize|chapter overview)/.test(normalizedQuestion);
+ const wantsSummary=/(لخص|ملخص|ملخصه|ملخصا|اشرح الفصل|شرح الفصل|محتوى الفصل|راجع الفصل|summary|summarize|chapter overview)/.test(q);
  const chapterIds={1:'life',2:'classification',3:'viruses',4:'protists',5:'fungi',6:'animals',7:'worms',8:'arthropods'};
- if(chapterNo && wantsSummary){
+ if(chapterNo&&wantsSummary){
   const docs=BOOK_ASSISTANT_DOCS.filter(d=>d.unitId===chapterIds[chapterNo]);
   if(docs.length){
    const title=docs[0].chapter;
    const points=docs.map(d=>`${en&&d.enTitle?d.enTitle:d.title}: ${en&&d.enDesc?d.enDesc:d.desc}`);
-   const extra=chapterNo===2? (en?'The Six Kingdoms appear as a supporting reference in the Student References section, not as a separate chapter or lesson.':'تصنيف الممالك الست ورد ضمن مرجعيات الطالب، وليس فصلًا أو درسًا مستقلًا في الفهرس الرسمي.') : '';
-   if(extra)points.push(extra);
-   return {title:en?`Chapter ${chapterNo} summary`:`ملخص ${title}`,desc:en?'This overview follows the chapter sequence and lesson summaries embedded from Biology 1.':'هذا ملخص مرتب بحسب دروس الفصل وملخصات كتاب أحياء 1 المضمّنة في الموقع.',points,source:en?`${title} · ${docs.map(d=>d.code).join(' · ')}`:`${title} · ${docs.map(d=>d.code).join(' · ')}`};
+   if(chapterNo===2)points.push(en?'The six kingdoms are a supporting reference, not a separate official chapter.':'الممالك الست مرجع مساعد ضمن مرجعيات الطالب، وليست فصلًا مستقلًا في الفهرس.');
+   return {title:en?`Chapter ${chapterNo} · study summary`:`ملخص ${title}`,desc:en?'A structured overview of the lessons in this chapter.':'هذه خلاصة مرتبة لأفكار دروس الفصل، وليست نقلًا حرفيًا للنص.',points,source:docs.map(d=>d.code).join(' · ')};
   }
  }
  const ranked=rankAssistantDocs(question);
- const comparisonAsked=/(الفرق بين|قارن|مقارنة بين|ما الفرق|compare|difference between)/.test(normalizedQuestion);
+ const compare=/(الفرق|قارن|مقارنه|مقارنة|يتشابه|يختلف|compare|difference|similarit)/.test(q);
  if(!ranked.length){
-  return {title:en?'I could not find this in the course notes.':'لم أجد إجابة موثقة في ملخصات المنهج المدمجة.',desc:en?'Try a lesson title, lesson number, or a scientific term from Biology 1.':'جرّب كتابة عنوان الدرس أو رقمه أو مصطلح علمي من كتاب الأحياء 1. لا أضيف إجابات من خارج محتوى المقرر المضمّن.',points:[],source:en?'SOURCE LIMIT · BIOLOGY 1 COURSE NOTES':'حدود المصدر · ملخصات مقرر أحياء 1'};
+  return {title:en?'Let us narrow down the question':'خلّنا نحدد الموضوع أكثر',desc:en?'I could not match the wording to a Biology 1 lesson. Try naming the organism, process, or chapter.':'ما قدرت أربط صياغة السؤال بدرس محدد في المرجع. جرّب ذكر اسم المخلوق أو العملية أو رقم الفصل.',points:[],source:en?'Biology 1 reference':'مرجع الأحياء 1'};
  }
- const best=ranked[0];
- if(comparisonAsked){
-  const pair=[best,...ranked.filter(d=>d.unitId===best.unitId&&d.code!==best.code&&d.score>=Math.max(2,best.score*.42))].slice(0,2);
-  if(pair.length===2){
-   const points=pair.map(d=>{const t=(en&&d.enTitle)?d.enTitle:d.title;const desc=(en&&d.enDesc)?d.enDesc:d.desc;const items=(en&&d.enItems.length?d.enItems:d.items);return `${t}: ${desc} ${(items||[]).slice(0,2).join(' ')}`});
-   return {title:en?'Comparison from the textbook':'مقارنة من المنهج',desc:en?'These topics appear in the same chapter. Compare their lesson summaries below.':'وجدت موضوعين مرتبطين في الفصل نفسه. هذه خلاصة كل موضوع مع نقاط المقارنة:',points,source:`${best.chapter} · ${pair.map(d=>d.code).join(' / ')}`};
+ if(compare){
+  const terms=assistantTokens(question);
+  const candidates=ranked.filter(d=>d.coverage>=0.12).slice(0,6);
+  let pair=null,bestPairScore=-1;
+  for(let i=0;i<candidates.length;i++)for(let j=i+1;j<candidates.length;j++){
+   const a=candidates[i],b=candidates[j];
+   const distinct=a.unitId!==b.unitId||a.code!==b.code;
+   if(!distinct)continue;
+   const score=a.score+b.score+(a.unitId!==b.unitId?2:0);
+   if(score>bestPairScore){bestPairScore=score;pair=[a,b]}
+  }
+  if(pair){
+   const points=pair.map(d=>{
+    const t=en&&d.enTitle?d.enTitle:d.title;
+    const desc=en&&d.enDesc?d.enDesc:d.desc;
+    const facts=(en&&d.enItems.length?d.enItems:d.items).slice(0,3);
+    return `${t}: ${desc} ${facts.join(' ')}`;
+   });
+   return {title:en?'Compare the two topics':'المقارنة من مرجع المنهج',desc:en?'Here are the closest matching lesson topics and their key differences.':'جمعت لك أقرب موضوعين لسؤالك، ثم أبرزت صفات كل واحد منهما للمقارنة.',points,source:pair.map(d=>d.code).join(' / ')};
   }
  }
- const queryTerms=assistantTokens(question);
- const sourceItems=(en&&best.enItems.length?best.enItems:best.items);
- const scoredItems=sourceItems.map((text,i)=>{const n=assistantNormalize(text);let score=0;queryTerms.forEach(t=>{if(n.includes(t))score+=1});return {text,score,i}}).sort((a,b)=>b.score-a.score||a.i-b.i);
- let points=scoredItems.filter(x=>x.score>0).slice(0,5).map(x=>x.text);
- if(points.length===0)points=sourceItems.slice(0,Math.min(3,sourceItems.length));
- const title=(en&&best.enTitle)?best.enTitle:best.title;
- const desc=(en&&best.enDesc)?best.enDesc:best.desc;
- return {title,desc,points,source:`${best.chapter} · ${en?'Lesson':'الدرس'} ${best.code}`};
+ const best=ranked[0];
+ const items=en&&best.enItems.length?best.enItems:best.items;
+ const terms=assistantTokens(question);
+ const selected=items.map((text,i)=>{
+  const n=assistantNormalize(text);let score=0;
+  terms.forEach(t=>{if(n.includes(t))score++});
+  return {text,score,i};
+ }).sort((a,b)=>b.score-a.score||a.i-b.i);
+ let points=selected.filter(x=>x.score>0).slice(0,4).map(x=>x.text);
+ if(!points.length)points=items.slice(0,3);
+ const title=en&&best.enTitle?best.enTitle:best.title;
+ const desc=en&&best.enDesc?best.enDesc:best.desc;
+ const opening=en?'In simple terms: ':'ببساطة: ';
+ const explanation=en
+  ?(desc||'This topic is covered in the Biology 1 reference.')
+  :(desc||'هذا الموضوع وارد ضمن مرجع الأحياء 1.');
+ return {title,desc:opening+explanation,points,source:`${best.chapter} · ${en?'Lesson':'الدرس'} ${best.code}`};
 }
 async function assistantAsk(question){
  const q=String(question||'').trim();if(!q)return;
