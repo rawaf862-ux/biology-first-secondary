@@ -1315,7 +1315,7 @@ function renderLabList(filter=''){
  const groups=['all','cells','protists','fungi','plants','animals','worms','arthropods'];
  $('#sampleFilters').innerHTML=groups.map(g=>`<button class="sample-filter ${activeGroup===g?'active':''}" data-filter-group="${g}">${groupNames[g]}</button>`).join('');
  document.querySelectorAll('[data-filter-group]').forEach(b=>b.onclick=()=>{activeGroup=b.dataset.filterGroup;renderLabList($('#specimenSearch').value)});
- let filtered=SPECIMENS.filter(s=>s.photo&&(activeGroup==='all'||s.group===activeGroup)&&(s[lang]||s.ar).title.toLowerCase().includes(filter.toLowerCase()));
+ let filtered=SPECIMENS.filter(s=>(activeGroup==='all'||s.group===activeGroup)&&(s[lang]||s.ar).title.toLowerCase().includes(filter.toLowerCase()));
  $('#specimenList').innerHTML=filtered.map(s=>`<button class="specimen-item ${s.id===activeSpecimen?'active':''}" data-specimen="${s.id}"><span>${esc((s[lang]||s.ar).title)}</span><small>${groupNames[s.group]||s.group.toUpperCase()}</small></button>`).join('')||`<p class="small">${en?'No matching specimen.':'لا توجد عينة مطابقة.'}</p>`;
  document.querySelectorAll('[data-specimen]').forEach(b=>b.onclick=()=>setSpecimen(b.dataset.specimen));
 }
