@@ -1415,30 +1415,24 @@ async function assistantAsk(question){
  if(submit)submit.disabled=true;if(input)input.disabled=true;
  const relevant=rankAssistantDocs(q).slice(0,5).map(d=>({chapter:d.chapter,lesson:d.code,title:d.title,summary:d.desc,points:d.items}));
  try{
-  if(!window.askLocalBiologyAI)throw new Error('LOCAL_AI_NOT_READY');
-  $('#assistantStatus').textContent=lang==='en'?'PREPARING ON-DEVICE AI…':'يجهّز الذكاء الاصطناعي على جهازك…';
-  const answer=await window.askLocalBiologyAI(q,relevant,lang,(progress)=>{
-   const pct=Math.max(0,Math.min(100,Math.round((progress||0)*100)));
-   $('#assistantStatus').textContent=lang==='en'?('DOWNLOADING AI MODEL · '+pct+'%'):('تحميل نموذج الذكاء الاصطناعي · '+pct+'٪');
-  });
-  if(!answer||!String(answer).trim())throw new Error('EMPTY_LOCAL_AI_RESPONSE');
-  assistantAddMessage('bot',{title:lang==='en'?'On-device AI study assistant':'إجابة مساعد الأحياء الذكي',desc:String(answer).trim(),points:[],source:relevant.map(x=>`${x.chapter} · ${x.lesson}`).join('  |  ')});
-  $('#assistantStatus').textContent=lang==='en'?'LOCAL AI · RUNNING ON YOUR DEVICE':'ذكاء اصطناعي محلي · يعمل على جهازك';
+  const endpoint=window.BIOLOGY_AI_ENDPOINT||'';
+  if(!endpoint)throw new Error('AI_ENDPOINT_NOT_CONFIGURED');
+  $('#assistantStatus').textContent=lang==='en'?'CONNECTING TO BIOLOGY AI…':'يتصل بمساعد الأحياء الذكي…';
+  const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,lessons:relevant,language:lang})});
+  const payload=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(payload.error||('HTTP_'+response.status));
+  const answer=String(payload.answer||'').trim();
+  if(!answer)throw new Error('EMPTY_AI_RESPONSE');
+  assistantAddMessage('bot',{title:lang==='en'?'Biology AI study assistant':'إجابة مساعد الأحياء الذكي',desc:answer,points:[],source:relevant.map(x=>`${x.chapter} · ${x.lesson}`).join('  |  ')});
+  $('#assistantStatus').textContent=lang==='en'?'CLOUD AI · CONNECTED':'ذكاء اصطناعي سحابي · متصل';
  }catch(error){
   const local=assistantAnswer(q);
-  const code=error&&(error.code||error.message)||'UNKNOWN_ERROR';
-  let message;
-  if(code==='WEBGPU_UNAVAILABLE'){
-   message=lang==='en'?'This browser does not expose WebGPU, which this on-device AI model requires.':'هذا المتصفح لا يوفّر WebGPU، وهي تقنية يحتاجها نموذج الذكاء الاصطناعي المحلي.';
-  }else if(String(code).includes('ENGINE_LIBRARY_LOAD_FAILED')){
-   message=lang==='en'?'The AI engine library could not be downloaded. Check the connection and try again.':'تعذّر تنزيل مكتبة تشغيل الذكاء الاصطناعي. تحقق من الاتصال ثم حاول مجددًا.';
-  }else if(String(code).includes('MODEL_START_FAILED')||String(code).includes('GPU')||String(code).includes('memory')||String(code).includes('fetch')){
-   message=lang==='en'?'The AI model could not initialize on this device. It may be a graphics-memory, model-download, or browser compatibility issue.':'لم يتمكن الجهاز من تهيئة نموذج الذكاء الاصطناعي. قد تكون المشكلة في ذاكرة الرسوميات أو تنزيل النموذج أو توافق المتصفح.';
-  }else{
-   message=(lang==='en'?'Local AI error: ':'خطأ تشغيل الذكاء الاصطناعي: ')+String(error&&(error.message||error)||'Unknown error').slice(0,180);
-  }
-  assistantAddMessage('bot',{title:lang==='en'?'Course reference · AI diagnostic':'مرجع المنهج · تشخيص المساعد',desc:message+'\n\n'+local.desc,points:local.points||[],source:(lang==='en'?'COURSE NOTES · ':'ملخصات المنهج · ')+(local.source||'Biology 1')});
-  $('#assistantStatus').textContent=lang==='en'?'LOCAL AI UNAVAILABLE · COURSE NOTES':'الذكاء الاصطناعي المحلي غير متاح · ملخصات المنهج';
+  const code=String(error?.message||error||'UNKNOWN_ERROR');
+  const message=code==='AI_ENDPOINT_NOT_CONFIGURED'
+   ?(lang==='en'?'The secure AI service is being prepared. Course notes are available meanwhile.':'يجري تجهيز الاتصال الآمن بالذكاء الاصطناعي. يمكنك الاستفادة من مرجع المنهج مؤقتًا.')
+   :(lang==='en'?'The AI service is temporarily unavailable. Course notes are shown instead.':'خدمة الذكاء الاصطناعي غير متاحة مؤقتًا. أُظهر لك مرجع المنهج بدلًا منها.');
+  assistantAddMessage('bot',{title:lang==='en'?'Course reference':'مرجع المنهج',desc:message+'\n\n'+local.desc,points:local.points||[],source:(lang==='en'?'COURSE NOTES · ':'ملخصات المنهج · ')+(local.source||'Biology 1')});
+  $('#assistantStatus').textContent=lang==='en'?'AI SERVICE · COURSE NOTES FALLBACK':'خدمة الذكاء الاصطناعي · مرجع المنهج احتياطيًا';
  }
  if(submit)submit.disabled=false;if(input)input.disabled=false;if(input)input.focus();
 }
@@ -1450,7 +1444,7 @@ function updateAssistantLocale(){
   lead:en?'Ask about a lesson or scientific term. The assistant searches the Biology 1 course notes and shows the lesson reference.':'اكتب سؤالك عن أي درس أو مصطلح علمي، وسيبحث المساعد في ملخصات كتاب الأحياء 1 ويعرض لك مرجع الدرس.',
   panel:en?'Biology study guide':'مساعد مقرر الأحياء',
   panelSub:en?'BIOLOGY 1 · BOOK REFERENCE':'BIOLOGY 1 · مرجع الكتاب',
-  status:en?'LOCAL AI · READY TO LOAD':'ذكاء اصطناعي محلي · جاهز للتحميل',
+  status:en?'CLOUD AI · READY':'ذكاء اصطناعي سحابي · جاهز',
   welcomeTitle:en?'Hello. What are you studying?':'مرحبًا! ماذا تدرس الآن؟',
   welcome:en?'Ask about a concept, lesson, or chapter. Answers are retrieved from the Biology 1 course summaries embedded in this website.':'اسأل عن مفهوم أو درس أو فصل، وسأبحث في ملخصات كتاب الأحياء 1 المضمّنة في الموقع وأعرض لك موضع المعلومة.',
   welcomeSource:en?'SOURCE: BIOLOGY 1 · FIRST TERM COURSE NOTES':'المصدر: ملخصات كتاب الأحياء 1 · الفصل الدراسي الأول',
