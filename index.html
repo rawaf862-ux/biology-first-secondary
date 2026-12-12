@@ -915,13 +915,7 @@ body.dark .taxonomy-atlas{background:linear-gradient(135deg,#282630,#222b39 55%,
 .domain-card span{font-size:11px;padding:6px 8px;border-radius:7px;background:#eee9e5;color:#35313a}
 .domain-card.bact{border-top:4px solid #7b9ca7}.domain-card.arch{border-top:4px solid #c49a71}.domain-card.euk{border-top:4px solid #8d83bd}
 .taxonomy-note{margin-top:10px}
-.specimen-photo-frame{width:min(92%,600px);margin:0;position:relative;z-index:2;border:1px solid #ffffff72;border-radius:18px;overflow:hidden;background:#111827;box-shadow:0 24px 55px #07132c88}
-.specimen-photo{display:block;width:100%;height:360px;object-fit:contain;background:#101725}
-.specimen-photo-frame figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 13px;background:#111a2b;color:#dbe4ff;font-size:9px}
-.specimen-photo-frame figcaption span{color:#aebeff;letter-spacing:.12em;white-space:nowrap}
-.specimen-photo-frame figcaption a{color:#dbe4ff;text-decoration:underline;text-underline-offset:3px;text-align:left}
-.specimen-art:has(.specimen-photo-frame){width:100%;display:grid;place-items:center;animation:none}
-@media(max-width:760px){.taxonomy-history,.taxonomy-domain-grid{grid-template-columns:1fr}.taxonomy-hierarchy{grid-template-columns:1fr}.taxonomy-levels{grid-template-columns:repeat(2,minmax(0,1fr))}.specimen-photo{height:280px}.specimen-photo-frame figcaption{align-items:flex-start;flex-direction:column}}
+@media(max-width:760px){.taxonomy-history,.taxonomy-domain-grid{grid-template-columns:1fr}.taxonomy-hierarchy{grid-template-columns:1fr}.taxonomy-levels{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -1032,9 +1026,9 @@ body.dark .taxonomy-atlas{background:linear-gradient(135deg,#282630,#222b39 55%,
 <section class="lab-section" id="lab"><div class="wrap">
  <div class="lab-top reveal"><div><div class="lab-kicker">THE MICROSCOPY STUDIO / 01</div><h2>اقترب أكثر.</h2></div><p>اختر عينة من مكتبة الكائنات، كبّرها، ثم استكشف الملاحظات العلمية المرتبطة بها. المختبر يجمع النماذج في مساحة واحدة.</p></div>
  <div class="lab-layout reveal">
-  <aside class="lab-library"><h3>مكتبة العينات <small style="color:#9caedc;font-weight:400">/ 06</small></h3><input id="specimenSearch" class="specimen-search" placeholder="ابحث عن عينة…"><div class="sample-filters" id="sampleFilters"></div><div class="specimen-list" id="specimenList"></div></aside>
+  <aside class="lab-library"><h3>مكتبة العينات <small style="color:#9caedc;font-weight:400">/ 33</small></h3><input id="specimenSearch" class="specimen-search" placeholder="ابحث عن عينة…"><div class="sample-filters" id="sampleFilters"></div><div class="specimen-list" id="specimenList"></div></aside>
   <div class="lab-stage"><div class="stage-label">LIVE SPECIMEN / <span id="sampleCode">EUK-01</span></div><div class="specimen-art" id="specimenArt"></div><div class="scan-line" aria-hidden="true"></div><div class="specimen-tooltip" id="specimenTip"></div><div class="mag-controls"><button id="zoomOut" aria-label="تصغير">−</button><span id="zoomValue">1.0×</span><button id="zoomIn" aria-label="تكبير">+</button><input id="zoomRange" type="range" min="1" max="3.5" step=".1" value="1" style="width:90px;accent-color:#aabaff"></div></div>
-  <aside class="lab-info"><div><div class="lab-kicker">SPECIMEN NOTES</div><h3 class="info-title" id="sampleTitle">خلية حقيقية النوى</h3><p id="sampleDesc"></p><ul class="fact-list" id="sampleFacts"></ul></div><div><h3>نقاط الاستكشاف</h3><p>اختر عينة حقيقية من القائمة، ثم استخدم التكبير وسجل الملاحظات للتعرّف عليها.</p><div class="hotspots" id="hotspots"></div><div class="result-note" id="hotspotInfo" style="margin-top:12px">اختر أحد الأجزاء لعرض تعريفه.</div></div></aside>
+  <aside class="lab-info"><div><div class="lab-kicker">SPECIMEN NOTES</div><h3 class="info-title" id="sampleTitle">خلية حقيقية النوى</h3><p id="sampleDesc"></p><ul class="fact-list" id="sampleFacts"></ul></div><div><h3>نقاط الاستكشاف</h3><p>اختر جزءًا من النموذج لمعرفة اسمه ووظيفته.</p><div class="hotspots" id="hotspots"></div><div class="result-note" id="hotspotInfo" style="margin-top:12px">اختر أحد الأجزاء لعرض تعريفه.</div></div></aside>
  </div>
 </div></section>
 
@@ -1327,8 +1321,6 @@ function renderLabList(filter=''){
 }
 
 function sampleSvg(spec,parts=[]){
- if(spec.photo){const d=spec[lang]||spec.ar;return `<figure class="specimen-photo-frame"><img class="specimen-photo" src="${esc(spec.photo)}" alt="${esc(d.title)} تحت المجهر" loading="lazy" decoding="async"><figcaption><span>${lang==='en'?'REAL MICROGRAPH':'صورة مجهرية حقيقية'}</span><a href="${esc(spec.photoSource)}" target="_blank" rel="noopener noreferrer">${esc(spec.photoCredit)}</a></figcaption></figure>`;}
-
  let kind=spec.kind,group=spec.group,color=group==='protists'?'#9d8be8':group==='fungi'?'#eaa181':group==='arthropods'?'#9bb6f5':group==='worms'?'#e8a28b':'#93b7ef';
  let inner='';
  if(spec.id==='euk'||spec.id==='moss'){
