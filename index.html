@@ -1601,14 +1601,33 @@ $('#navLinks').innerHTML=chapterNavMarkup(false);renderChapterRail();renderChapt
       ? "You are a careful Biology 1 tutor for first-year secondary students. Answer clearly and briefly. Use the supplied course notes first. Never invent textbook citations. If the notes do not contain the answer, say so and distinguish general scientific knowledge from the course notes. Use age-appropriate language."
       : "أنت معلم أحياء 1 مساعد لطلاب الصف الأول الثانوي. أجب بالعربية الواضحة والمبسطة وباختصار مفيد. اعتمد أولًا على مقتطفات المنهج المرفقة. لا تخترع معلومات ولا تدّعِ وجود مرجع في الكتاب غير موجود في السياق. إذا لم تتضمن المقتطفات الإجابة، وضّح ذلك، ويمكنك تقديم معلومة علمية عامة مع تمييزها عن محتوى المنهج. اجعل الشرح مناسبًا للمرحلة الثانوية.";
 
-    const result = await engine.chat.completions.create({
-      messages: [
-        { role: "system", content: systemPrompt + "\n\nمقتطفات المنهج:\n" + lessonContext },
-        { role: "user", content: question }
-      ],
+    const messages = [
+      { role: "system", content: systemPrompt + "\n\nمقتطفات المنهج:\n" + lessonContext },
+      { role: "user", content: question }
+    ];
+    const request = () => biologyEngine.chat.completions.create({
+      messages,
       temperature: 0.25,
       max_tokens: 520
     });
+    let result;
+    try {
+      result = await request();
+    } catch (error) {
+      const detail = String(error?.message || error || "");
+      if (!/already been disposed|disposed/i.test(detail)) throw error;
+
+      // A disposed WebGPU context cannot be reused. Drop the cached engine
+      // references and initialize a fresh engine once, then retry the request.
+      biologyEngine = null;
+      biologyEnginePromise = null;
+      const freshEngine = await getBiologyEngine(onProgress);
+      result = await freshEngine.chat.completions.create({
+        messages,
+        temperature: 0.25,
+        max_tokens: 520
+      });
+    }
     return result?.choices?.[0]?.message?.content || "";
   };
 })();
