@@ -1560,7 +1560,7 @@ window.askLocalBiologyAI = async function(question, lessons, language, onProgres
     "العنوان: " + (item.title || ""),
     "الملخص: " + (item.summary || ""),
     "نقاط الدرس: " + (item.points || []).join("؛ ")
-  ].join("\\n")).join("\\n\\n").slice(0, 9000);
+  ].join("\n")).join("\n\n").slice(0, 9000);
 
   const systemPrompt = language === "en"
     ? "You are a careful Biology 1 tutor for first-year secondary students. Answer clearly and briefly. Use the supplied course notes first. Never invent textbook citations. If the notes do not contain the answer, say so and distinguish general scientific knowledge from the course notes. Use age-appropriate language."
@@ -1568,7 +1568,7 @@ window.askLocalBiologyAI = async function(question, lessons, language, onProgres
 
   const result = await engine.chat.completions.create({
     messages: [
-      { role: "system", content: systemPrompt + "\\n\\nمقتطفات المنهج:\\n" + lessonContext },
+      { role: "system", content: systemPrompt + "\n\nمقتطفات المنهج:\n" + lessonContext },
       { role: "user", content: question }
     ],
     temperature: 0.25,
