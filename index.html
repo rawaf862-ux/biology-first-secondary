@@ -1413,19 +1413,24 @@ async function assistantAsk(question){
  const input=$('#assistantInput'),submit=$('#assistantSubmit');
  assistantAddMessage('user',q);
  if(submit)submit.disabled=true;if(input)input.disabled=true;
- $('#assistantStatus').textContent=lang==='en'?'CONNECTING TO AI…':'يتصل بالمساعد الذكي…';
  const relevant=rankAssistantDocs(q).slice(0,5).map(d=>({chapter:d.chapter,lesson:d.code,title:d.title,summary:d.desc,points:d.items}));
  try{
-  const response=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,language:lang,context:relevant})});
-  if(!response.ok)throw new Error('AI endpoint unavailable');
-  const payload=await response.json();
-  if(!payload||typeof payload.answer!=='string'||!payload.answer.trim())throw new Error('Empty AI response');
-  assistantAddMessage('bot',{title:lang==='en'?'AI study assistant':'إجابة المساعد الذكي',desc:payload.answer,points:[],source:(payload.sources||relevant.map(x=>`${x.chapter} · ${x.lesson}`)).join('  |  ')});
-  $('#assistantStatus').textContent=lang==='en'?'LIVE AI · COURSE GROUNDED':'ذكاء اصطناعي مباشر · مرتبط بالمنهج';
+  if(!window.askLocalBiologyAI)throw new Error('LOCAL_AI_NOT_READY');
+  $('#assistantStatus').textContent=lang==='en'?'PREPARING ON-DEVICE AI…':'يجهّز الذكاء الاصطناعي على جهازك…';
+  const answer=await window.askLocalBiologyAI(q,relevant,lang,(progress)=>{
+   const pct=Math.max(0,Math.min(100,Math.round((progress||0)*100)));
+   $('#assistantStatus').textContent=lang==='en'?('DOWNLOADING AI MODEL · '+pct+'%'):('تحميل نموذج الذكاء الاصطناعي · '+pct+'٪');
+  });
+  if(!answer||!String(answer).trim())throw new Error('EMPTY_LOCAL_AI_RESPONSE');
+  assistantAddMessage('bot',{title:lang==='en'?'On-device AI study assistant':'إجابة مساعد الأحياء الذكي',desc:String(answer).trim(),points:[],source:relevant.map(x=>`${x.chapter} · ${x.lesson}`).join('  |  ')});
+  $('#assistantStatus').textContent=lang==='en'?'LOCAL AI · RUNNING ON YOUR DEVICE':'ذكاء اصطناعي محلي · يعمل على جهازك';
  }catch(error){
   const local=assistantAnswer(q);
-  assistantAddMessage('bot',{title:lang==='en'?'Local course reference (AI offline)':'مرجع محلي من المنهج (الاتصال الذكي غير متاح)',desc:local.desc,points:local.points||[],source:(lang==='en'?'LOCAL FALLBACK · ':'إجابة احتياطية محلية · ')+(local.source||'Biology 1')});
-  $('#assistantStatus').textContent=lang==='en'?'AI OFFLINE · LOCAL NOTES':'الذكاء الاصطناعي غير متصل · ملخصات محلية';
+  const message=error&&error.message==='WEBGPU_UNAVAILABLE'
+   ?(lang==='en'?'This browser or device does not support the local AI engine. Try an up-to-date browser with WebGPU support.':'هذا المتصفح أو الجهاز لا يدعم تشغيل الذكاء الاصطناعي محليًا. جرّب متصفحًا حديثًا يدعم WebGPU.')
+   :(lang==='en'?'The local AI could not start. The course reference below is still available.':'تعذّر تشغيل الذكاء الاصطناعي المحلي. ما زال بإمكانك الاستفادة من مرجع المنهج أدناه.');
+  assistantAddMessage('bot',{title:lang==='en'?'Course reference':'مرجع من المنهج',desc:message+'\n\n'+local.desc,points:local.points||[],source:(lang==='en'?'COURSE NOTES · ':'ملخصات المنهج · ')+(local.source||'Biology 1')});
+  $('#assistantStatus').textContent=lang==='en'?'LOCAL AI UNAVAILABLE · COURSE NOTES':'الذكاء الاصطناعي المحلي غير متاح · ملخصات المنهج';
  }
  if(submit)submit.disabled=false;if(input)input.disabled=false;if(input)input.focus();
 }
@@ -1437,14 +1442,14 @@ function updateAssistantLocale(){
   lead:en?'Ask about a lesson or scientific term. The assistant searches the Biology 1 course notes and shows the lesson reference.':'اكتب سؤالك عن أي درس أو مصطلح علمي، وسيبحث المساعد في ملخصات كتاب الأحياء 1 ويعرض لك مرجع الدرس.',
   panel:en?'Biology study guide':'مساعد مقرر الأحياء',
   panelSub:en?'BIOLOGY 1 · BOOK REFERENCE':'BIOLOGY 1 · مرجع الكتاب',
-  status:en?'SEARCH COURSE NOTES':'بحث داخل المنهج',
+  status:en?'LOCAL AI · READY TO LOAD':'ذكاء اصطناعي محلي · جاهز للتحميل',
   welcomeTitle:en?'Hello. What are you studying?':'مرحبًا! ماذا تدرس الآن؟',
   welcome:en?'Ask about a concept, lesson, or chapter. Answers are retrieved from the Biology 1 course summaries embedded in this website.':'اسأل عن مفهوم أو درس أو فصل، وسأبحث في ملخصات كتاب الأحياء 1 المضمّنة في الموقع وأعرض لك موضع المعلومة.',
   welcomeSource:en?'SOURCE: BIOLOGY 1 · FIRST TERM COURSE NOTES':'المصدر: ملخصات كتاب الأحياء 1 · الفصل الدراسي الأول',
   inputLabel:en?'Type your question':'اكتب سؤالك',
   placeholder:en?'Example: What is the difference between observation and inference?':'مثال: ما الفرق بين الملاحظة والاستنتاج؟',
   submit:en?'Ask':'اسأل',
-  note:en?'Live AI answers use a secure server endpoint and relevant Biology 1 lesson notes.':'الإجابات الذكية المباشرة تستخدم خادمًا آمنًا ومقتطفات الدروس ذات الصلة من مقرر الأحياء 1.'
+  note:en?'Private on-device AI. The model downloads once on first use, then runs in your browser. No API key or paid AI service is used.':'ذكاء اصطناعي يعمل على جهازك مباشرة. يُنزّل النموذج عند أول استخدام ثم يعمل داخل المتصفح، دون مفتاح API أو خدمة مدفوعة.'
  };
  const set=(id,val)=>{const el=$('#'+id);if(el)el.textContent=val};
  set('assistantKicker',text.kicker);set('assistantTitle',text.title);set('assistantLead',text.lead);set('assistantPanelTitle',text.panel);set('assistantPanelSub',text.panelSub);set('assistantStatus',text.status);set('assistantWelcomeTitle',text.welcomeTitle);set('assistantWelcome',text.welcome);set('assistantWelcomeSource',text.welcomeSource);set('assistantInputLabel',text.inputLabel);set('assistantSubmitText',text.submit);set('assistantNote',text.note);
@@ -1518,4 +1523,59 @@ let scrollTick=0;window.addEventListener('scroll',()=>{if(scrollTick)return;scro
 let pointerTick=0,pointerTarget=null,pointerEvent=null;window.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const target=e.target.closest?.('.hero-art,.chapter-stage-art,.lab-stage,.lab-library,.lab-info');if(!target)return;pointerTarget=target;pointerEvent=e;if(pointerTick)return;pointerTick=requestAnimationFrame(()=>{pointerTick=0;const el=pointerTarget,ev=pointerEvent;if(!el||!el.isConnected)return;const r=el.getBoundingClientRect();if(!r.width||!r.height)return;el.style.setProperty('--mx',((ev.clientX-r.left)/r.width*100)+'%');el.style.setProperty('--my',((ev.clientY-r.top)/r.height*100)+'%')})},{passive:true});
 $('#navLinks').innerHTML=chapterNavMarkup(false);renderChapterRail();renderChapters();bindActivities();renderLabList();setSpecimen('euk');renderQuiz();initStory();initAssistant();observe();observeSceneMotion();
 </script>
+
+<script type="module">
+import { CreateMLCEngine } from "https://esm.run/@mlc-ai/web-llm";
+const BIOLOGY_MODEL = "Qwen2.5-1.5B-Instruct-q4f16_1-MLC";
+let biologyEngine = null;
+let biologyEnginePromise = null;
+
+async function getBiologyEngine(onProgress) {
+  if (!("gpu" in navigator)) {
+    const error = new Error("WEBGPU_UNAVAILABLE");
+    throw error;
+  }
+  if (biologyEngine) return biologyEngine;
+  if (!biologyEnginePromise) {
+    biologyEnginePromise = CreateMLCEngine(BIOLOGY_MODEL, {
+      initProgressCallback: (report) => {
+        if (typeof onProgress === "function") onProgress(report?.progress || 0);
+      }
+    }).then((engine) => {
+      biologyEngine = engine;
+      return engine;
+    }).catch((error) => {
+      biologyEnginePromise = null;
+      throw error;
+    });
+  }
+  return biologyEnginePromise;
+}
+
+window.askLocalBiologyAI = async function(question, lessons, language, onProgress) {
+  const engine = await getBiologyEngine(onProgress);
+  const lessonContext = (lessons || []).map((item) => [
+    "الفصل: " + (item.chapter || ""),
+    "الدرس: " + (item.lesson || ""),
+    "العنوان: " + (item.title || ""),
+    "الملخص: " + (item.summary || ""),
+    "نقاط الدرس: " + (item.points || []).join("؛ ")
+  ].join("\\n")).join("\\n\\n").slice(0, 9000);
+
+  const systemPrompt = language === "en"
+    ? "You are a careful Biology 1 tutor for first-year secondary students. Answer clearly and briefly. Use the supplied course notes first. Never invent textbook citations. If the notes do not contain the answer, say so and distinguish general scientific knowledge from the course notes. Use age-appropriate language."
+    : "أنت معلم أحياء 1 مساعد لطلاب الصف الأول الثانوي. أجب بالعربية الواضحة والمبسطة وباختصار مفيد. اعتمد أولًا على مقتطفات المنهج المرفقة. لا تخترع معلومات ولا تدّعِ وجود مرجع في الكتاب غير موجود في السياق. إذا لم تتضمن المقتطفات الإجابة، وضّح ذلك، ويمكنك تقديم معلومة علمية عامة مع تمييزها عن محتوى المنهج. اجعل الشرح مناسبًا للمرحلة الثانوية.";
+
+  const result = await engine.chat.completions.create({
+    messages: [
+      { role: "system", content: systemPrompt + "\\n\\nمقتطفات المنهج:\\n" + lessonContext },
+      { role: "user", content: question }
+    ],
+    temperature: 0.25,
+    max_tokens: 520
+  });
+  return result?.choices?.[0]?.message?.content || "";
+};
+</script>
+
 </body></html>
