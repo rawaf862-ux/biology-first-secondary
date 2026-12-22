@@ -654,6 +654,16 @@ body.dark.high-contrast-user{--muted:#e0e2e8;--line:rgba(255,255,255,.38)}
 .assistant-form button:disabled{transform:none}
 @media(max-width:760px){.wrap{width:min(100% - 28px,1220px)}.assistant-wrap{width:calc(100% - 28px)}.settings-menu{right:0;left:auto}}
 
+.classification-library{padding:20px 0 110px;background:var(--paper2)}
+.taxonomy-library-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-bottom:30px}
+.taxonomy-library-card{min-height:245px;padding:25px;border:1px solid var(--line);border-radius:24px;background:var(--white);box-shadow:0 14px 36px #17244b0a;display:flex;flex-direction:column;align-items:flex-start}
+.taxonomy-library-number{font-size:10px;letter-spacing:.16em;color:var(--blue);font-weight:900;direction:ltr}
+.taxonomy-library-card h3{font-size:23px;line-height:1.35;margin:18px 0 9px}
+.taxonomy-library-card p{font-size:13px;color:var(--muted);line-height:1.9;margin:0 0 20px}
+.taxonomy-library-link{margin-top:auto;font-size:10px;font-weight:900;letter-spacing:.08em;color:var(--blue);direction:ltr}
+.taxonomy-library-link span{font-size:17px;margin-inline-start:8px}
+@media(max-width:900px){.taxonomy-library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.taxonomy-library-grid{grid-template-columns:1fr}.taxonomy-library-card{min-height:0}.classification-library .section-intro{padding-top:60px!important}}
 </style>
 <style id="final-centering-and-polish">
 /* Final alignment pass: center section labels, metadata, prompts, and chat bubbles. */
@@ -1023,6 +1033,12 @@ body.dark .taxonomy-atlas{background:linear-gradient(135deg,#282630,#222b39 55%,
 
 <section class="section-intro" id="chapters"><div class="wrap intro-grid reveal"><div><div class="micro-label">THE COURSE / 08 OFFICIAL CHAPTERS</div><h2>من أصغر وحدة،<br><em>إلى تنوّع الحياة.</em></h2></div><p>كل فصل نافذة مختلفة على العالم الحي. اتبع التسلسل، افتح المفاهيم، وجرّب النشاط قبل الانتقال إلى الفصل التالي.</p></div></section>
 <div class="chapters wrap" id="chapterMount"></div>
+<section class="classification-library" id="classification-library">
+ <div class="wrap">
+  <div class="section-intro" style="padding:90px 0 35px"><div class="intro-grid reveal"><div><div class="micro-label" id="classificationLibraryKicker">BIOLOGY 1 / CLASSIFICATION INDEX</div><h2 id="classificationLibraryTitle">خريطة<br><em>التصنيفات.</em></h2></div><p id="classificationLibraryLead">مساحة مستقلة تجمع التصنيفات والمجموعات الواردة في موضوعات الكتاب، مرتبة حسب المجال لتسهيل المراجعة والمقارنة.</p></div></div>
+  <div class="taxonomy-library-grid" id="taxonomyLibraryGrid"></div>
+ </div>
+</section>
 <section class="lab-section" id="lab"><div class="wrap">
  <div class="lab-top reveal"><div><div class="lab-kicker">THE MICROSCOPY STUDIO / 01</div><h2>اقترب أكثر.</h2></div><p>اختر عينة من مكتبة الكائنات، كبّرها، ثم استكشف الملاحظات العلمية المرتبطة بها. المختبر يجمع النماذج في مساحة واحدة.</p></div>
  <div class="lab-layout reveal">
@@ -1232,7 +1248,7 @@ function chapterNavMarkup(en){
  const eng=['Study of Life','Classification of Life','Viruses & Bacteria','Protists','Fungi','Introduction to Animals','Worms & Mollusks','Arthropods'];
  const names=en?eng:ar;
  return COURSE_CHAPTERS.map((c,i)=>`<a href="#unit-${c.ids[0]}" data-nav-unit="${c.ids[0]}" title="${names[i]}">${names[i]}</a>`).join('')+
-  `<a class="nav-extra" href="#lab">${en?'LAB':'المجهر'}</a><a class="nav-extra" href="#assistant">${en?'ASK':'اسأل'}</a><a class="nav-extra" href="#finalTest">${en?'TEST':'الاختبار'}</a>`;
+  `<a class="nav-extra" href="#classification-library">${en?'CLASSIFICATIONS':'التصنيفات'}</a><a class="nav-extra" href="#lab">${en?'LAB':'المجهر'}</a><a class="nav-extra" href="#assistant">${en?'ASK':'اسأل'}</a><a class="nav-extra" href="#finalTest">${en?'TEST':'الاختبار'}</a>`;
 }
 function renderChapterRail(){
  const en=lang==='en';const labels=en?['Study of Life','Classification of Life','Bacteria & Viruses','Protists','Fungi','Introduction to Animals','Worms & Mollusks','Arthropods']:['دراسة الحياة','تنظيم تنوع الحياة','الفيروسات والبكتيريا','الطلائعيات','الفطريات','مدخل إلى الحيوانات','الديدان والرخويات','المفصليات'];
@@ -1244,6 +1260,31 @@ function classificationPanel(en){
  const domains=en?[{name:'Bacteria',tone:'bact',kingdoms:['Bacteria']},{name:'Archaea',tone:'arch',kingdoms:['Archaea']},{name:'Eukarya',tone:'euk',kingdoms:['Protists','Fungi','Plants','Animals']}]:[{name:'البكتيريا',tone:'bact',kingdoms:['مملكة البكتيريا']},{name:'البدائيات',tone:'arch',kingdoms:['مملكة البدائيات']},{name:'حقيقية النوى',tone:'euk',kingdoms:['الطلائعيات','الفطريات','النباتات','الحيوانات']}];
  const history=en?[['01 / EARLY SYSTEM','Aristotle','Grouped living things broadly into plants and animals.'],['02 / BINOMIAL NAMING','Carolus Linnaeus','Helped establish hierarchical classification and the two-part scientific name: genus + species.'],['03 / MODERN EVIDENCE','Modern taxonomy','Uses shared traits, cell structure and molecular evidence such as DNA.']]:[['01 / التصنيف القديم','أرسطو','قسّم المخلوقات الحية بصورة عامة إلى نباتات وحيوانات.'],['02 / التسمية الثنائية','كارلوس لينيوس','أسهم في ترسيخ التصنيف الهرمي والاسم العلمي المكوّن من الجنس ثم النوع.'],['03 / الأدلة الحديثة','التصنيف الحديث','يستفيد من الصفات المشتركة وتركيب الخلايا والأدلة الجزيئية مثل DNA.']];
  return '<section class="taxonomy-atlas"><div class="taxonomy-atlas-head"><span>LESSON 2-1 / 2-2</span><h5>'+(en?'Classification field guide':'دليل التصنيف العلمي')+'</h5><p>'+(en?'A visual map of the two classification lessons: how systems developed and how organisms are grouped today.':'خريطة بصرية تجمع درسي التصنيف: كيف تطور التصنيف، وكيف تُرتّب المخلوقات الحية في الأنظمة الحديثة.')+'</p></div><div class="taxonomy-history">'+history.map(x=>'<article><small>'+x[0]+'</small><b>'+x[1]+'</b><p>'+x[2]+'</p></article>').join('')+'</div><div class="taxonomy-hierarchy"><div><small>LESSON 2-2</small><h6>'+(en?'Taxonomic hierarchy':'المستويات التصنيفية')+'</h6><p>'+(en?'From the broadest group to the most specific:':'من الأعم إلى الأخص:')+'</p></div><div class="taxonomy-levels">'+levels.map((x,i)=>'<span><b>'+String(i+1).padStart(2,'0')+'</b>'+x+'</span>').join('')+'</div></div><div class="taxonomy-domains"><div class="taxonomy-domain-title"><small>THREE DOMAINS SYSTEM</small><h6>'+(en?'The three domains and six kingdoms':'المجالات الثلاثة والممالك الست')+'</h6></div><div class="taxonomy-domain-grid">'+domains.map(d=>'<article class="domain-card '+d.tone+'"><b>'+d.name+'</b><div>'+d.kingdoms.map(k=>'<span>'+k+'</span>').join('')+'</div></article>').join('')+'</div><p class="taxonomy-note">'+(en?'The six kingdoms are grouped within the three domains; viruses are not included because they are non-cellular.':'تنتظم الممالك الست داخل المجالات الثلاثة، أما الفيروسات فلا تُعد ضمنها لأنها غير خلوية.')+'</p></div></section>';
+}
+function renderClassificationLibrary(){
+ const en=lang==='en';
+ const groups=en?[
+  ['02','Taxonomy foundations','Classification history; taxonomic ranks; three domains and six kingdoms.','Classification of life','unit-classification'],
+  ['03','Viruses and bacteria','Viruses: genetic material and structure. Bacteria: cocci, bacilli, and spiral forms; prokaryotic groups.','Viruses & bacteria','unit-viruses'],
+  ['04','Protist groups','Animal-like, plant-like, and fungus-like protists.','Protists','unit-protists'],
+  ['05','Fungi groups','Chytrids, zygomycetes, sac fungi, club fungi, and imperfect fungi.','Fungi','unit-fungi'],
+  ['06','Animal body plans','Symmetry, tissue layers, body cavities, and major invertebrate groups.','Animal introduction','unit-animals'],
+  ['07','Worms and mollusks','Flatworms: planarians, flukes, tapeworms. Roundworms and rotifers. Mollusks: gastropods, bivalves, cephalopods. Annelids: polychaetes, oligochaetes, leeches.','Worms & mollusks','unit-worms'],
+  ['08','Arthropod groups','Crustaceans, arachnids, centipedes, millipedes, and insects; complete and incomplete metamorphosis.','Arthropods','unit-arthropods']
+ ]:[
+  ['02','أسس التصنيف','تاريخ التصنيف، مستويات التصنيف، المجالات الثلاثة والممالك الست.','تنظيم تنوع الحياة','unit-classification'],
+  ['03','الفيروسات والبكتيريا','الفيروسات: المادة الوراثية والتركيب. البكتيريا: المكورات والعصيات والحلزونية، ومجموعات بدائيات النوى.','الفيروسات والبكتيريا','unit-viruses'],
+  ['04','مجموعات الطلائعيات','طلائعيات شبيهة بالحيوانات، وأخرى شبيهة بالنباتات، وأخرى شبيهة بالفطريات.','الطلائعيات','unit-protists'],
+  ['05','مجموعات الفطريات','الفطريات الكيتريدية، والاقترانية، والكيسية، والدعامية، والناقصة.','الفطريات','unit-fungi'],
+  ['06','أنماط بناء أجسام الحيوانات','التناظر، والطبقات النسيجية، والتجاويف الجسمية، والمجموعات الرئيسة للافقاريات.','مدخل إلى الحيوانات','unit-animals'],
+  ['07','الديدان والرخويات','المفلطحة: التربلاريا والمثقوبات والديدان الشريطية. الأسطوانية والدوارات. الرخويات: بطنيات القدم وذوات المصراعين ورأسيات القدم. الحلقية: عديدة الأشواك وقليلة الأشواك والعلقيات.','الديدان والرخويات','unit-worms'],
+  ['08','مجموعات المفصليات','القشريات، والعنكبيات، ومئويات الأرجل، وألفيات الأرجل، والحشرات؛ والتحول الكامل وغير الكامل.','المفصليات','unit-arthropods']
+ ];
+ const grid=$('#taxonomyLibraryGrid');if(!grid)return;
+ grid.innerHTML=groups.map(g=>`<article class="taxonomy-library-card"><div class="taxonomy-library-number">${g[0]} / FIELD</div><h3>${g[1]}</h3><p>${g[2]}</p><a href="#${g[4]}" class="taxonomy-library-link">${en?'OPEN RELATED CHAPTER':'الانتقال إلى الفصل'} <span>↗</span></a></article>`).join('');
+ $('#classificationLibraryKicker').textContent=en?'BIOLOGY 1 / CLASSIFICATION INDEX':'أحياء 1 / فهرس التصنيفات';
+ $('#classificationLibraryTitle').innerHTML=en?'A map of<br><em>classification.</em>':'خريطة<br><em>التصنيفات.</em>';
+ $('#classificationLibraryLead').textContent=en?'A dedicated space collecting the classification systems and organism groups covered across the textbook, organized for easier review and comparison.':'مساحة مستقلة تجمع التصنيفات والمجموعات الواردة في موضوعات الكتاب، مرتبة حسب المجال لتسهيل المراجعة والمقارنة.';
 }
 function renderChapters(){
  const unitsById=Object.fromEntries(UNITS.map(u=>[u.id,u]));
@@ -1673,7 +1714,7 @@ function observeSceneMotion(){
 }
 
 function applyLanguage(){const en=lang==='en';document.documentElement.lang=lang;document.documentElement.dir=en?'ltr':'rtl';$('#languageLabel').textContent=lang.toUpperCase();$('#themeLabel').textContent=en?(document.body.classList.contains('dark')?'Dark':'Light'):(document.body.classList.contains('dark')?'داكن':'فاتح');
- $('#navLinks').innerHTML=chapterNavMarkup(en);renderChapterRail();
+ $('#navLinks').innerHTML=chapterNavMarkup(en);renderChapterRail();renderClassificationLibrary();
  $('.brand-sub').textContent=en?'BIOLOGY 1 · FIRST TERM':'أحياء 1 · الفصل الدراسي الأول';
  $('.hero .micro-label').textContent=en?'SAUDI BIOLOGY 1 · FIRST TERM':'أحياء 1 · الصف الأول الثانوي · الفصل الأول';
  $('#heroTitle').innerHTML=en?'From the cell<br><span>to the living world.</span>':'من الخلية<br><span>إلى عالم الحياة.</span>';
@@ -1720,7 +1761,7 @@ const observer=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e
 let scrollTick=0;window.addEventListener('scroll',()=>{if(scrollTick)return;scrollTick=requestAnimationFrame(()=>{scrollTick=0;let max=document.documentElement.scrollHeight-innerHeight;$('#scrollProgress').style.width=(max?scrollY/max*100:0)+'%';const hero=$('.hero-art');if(hero){const r=$('.hero').getBoundingClientRect();const p=Math.max(0,Math.min(1,-r.top/Math.max(1,r.height)));hero.style.setProperty('--scroll-y',p);hero.style.setProperty('--scroll-scale',1-p*.14)}})},{passive:true});
 // subtle cursor-responsive lighting on major visual panels
 let pointerTick=0,pointerTarget=null,pointerEvent=null;window.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const target=e.target.closest?.('.hero-art,.chapter-stage-art,.lab-stage,.lab-library,.lab-info');if(!target)return;pointerTarget=target;pointerEvent=e;if(pointerTick)return;pointerTick=requestAnimationFrame(()=>{pointerTick=0;const el=pointerTarget,ev=pointerEvent;if(!el||!el.isConnected)return;const r=el.getBoundingClientRect();if(!r.width||!r.height)return;el.style.setProperty('--mx',((ev.clientX-r.left)/r.width*100)+'%');el.style.setProperty('--my',((ev.clientY-r.top)/r.height*100)+'%')})},{passive:true});
-$('#navLinks').innerHTML=chapterNavMarkup(false);renderChapterRail();renderChapters();bindActivities();renderLabList();setSpecimen('euk');renderQuiz();initStory();initAssistant();observe();observeSceneMotion();
+$('#navLinks').innerHTML=chapterNavMarkup(false);renderChapterRail();renderClassificationLibrary();renderChapters();bindActivities();renderLabList();setSpecimen('euk');renderQuiz();initStory();initAssistant();observe();observeSceneMotion();
 </script>
 
 
