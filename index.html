@@ -970,6 +970,20 @@ body.dark .taxonomy-atlas{background:linear-gradient(135deg,#282630,#222b39 55%,
 .taxonomy-separate-note{margin-top:14px;text-align:center;color:var(--muted);font-size:11px}
 @media(max-width:600px){.taxonomy-choice-grid{grid-template-columns:1fr}.taxonomy-explorer{padding:17px;border-radius:20px}.taxonomy-choice{padding:14px}}
 </style>
+<style id="taxonomy-layout-fix">
+/* The explorer is a single full-width unit, not one card in a three-column card grid. */
+.taxonomy-library-grid{
+ display:block!important;
+ width:100%!important;
+ max-width:100%!important;
+}
+.taxonomy-library-grid>.taxonomy-explorer{
+ display:block!important;
+ width:100%!important;
+ max-width:1000px!important;
+ margin-inline:auto!important;
+}
+</style>
 </head>
 <body>
 <div class="top-progress"><span id="scrollProgress"></span></div>
