@@ -926,7 +926,37 @@ body.dark .taxonomy-atlas{background:linear-gradient(135deg,#282630,#222b39 55%,
 .domain-card.bact{border-top:4px solid #7b9ca7}.domain-card.arch{border-top:4px solid #c49a71}.domain-card.euk{border-top:4px solid #8d83bd}
 .taxonomy-note{margin-top:10px}
 @media(max-width:760px){.taxonomy-history,.taxonomy-domain-grid{grid-template-columns:1fr}.taxonomy-hierarchy{grid-template-columns:1fr}.taxonomy-levels{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.taxonomy-library-card{min-height:0!important;gap:12px!important}.taxonomy-library-card h3{margin:8px 0 2px!important}.taxonomy-tree{width:100%;display:grid;gap:12px;margin:4px 0 8px}.taxonomy-branch{padding:12px;border:1px solid var(--line);border-radius:15px;background:var(--paper2)}.taxonomy-branch-title{font-size:11px;font-weight:900;color:var(--ink);margin-bottom:9px;text-align:start}.taxonomy-nodes{display:flex;flex-wrap:wrap;gap:7px}.taxonomy-node{display:inline-flex;align-items:center;padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--white);font-size:11px;line-height:1.5;color:var(--ink)}.taxonomy-library-link{margin-top:auto!important;padding-top:8px}</style>
+.taxonomy-library-card{min-height:0!important;gap:12px!important}.taxonomy-library-card h3{margin:8px 0 2px!important}.taxonomy-tree{width:100%;display:grid;gap:12px;margin:4px 0 8px}.taxonomy-branch{padding:12px;border:1px solid var(--line);border-radius:15px;background:var(--paper2)}.taxonomy-branch-title{font-size:11px;font-weight:900;color:var(--ink);margin-bottom:9px;text-align:start}.taxonomy-nodes{display:flex;flex-wrap:wrap;gap:7px}.taxonomy-node{display:inline-flex;align-items:center;padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--white);font-size:11px;line-height:1.5;color:var(--ink)}.taxonomy-library-link{margin-top:auto!important;padding-top:8px}
+/* Interactive taxonomy explorer */
+.taxonomy-explorer{width:min(100%,1000px);margin:0 auto;padding:clamp(18px,4vw,36px);border:1px solid var(--line);border-radius:28px;background:var(--white);box-shadow:0 18px 50px #17244b0c}
+.taxonomy-explorer-top{text-align:center;padding:4px 0 22px}
+.taxonomy-overline{font-size:10px;letter-spacing:.16em;font-weight:900;color:var(--blue);margin-bottom:12px}
+.taxonomy-explorer-heading{font-size:clamp(25px,4vw,38px);font-weight:900;line-height:1.25;color:var(--ink)}
+.taxonomy-explorer-lead{max-width:650px;margin:10px auto 16px;color:var(--muted);font-size:13px;line-height:1.9}
+.taxonomy-breadcrumb{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;font-size:11px}
+.taxonomy-crumb{border:0;background:transparent;color:var(--blue);font:inherit;font-weight:800;cursor:pointer;padding:5px}
+.taxonomy-crumb-sep{color:var(--muted);opacity:.6}
+.taxonomy-back{display:block;margin:0 auto 18px;padding:9px 18px;border:1px solid var(--line);border-radius:999px;background:var(--paper2);color:var(--ink);font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.taxonomy-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.taxonomy-choice{position:relative;display:grid;grid-template-columns:30px 1fr 20px;grid-template-rows:auto auto;align-items:center;column-gap:10px;text-align:start;padding:17px;border:1px solid var(--line);border-radius:17px;background:var(--paper2);color:var(--ink);cursor:pointer;transition:transform .2s,border-color .2s,background .2s;min-width:0}
+.taxonomy-choice:hover{transform:translateY(-2px);border-color:var(--blue);background:var(--white)}
+.taxonomy-choice-mark{grid-row:1/3;display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--white);color:var(--blue);font-size:17px}
+.taxonomy-choice-name{font-size:14px;font-weight:900;line-height:1.5;overflow-wrap:anywhere}
+.taxonomy-choice-hint{font-size:10px;color:var(--muted);margin-top:3px}
+.taxonomy-choice-arrow{grid-column:3;grid-row:1/3;font-size:22px;color:var(--blue);justify-self:end}
+.taxonomy-leaf-panel{max-width:650px;margin:0 auto;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--paper2);text-align:center}
+.taxonomy-leaf-dot{color:var(--blue);font-size:12px}
+.taxonomy-leaf-panel p{font-size:14px;line-height:1.9;color:var(--ink)}
+.taxonomy-leaf-panel .taxonomy-library-link{display:inline-block;margin-top:8px}
+.taxonomy-ranks{margin-top:25px;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--paper2);text-align:center}
+.taxonomy-ranks .taxonomy-branch-title{text-align:center;font-size:12px;font-weight:900;margin-bottom:13px}
+.taxonomy-rank-row{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px}
+.taxonomy-rank{padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--white);font-size:11px;font-weight:800;color:var(--ink)}
+.taxonomy-rank i{font-style:normal;color:var(--blue);margin-inline-end:7px}
+.taxonomy-rank-note{margin:12px 0 0;color:var(--muted);font-size:11px}
+.taxonomy-separate-note{margin-top:14px;text-align:center;color:var(--muted);font-size:11px}
+@media(max-width:600px){.taxonomy-choice-grid{grid-template-columns:1fr}.taxonomy-explorer{padding:17px;border-radius:20px}.taxonomy-choice{padding:14px}}
+</style>
 </head>
 <body>
 <div class="top-progress"><span id="scrollProgress"></span></div>
@@ -1263,69 +1293,145 @@ function classificationPanel(en){
 }
 function renderClassificationLibrary(){
  const en=lang==='en';
- const groups=en?[
-  ['02','Taxonomy foundations','Aristotle and Linnaeus; binomial nomenclature; taxonomic ranks from species to domain.','Classification of life','unit-classification'],
-  ['02','Three domains and six kingdoms','Bacteria, Archaea, and Eukarya; the six kingdoms: Eubacteria, Archaebacteria, Protists, Fungi, Plants, and Animals. Viruses are non-cellular and are not placed in the six kingdoms.','Classification of life','unit-classification'],
-  ['03','Viruses','DNA and RNA viruses, capsids, host cells, lytic and lysogenic cycles, and retroviruses.','Viruses & bacteria','unit-viruses'],
-  ['03','Bacteria','Prokaryotic bacteria; cocci, bacilli, and spirilla; binary fission, nutrition, flagella, endospores, and conjugation.','Viruses & bacteria','unit-viruses'],
-  ['04','Protists','Animal-like protozoans; plant-like algae including diatoms, dinoflagellates, and red, brown, and green algae; fungus-like slime molds, water molds, and downy mildews.','Protists','unit-protists'],
-  ['05','Fungi','The course groups: slime-mix fungi, zygomycetes, sac fungi, club fungi, and imperfect fungi; lichens and mycorrhizae.','Fungi','unit-fungi'],
-  ['06','Animal body plans','Asymmetry, radial and bilateral symmetry; diploblastic and triploblastic animals; acoelomate, pseudocoelomate, and coelomate body cavities; protostomes and deuterostomes.','Animal introduction','unit-animals'],
-  ['06','Sponges and cnidarians','Sponges; cnidarians including hydras, jellyfish, corals, and sea anemones; polyp and medusa forms.','Animal introduction','unit-animals'],
-  ['07','Flatworms','Planarians, flukes, and tapeworms.','Worms & mollusks','unit-worms'],
-  ['07','Roundworms and rotifers','Roundworms (nematodes) and rotifers.','Worms & mollusks','unit-worms'],
-  ['07','Mollusks','Gastropods, bivalves, and cephalopods; examples include snails, clams, octopuses, and squids.','Worms & mollusks','unit-worms'],
-  ['07','Annelids','Earthworms, marine bristle worms (polychaetes), and leeches.','Worms & mollusks','unit-worms'],
-  ['08','Arthropods','Crustaceans, arachnids, myriapods (centipedes and millipedes), and insects; complete and incomplete metamorphosis.','Arthropods','unit-arthropods']
- ]:[
-  ['02','أسس التصنيف','أرسطو ولينيوس، والتسمية الثنائية، ومستويات التصنيف من النوع إلى فوق المملكة.','تنظيم تنوع الحياة','unit-classification'],
-  ['02','المجالات الثلاثة والممالك الست','مجالات البكتيريا والبدائيات وحقيقية النوى؛ والممالك الست: البكتيريا والبدائيات والطلائعيات والفطريات والنباتات والحيوانات. الفيروسات غير خلوية ولا تُدرج ضمن الممالك الست.','تنظيم تنوع الحياة','unit-classification'],
-  ['03','الفيروسات','فيروسات DNA وRNA، والغلاف البروتيني، والعائل، والدورتان التحللية والاندماجية، والفيروسات العكسية.','الفيروسات والبكتيريا','unit-viruses'],
-  ['03','البكتيريا','أشكال البكتيريا: كروية، وعصوية، وحلزونية؛ والانشطار الثنائي، والتغذية، والأسواط، والأبواغ الداخلية، والاقتران.','الفيروسات والبكتيريا','unit-viruses'],
-  ['04','الطلائعيات','الأوليات الشبيهة بالحيوانات؛ والطحالب الشبيهة بالنباتات، ومنها الدياتومات والسوطيات الدوارة والطحالب الحمراء والبنية والخضراء؛ والطلائعيات الشبيهة بالفطريات كالعفن الغروي والمائي والبياض الزغبي.','الطلائعيات','unit-protists'],
-  ['05','الفطريات','الفطريات اللزجة المختلطة، والاقترانية، والكيسية، والدعامية، والناقصة؛ والأشنات والفطريات الجذرية.','الفطريات','unit-fungi'],
-  ['06','أنماط بناء أجسام الحيوانات','عديمة التناظر، وشعاعية التناظر، وجانبية التناظر؛ ثنائية وثلاثية الطبقات الجنينية؛ عديمة التجويف وكاذبة التجويف وحقيقية التجويف؛ بدائيات الفم وثانويات الفم.','مدخل إلى الحيوانات','unit-animals'],
-  ['06','الإسفنجيات واللاسعات','الإسفنجيات؛ واللاسعات مثل الهيدرا وقناديل البحر والمرجانيات وشقائق النعمان؛ وشكلا البوليب والميدوزا.','مدخل إلى الحيوانات','unit-animals'],
-  ['07','الديدان المفلطحة','البلاناريا، والمثقوبات، والديدان الشريطية.','الديدان والرخويات','unit-worms'],
-  ['07','الديدان الأسطوانية والدوارات','الديدان الأسطوانية (النيماتودا) والدوارات.','الديدان والرخويات','unit-worms'],
-  ['07','الرخويات','بطنيات القدم، وذوات المصراعين، ورأسيات القدم؛ مثل الحلزونات والمحار والأخطبوطات والحبار.','الديدان والرخويات','unit-worms'],
-  ['07','الديدان الحلقية','ديدان الأرض، والديدان البحرية عديدة الأشواك، والعلق.','الديدان والرخويات','unit-worms'],
-  ['08','المفصليات','القشريات، والعنكبيات، وعديدات الأرجل (ذوات المئة رجل وذوات الألف رجل)، والحشرات؛ والتحول الكامل وغير الكامل.','المفصليات','unit-arthropods']
- ];
  const grid=$('#taxonomyLibraryGrid');if(!grid)return;
- const trees=en?[
- [['Ranks · specific to broad',['Species','Genus','Family','Order','Class','Phylum','Kingdom','Domain']]],
- [['Domains',['Bacteria','Archaea','Eukarya']],['Six kingdoms',['Eubacteria','Archaebacteria','Protists','Fungi','Plants','Animals']]],
- [['Genetic material',['DNA viruses','RNA viruses']],['Replication cycles',['Lytic','Lysogenic']]],
- [['Shapes',['Cocci · spherical','Bacilli · rod-shaped','Spirilla · spiral']]],
- [['Animal-like',['Protozoans']],['Plant-like algae',['Diatoms','Dinoflagellates','Red algae','Brown algae','Green algae']],['Fungus-like',['Slime molds','Water molds','Downy mildews']]],
- [['Fungal groups',['Zygomycetes','Sac fungi','Club fungi','Imperfect fungi']],['Associations',['Lichens','Mycorrhizae']]],
- [['Symmetry',['Asymmetry','Radial','Bilateral']],['Embryonic layers',['Diploblastic','Triploblastic']],['Body cavity',['Acoelomate','Pseudocoelomate','Coelomate']],['Development',['Protostomes','Deuterostomes']]],
- [['Major groups',['Sponges','Cnidarians']],['Cnidarian examples',['Hydras','Jellyfish','Corals','Sea anemones']],['Body forms',['Polyp','Medusa']]],
- [['Groups',['Planarians','Flukes','Tapeworms']]],
- [['Groups',['Roundworms · Nematodes','Rotifers']]],
- [['Classes',['Gastropods','Bivalves','Cephalopods']],['Examples',['Snails','Clams','Octopuses','Squids']]],
- [['Groups',['Earthworms','Polychaetes','Leeches']]],
- [['Major groups',['Crustaceans','Arachnids','Myriapods','Insects']],['Myriapods',['Centipedes','Millipedes']],['Metamorphosis',['Complete','Incomplete']]]
-]:[
- [['مستويات التصنيف · من الأخص إلى الأعم',['النوع','الجنس','الفصيلة','الرتبة','الطائفة','الشعبة','المملكة','فوق المملكة']]],
- [['المجالات الثلاثة',['البكتيريا','البدائيات','حقيقية النوى']],['الممالك الست',['البكتيريا','البدائيات','الطلائعيات','الفطريات','النباتات','الحيوانات']]],
- [['حسب المادة الوراثية',['فيروسات DNA','فيروسات RNA']],['دورات التكاثر',['التحللية','الاندماجية']]],
- [['حسب الشكل',['كروية','عصوية','حلزونية']]],
- [['شبيهة بالحيوانات',['الأوليات']],['طحالب شبيهة بالنباتات',['الدياتومات','السوطيات الدوارة','الحمراء','البنية','الخضراء']],['شبيهة بالفطريات',['العفن الغروي','العفن المائي','البياض الزغبي']]],
- [['مجموعات الفطريات',['الاقترانية','الكيسية','الدعامية','الناقصة']],['ارتباطات الفطريات',['الأشنات','الفطريات الجذرية']]],
- [['التناظر',['عديمة التناظر','شعاعية','جانبية']],['الطبقات الجنينية',['ثنائية','ثلاثية']],['التجويف الجسمي',['عديمة التجويف','كاذبة التجويف','حقيقية التجويف']],['التطور الجنيني',['بدائيات الفم','ثانويات الفم']]],
- [['المجموعات الرئيسة',['الإسفنجيات','اللاسعات']],['أمثلة اللاسعات',['الهيدرا','قناديل البحر','المرجانيات','شقائق النعمان']],['أشكال الجسم',['البوليب','الميدوزا']]],
- [['المجموعات',['البلاناريا','المثقوبات','الديدان الشريطية']]],
- [['المجموعات',['الديدان الأسطوانية','الدوارات']]],
- [['الطوائف',['بطنيات القدم','ذوات المصراعين','رأسيات القدم']],['أمثلة',['الحلزونات','المحار','الأخطبوطات','الحبار']]],
- [['المجموعات',['ديدان الأرض','عديدات الأشواك','العلق']]],
- [['المجموعات الرئيسة',['القشريات','العنكبيات','عديدات الأرجل','الحشرات']],['عديدات الأرجل',['ذوات المئة رجل','ذوات الألف رجل']],['التحول',['كامل','غير كامل']]]
-];
-grid.innerHTML=groups.map((g,i)=>'<article class="taxonomy-library-card"><div class="taxonomy-library-number">'+g[0]+' / '+(en?'FIELD':'التصنيف')+'</div><h3>'+g[1]+'</h3><div class="taxonomy-tree">'+trees[i].map(branch=>'<div class="taxonomy-branch"><div class="taxonomy-branch-title">'+branch[0]+'</div><div class="taxonomy-nodes">'+branch[1].map((item,j)=>'<span class="taxonomy-node">'+(j?'<span class="taxonomy-node-arrow">›</span>':'')+item+'</span>').join('')+'</div></div>').join('')+'</div><a href="#'+g[4]+'" class="taxonomy-library-link">'+(en?'Read the full lesson':'قراءة الدرس الكامل')+' <span>↗</span></a></article>').join('');
+ const words=en?{
+  title:'Interactive classification tree',lead:'Start with a domain, then open each group to move deeper into its classification.',
+  back:'Back',root:'All classification',open:'Explore group',leaf:'Group details',lesson:'Open related lesson',
+  domains:'Three domains of life',ranks:'Taxonomic ranks · broad to specific',
+  separate:'Non-cellular entities · outside the three domains'
+ }:{
+  title:'شجرة التصنيف التفاعلية',lead:'ابدأ بالمجال، ثم افتح كل مجموعة للانتقال إلى المستوى التصنيفي الذي يليها.',
+  back:'رجوع',root:'كل التصنيفات',open:'استكشف المجموعة',leaf:'تفاصيل المجموعة',lesson:'فتح الدرس المرتبط',
+  domains:'مجالات الحياة الثلاثة',ranks:'مستويات التصنيف · من الأعم إلى الأخص',
+  separate:'كيانات غير خلوية · خارج المجالات الثلاثة'
+ };
+ const tree=en?[
+  {name:'Bacteria',desc:'The domain of prokaryotic bacteria.',unit:'unit-viruses',children:[
+   {name:'Eubacteria',desc:'The bacterial kingdom.',unit:'unit-viruses',children:[
+    {name:'Shapes',desc:'Common bacterial shapes.',children:[{name:'Cocci · spherical',desc:'Spherical bacteria.'},{name:'Bacilli · rod-shaped',desc:'Rod-shaped bacteria.'},{name:'Spirilla · spiral',desc:'Spiral-shaped bacteria.'}]},
+    {name:'Reproduction',desc:'A common method of bacterial reproduction.',children:[{name:'Binary fission',desc:'One cell divides into two cells.'}]}
+   ]}
+  ]},
+  {name:'Archaea',desc:'The domain of archaea, distinct from bacteria.',unit:'unit-classification',children:[
+   {name:'Archaebacteria',desc:'The archaea kingdom in the six-kingdom model.',unit:'unit-classification'}
+  ]},
+  {name:'Eukarya',desc:'The domain of organisms whose cells contain a nucleus.',unit:'unit-classification',children:[
+   {name:'Protists',desc:'A diverse group traditionally studied as a kingdom.',unit:'unit-protists',children:[
+    {name:'Animal-like protists',desc:'Protozoans.',children:[{name:'Protozoans',desc:'Animal-like protists.'}]},
+    {name:'Plant-like protists · algae',desc:'Algae groups.',children:['Diatoms','Dinoflagellates','Red algae','Brown algae','Green algae'].map(name=>({name,desc:'A group of algae.'}))},
+    {name:'Fungus-like protists',desc:'Slime molds, water molds, and downy mildews.',children:['Slime molds','Water molds','Downy mildews'].map(name=>({name,desc:'A fungus-like protist group.'}))}
+   ]},
+   {name:'Fungi',desc:'The fungi kingdom.',unit:'unit-fungi',children:[
+    {name:'Fungal groups',desc:'Groups covered in the course.',children:['Zygomycetes','Sac fungi','Club fungi','Imperfect fungi'].map(name=>({name,desc:'A fungal group.'}))},
+    {name:'Associations',desc:'Relationships involving fungi.',children:[{name:'Lichens',desc:'An association involving a fungus.'},{name:'Mycorrhizae',desc:'Associations between fungi and plant roots.'}]}
+   ]},
+   {name:'Plants',desc:'The plant kingdom.',unit:'unit-classification'},
+   {name:'Animals',desc:'The animal kingdom.',unit:'unit-animals',children:[
+    {name:'Animal body plans',desc:'Ways animal bodies are organized.',unit:'unit-animals',children:[
+     {name:'Symmetry',desc:'Body symmetry types.',children:['Asymmetry','Radial symmetry','Bilateral symmetry'].map(name=>({name,desc:'A body symmetry pattern.'}))},
+     {name:'Embryonic layers',desc:'Number of embryonic cell layers.',children:['Diploblastic','Triploblastic'].map(name=>({name,desc:'An embryonic layer pattern.'}))},
+     {name:'Body cavity',desc:'Types of body cavity.',children:['Acoelomate','Pseudocoelomate','Coelomate'].map(name=>({name,desc:'A body-cavity organization.'}))},
+     {name:'Development',desc:'Early developmental patterns.',children:['Protostomes','Deuterostomes'].map(name=>({name,desc:'An embryonic development pattern.'}))}
+    ]},
+    {name:'Sponges and cnidarians',desc:'Two major groups of invertebrates.',unit:'unit-animals',children:[
+     {name:'Sponges',desc:'Simple animals with porous bodies.'},
+     {name:'Cnidarians',desc:'Includes hydras, jellyfish, corals, and sea anemones.',children:['Hydras','Jellyfish','Corals','Sea anemones','Polyp form','Medusa form'].map(name=>({name,desc:'A cnidarian example or body form.'}))}
+    ]},
+    {name:'Worms',desc:'Worm groups covered in the course.',unit:'unit-worms',children:[
+     {name:'Flatworms',desc:'Flatworm groups.',children:['Planarians','Flukes','Tapeworms'].map(name=>({name,desc:'A flatworm group or example.'}))},
+     {name:'Roundworms and rotifers',desc:'Two groups studied together.',children:['Roundworms · nematodes','Rotifers'].map(name=>({name,desc:'A group of small invertebrates.'}))},
+     {name:'Annelids',desc:'Segmented worms.',children:['Earthworms','Polychaetes','Leeches'].map(name=>({name,desc:'An annelid group or example.'}))}
+    ]},
+    {name:'Mollusks',desc:'The mollusk groups.',unit:'unit-worms',children:[
+     {name:'Gastropods',desc:'Examples include snails.'},{name:'Bivalves',desc:'Examples include clams.'},{name:'Cephalopods',desc:'Examples include octopuses and squids.'}
+    ]},
+    {name:'Arthropods',desc:'The major arthropod groups.',unit:'unit-arthropods',children:[
+     {name:'Crustaceans',desc:'An arthropod group.'},{name:'Arachnids',desc:'An arthropod group.'},
+     {name:'Myriapods',desc:'Includes centipedes and millipedes.',children:['Centipedes','Millipedes'].map(name=>({name,desc:'A myriapod group.'}))},
+     {name:'Insects',desc:'An arthropod group.',children:[{name:'Complete metamorphosis',desc:'A type of insect development.'},{name:'Incomplete metamorphosis',desc:'A type of insect development.'}]}
+    ]}
+   ]}
+  ]},
+  {name:'Viruses',desc:'Viruses are non-cellular and are not placed within the three domains or six kingdoms.',unit:'unit-viruses',children:[
+   {name:'Genetic material',desc:'Viruses may contain different types of genetic material.',children:[{name:'DNA viruses',desc:'Viruses with DNA genetic material.'},{name:'RNA viruses',desc:'Viruses with RNA genetic material.'}]},
+   {name:'Replication cycles',desc:'Two cycles studied in the course.',children:[{name:'Lytic cycle',desc:'A viral replication cycle.'},{name:'Lysogenic cycle',desc:'A viral replication cycle.'}]},
+   {name:'Retroviruses',desc:'A group of RNA viruses.'}
+  ]}
+ ]:[
+  {name:'البكتيريا',desc:'مجال البكتيريا، ويضم مخلوقات بدائية النوى.',unit:'unit-viruses',children:[
+   {name:'مملكة البكتيريا الحقيقية',desc:'المملكة التابعة لمجال البكتيريا.',unit:'unit-viruses',children:[
+    {name:'الأشكال',desc:'أشكال الخلايا البكتيرية.',children:[{name:'كروية',desc:'بكتيريا ذات شكل كروي.'},{name:'عصوية',desc:'بكتيريا ذات شكل عصوي.'},{name:'حلزونية',desc:'بكتيريا ذات شكل حلزوني.'}]},
+    {name:'التكاثر',desc:'طريقة شائعة لتكاثر البكتيريا.',children:[{name:'الانشطار الثنائي',desc:'تنقسم الخلية إلى خليتين.'}]}
+   ]}
+  ]},
+  {name:'البدائيات',desc:'مجال البدائيات، وهي تختلف عن البكتيريا.',unit:'unit-classification',children:[
+   {name:'مملكة البدائيات',desc:'مملكة البدائيات في نظام الممالك الست.',unit:'unit-classification'}
+  ]},
+  {name:'حقيقية النوى',desc:'مجال يضم المخلوقات التي تحتوي خلاياها على نواة.',unit:'unit-classification',children:[
+   {name:'الطلائعيات',desc:'مجموعة متنوعة تُدرس تقليديًا كمملكة.',unit:'unit-protists',children:[
+    {name:'طلائعيات شبيهة بالحيوانات',desc:'الأوليات.',children:[{name:'الأوليات',desc:'طلائعيات شبيهة بالحيوانات.'}]},
+    {name:'طلائعيات شبيهة بالنباتات · الطحالب',desc:'مجموعات الطحالب.',children:['الدياتومات','السوطيات الدوارة','الطحالب الحمراء','الطحالب البنية','الطحالب الخضراء'].map(name=>({name,desc:'مجموعة من الطحالب.'}))},
+    {name:'طلائعيات شبيهة بالفطريات',desc:'العفن الغروي والعفن المائي والبياض الزغبي.',children:['العفن الغروي','العفن المائي','البياض الزغبي'].map(name=>({name,desc:'مجموعة من الطلائعيات الشبيهة بالفطريات.'}))}
+   ]},
+   {name:'الفطريات',desc:'مملكة الفطريات.',unit:'unit-fungi',children:[
+    {name:'مجموعات الفطريات',desc:'المجموعات التي يتناولها المقرر.',children:['الفطريات الاقترانية','الفطريات الكيسية','الفطريات الدعامية','الفطريات الناقصة'].map(name=>({name,desc:'مجموعة من الفطريات.'}))},
+    {name:'ارتباطات الفطريات',desc:'علاقات تشترك فيها الفطريات.',children:[{name:'الأشنات',desc:'ارتباط تكافلي يدخل فيه فطر.'},{name:'الفطريات الجذرية',desc:'ارتباط بين الفطريات وجذور النباتات.'}]}
+   ]},
+   {name:'النباتات',desc:'مملكة النباتات.',unit:'unit-classification'},
+   {name:'الحيوانات',desc:'مملكة الحيوانات.',unit:'unit-animals',children:[
+    {name:'أنماط بناء أجسام الحيوانات',desc:'طرق تنظيم أجسام الحيوانات.',unit:'unit-animals',children:[
+     {name:'التناظر',desc:'أنواع التناظر في الجسم.',children:['عديمة التناظر','شعاعية التناظر','جانبية التناظر'].map(name=>({name,desc:'نمط من أنماط تناظر الجسم.'}))},
+     {name:'الطبقات الجنينية',desc:'عدد الطبقات الجنينية.',children:['ثنائية الطبقات','ثلاثية الطبقات'].map(name=>({name,desc:'نمط من طبقات الجنين.'}))},
+     {name:'التجويف الجسمي',desc:'أنواع التجويف الجسمي.',children:['عديمة التجويف','كاذبة التجويف','حقيقية التجويف'].map(name=>({name,desc:'نمط من أنماط التجويف الجسمي.'}))},
+     {name:'التطور الجنيني',desc:'أنماط التطور الجنيني.',children:['بدائيات الفم','ثانويات الفم'].map(name=>({name,desc:'نمط من أنماط التطور الجنيني.'}))}
+    ]},
+    {name:'الإسفنجيات واللاسعات',desc:'مجموعتان رئيسيتان من اللافقاريات.',unit:'unit-animals',children:[
+     {name:'الإسفنجيات',desc:'حيوانات بسيطة تتميز بأجسام مسامية.'},
+     {name:'اللاسعات',desc:'تشمل الهيدرا وقناديل البحر والمرجانيات وشقائق النعمان.',children:['الهيدرا','قناديل البحر','المرجانيات','شقائق النعمان','طور البوليب','طور الميدوزا'].map(name=>({name,desc:'مثال أو شكل جسمي للاسعات.'}))}
+    ]},
+    {name:'الديدان',desc:'مجموعات الديدان التي يتناولها المقرر.',unit:'unit-worms',children:[
+     {name:'الديدان المفلطحة',desc:'مجموعات الديدان المفلطحة.',children:['البلاناريا','المثقوبات','الديدان الشريطية'].map(name=>({name,desc:'مجموعة أو مثال للديدان المفلطحة.'}))},
+     {name:'الديدان الأسطوانية والدوارات',desc:'مجموعتان تدرسان معًا.',children:['الديدان الأسطوانية · النيماتودا','الدوارات'].map(name=>({name,desc:'مجموعة من اللافقاريات.'}))},
+     {name:'الديدان الحلقية',desc:'ديدان أجسامها مقسمة إلى حلقات.',children:['ديدان الأرض','عديدات الأشواك','العلق'].map(name=>({name,desc:'مجموعة أو مثال للديدان الحلقية.'}))}
+    ]},
+    {name:'الرخويات',desc:'مجموعات الرخويات.',unit:'unit-worms',children:[
+     {name:'بطنيات القدم',desc:'من أمثلتها الحلزونات.'},{name:'ذوات المصراعين',desc:'من أمثلتها المحار.'},{name:'رأسيات القدم',desc:'من أمثلتها الأخطبوطات والحبار.'}
+    ]},
+    {name:'المفصليات',desc:'المجموعات الرئيسة للمفصليات.',unit:'unit-arthropods',children:[
+     {name:'القشريات',desc:'مجموعة من المفصليات.'},{name:'العنكبيات',desc:'مجموعة من المفصليات.'},
+     {name:'عديدات الأرجل',desc:'تشمل ذوات المئة رجل وذوات الألف رجل.',children:['ذوات المئة رجل','ذوات الألف رجل'].map(name=>({name,desc:'مجموعة من عديدات الأرجل.'}))},
+     {name:'الحشرات',desc:'مجموعة من المفصليات.',children:[{name:'التحول الكامل',desc:'نوع من تطور الحشرات.'},{name:'التحول غير الكامل',desc:'نوع من تطور الحشرات.'}]}
+    ]}
+   ]}
+  ]},
+  {name:'الفيروسات',desc:'الفيروسات غير خلوية، ولا تُدرج ضمن المجالات الثلاثة أو الممالك الست.',unit:'unit-viruses',children:[
+   {name:'المادة الوراثية',desc:'قد تحتوي الفيروسات على أنواع مختلفة من المادة الوراثية.',children:[{name:'فيروسات DNA',desc:'فيروسات مادتها الوراثية DNA.'},{name:'فيروسات RNA',desc:'فيروسات مادتها الوراثية RNA.'}]},
+   {name:'دورات التكاثر',desc:'دورتان يتناولهما المقرر.',children:[{name:'الدورة التحللية',desc:'إحدى دورات تكاثر الفيروس.'},{name:'الدورة الاندماجية',desc:'إحدى دورات تكاثر الفيروس.'}]},
+   {name:'الفيروسات العكسية',desc:'مجموعة من فيروسات RNA.'}
+  ]}
+ ];
+ let path=[];
+ function nodeAt(p){let list=tree,node=null;for(const index of p){node=list[index];list=node.children||[]}return node}
+ function draw(){
+  const node=path.length?nodeAt(path):null;
+  const items=node?(node.children||[]):tree;
+  const crumbs=path.map((idx,i)=>'<button type="button" class="taxonomy-crumb" data-tax-crumb="'+(i+1)+'">'+nodeAt(path.slice(0,i+1)).name+'</button>').join('<span class="taxonomy-crumb-sep">/</span>');
+  const title=node?node.name:words.domains;
+  const intro=node?node.desc:words.lead;
+  const rankNames=en?['Domain','Kingdom','Phylum','Class','Order','Family','Genus','Species']:['فوق المملكة','المملكة','الشعبة','الطائفة','الرتبة','الفصيلة','الجنس','النوع'];
+  grid.innerHTML='<section class="taxonomy-explorer"><div class="taxonomy-explorer-top"><div class="taxonomy-overline">'+words.title+'</div><div class="taxonomy-explorer-heading">'+title+'</div><p class="taxonomy-explorer-lead">'+intro+'</p><div class="taxonomy-breadcrumb"><button type="button" class="taxonomy-crumb" data-tax-crumb="0">'+words.root+'</button>'+(crumbs?'<span class="taxonomy-crumb-sep">/</span>'+crumbs:'')+'</div></div>'+(path.length?'<button type="button" class="taxonomy-back" data-tax-back>← '+words.back+'</button>':'')+(items.length?'<div class="taxonomy-choice-grid">'+items.map((item,i)=>'<button type="button" class="taxonomy-choice" data-tax-child="'+i+'"><span class="taxonomy-choice-mark">↳</span><span class="taxonomy-choice-name">'+item.name+'</span><span class="taxonomy-choice-hint">'+(item.children&&item.children.length?words.open:words.leaf)+'</span><span class="taxonomy-choice-arrow">›</span></button>').join('')+'</div>':'<div class="taxonomy-leaf-panel"><div class="taxonomy-leaf-dot">●</div><p>'+intro+'</p>'+(node&&node.unit?'<a class="taxonomy-library-link" href="#'+node.unit+'">'+words.lesson+' ↗</a>':'')+'</div>')+(path.length===0?'<div class="taxonomy-ranks"><div class="taxonomy-branch-title">'+words.ranks+'</div><div class="taxonomy-rank-row">'+rankNames.map((x,i)=>'<span class="taxonomy-rank">'+(i?'<i>›</i>':'')+x+'</span>').join('')+'</div><p class="taxonomy-rank-note">'+(en?'Select a domain above to browse its kingdoms and groups.':'اختر مجالًا بالأعلى لاستعراض الممالك والمجموعات التابعة له.')+'</p></div><div class="taxonomy-separate-note">'+words.separate+': '+(en?'Viruses':'الفيروسات')+'</div>':'')+'</section>';
+ }
+ grid.onclick=e=>{
+  const child=e.target.closest('[data-tax-child]');
+  const crumb=e.target.closest('[data-tax-crumb]');
+  if(child){path.push(+child.dataset.taxChild);draw()}
+  else if(crumb){path=path.slice(0,+crumb.dataset.taxCrumb);draw()}
+  else if(e.target.closest('[data-tax-back]')){path.pop();draw()}
+ };
+ draw();
  $('#classificationLibraryKicker').textContent=en?'BIOLOGY 1 / CLASSIFICATION INDEX':'أحياء 1 / فهرس التصنيفات';
- $('#classificationLibraryTitle').innerHTML=en?'A map of<br><em>classification.</em>':'خريطة<br><em>التصنيفات.</em>';
- $('#classificationLibraryLead').textContent=en?'A detailed index of classification systems and organism groups across the course, organized by textbook chapter for review.':'فهرس تفصيلي لأنظمة التصنيف ومجموعات المخلوقات الواردة في دروس المقرر، مرتب حسب فصول الكتاب لتسهيل المراجعة.';
+ $('#classificationLibraryTitle').innerHTML=en?'Explore the<br><em>classification tree.</em>':'استكشف<br><em>شجرة التصنيف.</em>';
+ $('#classificationLibraryLead').textContent=words.lead;
 }
 function renderChapters(){
  const unitsById=Object.fromEntries(UNITS.map(u=>[u.id,u]));
