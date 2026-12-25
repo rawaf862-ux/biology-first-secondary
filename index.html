@@ -1888,9 +1888,9 @@ function renderChapters(){
   const kingdomReference=kingdomBlocks.length?`<section class="kingdom-reference"><div class="kingdom-reference-head"><div><div class="micro-label">${en?'STUDENT REFERENCES / KINGDOM CLASSIFICATION':'مرجعيات الطالب / تصنيف الممالك'}</div><h4>${en?'The Six Kingdoms':'الممالك الست'}</h4><p>${en?'A supporting item in Student References, not a separate chapter or lesson.':'مرجع مساعد في قسم مرجعيات الطالب، وليس فصلًا أو درسًا مستقلًا.'}</p></div><span class="kingdom-ref-mark">REF / 01</span></div><div class="content-drawer kingdom-drawer">${kingdomBlocks.map((b,j)=>`<details ${j===0?'open':''}><summary><span class="lesson-code">${esc(b.code||'2-2')}</span><span>${esc(b.title)}</span></summary><div class="drawer-body"><p>${esc(b.desc)}</p>${b.items?.length?`<ul>${b.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div></details>`).join('')}</div></section>`:'';
   const activities=chapter.ids.map(id=>`<div class="activity-slot" ${id==='kingdoms'?'style="margin-top:26px"':''}>${id==='kingdoms'?`<div class="subtopic-title"><span>${en?'STUDENT REFERENCE':'مرجعيات الطالب'}</span><strong>${en?'Six Kingdoms explorer':'استكشف الممالك الست'}</strong></div>`:''}<div class="interaction" id="activity-${id}">${activityHTML(id)}</div></div>`).join('');
   const chapterTag=en?`CHAPTER ${chapter.num} · ${chapter.lessons} LESSONS`:`الفصل ${chapter.num} · ${chapter.lessons} دروس`;
-  return `<section class="chapter reveal" id="unit-${chapter.ids[0]}" data-num="${chapter.num}" data-unit="${chapter.ids.join(',')}" style="--accent:${main.theme||'var(--blue)'}">
-   <div class="chapter-stage">
-    <div class="chapter-stage-art">${artSvg(chapter.ids[0])}</div>
+  return `<section class="chapter reveal cinematic-chapter" id="unit-${chapter.ids[0]}" data-num="${chapter.num}" data-unit="${chapter.ids.join(',')}" style="--accent:${main.theme||'var(--blue)'}">
+   <div class="chapter-stage cinematic-chapter-stage">
+    <div class="chapter-stage-art cinematic-chapter-art">${artSvg(chapter.ids[0])}</div>
     <div class="chapter-stage-orbit" aria-hidden="true"></div>
     <div class="chapter-stage-top"><span>${chapterTag}</span><span>FIELD ${chapter.num} / 08</span></div>
     <div class="chapter-copy">
@@ -1903,7 +1903,7 @@ function renderChapters(){
    </div>
    <div class="chapter-material" id="chapter-content-${chapter.num}">
     <div class="chapter-material-head"><div><div class="micro-label">${en?'LESSON NOTES':'محتوى الفصل'}</div><h4>${en?'Core concepts':'المفاهيم الرئيسة'}</h4></div><span class="meta-note">${String(chapter.lessons).padStart(2,'0')} ${en?'LESSONS':'دروس'}</span></div>
-    <div class="content-drawer">${blocks.map((b,j)=>`<details ${j===0?'open':''}><summary><span class="lesson-code">${esc(b.code||'')}</span><span>${esc(b.title)}</span></summary><div class="drawer-body"><p>${esc(b.desc)}</p>${b.items?.length?`<ul>${b.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div></details>`).join('')}</div>${chapter.num==='02'?classificationPanel(en):''}${kingdomReference}
+    <div class="content-drawer cinematic-lesson-list">${blocks.map((b,j)=>`<details class="cinematic-lesson" style="--lesson-index:${j}"><summary><span class="lesson-code">${esc(b.code||'')}</span><span>${esc(b.title)}</span></summary><div class="drawer-body"><p>${esc(b.desc)}</p>${b.items?.length?`<ul>${b.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div></details>`).join('')}</div>${chapter.num==='02'?classificationPanel(en):''}${kingdomReference}
     <div class="chapter-activities"><div class="chapter-material-head"><div><div class="micro-label">${en?'FIELD ACTIVITY':'تجربة تفاعلية'}</div><h4>${en?'Explore what you learned':'اختبر فهمك بالتجربة'}</h4></div><span class="meta-note">${en?'TRY IT':'جرّب بنفسك'}</span></div>${activities}</div>
    </div>
   </section>`;
@@ -2394,6 +2394,8 @@ $('#navLinks').innerHTML=chapterNavMarkup(false);renderChapterRail();renderClass
  const hero=document.querySelector('.hero-art');
  const stage=document.querySelector('.story-stage');
  const visuals=[...document.querySelectorAll('.chapter-visual')];
+ const stages=[...document.querySelectorAll('.cinematic-chapter-stage')];
+ const lessonCards=[...document.querySelectorAll('.cinematic-lesson')];
  const chapters=[...document.querySelectorAll('.chapter')];
  function paint(){
   raf=0;
@@ -2416,6 +2418,18 @@ $('#navLinks').innerHTML=chapterNavMarkup(false);renderChapterRail();renderClass
    el.style.setProperty('--specimen-rx',(distance*-3)+'deg');
    el.style.setProperty('--specimen-ry',(distance*4)+'deg');
    el.closest('.chapter')?.classList.toggle('is-in-view',r.top<vh*.72&&r.bottom>vh*.25);
+  });
+  stages.forEach((el)=>{
+   const r=el.getBoundingClientRect();
+   const p=clamp((vh-r.top)/(vh+r.height),0,1),d=p-.5;
+   el.style.transform='perspective(1300px) rotateX('+(d*-4.5)+'deg) rotateY('+(d*2.8)+'deg) translateY('+(Math.abs(d)*-9)+'px)';
+   const art=el.querySelector('.cinematic-chapter-art');
+   if(art)art.style.transform='translate3d(0,'+(d*-24)+'px,70px) rotateY('+(d*5)+'deg)';
+   el.closest('.chapter')?.classList.toggle('is-in-view',r.top<vh*.78&&r.bottom>vh*.2);
+  });
+  lessonCards.forEach((el)=>{
+   const r=el.getBoundingClientRect();
+   el.classList.toggle('lesson-in-view',r.top<vh*.88&&r.bottom>vh*.08);
   });
  }
  function request(){if(!raf)raf=requestAnimationFrame(paint)}
@@ -2472,6 +2486,63 @@ $('#navLinks').innerHTML=chapterNavMarkup(false);renderChapterRail();renderClass
  .cinematic-story .story-stage-coordinate{display:none}
 }
 @media(prefers-reduced-motion:reduce){.cinematic-story .story-step,.cinematic-story .story-step.active{transform:none;transition:none}}
+</style>
+
+
+<style id="cinematic-all-lessons">
+/* One cinematic visual language across every chapter and every lesson. */
+.cinematic-chapter{--cinema-ink:#f4eff9;--cinema-muted:#d0c8dc}
+.cinematic-chapter-stage{
+ perspective:1300px;transform-style:preserve-3d;isolation:isolate;
+ background:
+ radial-gradient(ellipse at var(--mx,50%) var(--my,38%),rgba(191,169,222,.24),transparent 38%),
+ radial-gradient(ellipse at 50% 34%,color-mix(in srgb,var(--accent) 34%,#51475f),#302a3b 62%,#211e2b 100%)!important;
+ border:1px solid rgba(235,225,248,.18);
+ box-shadow:0 34px 100px rgba(12,9,20,.25),inset 0 0 100px rgba(224,208,247,.09);
+ transition:box-shadow .8s ease,border-color .8s ease;
+}
+.cinematic-chapter-stage:before{inset:-15%;background:radial-gradient(ellipse at 50% 40%,rgba(241,231,255,.17),transparent 55%),linear-gradient(135deg,transparent 25%,rgba(255,255,255,.035) 50%,transparent 75%);filter:blur(3px)}
+.cinematic-chapter-stage:after{content:"";position:absolute;inset:9%;border:1px solid rgba(244,233,255,.12);border-radius:28px;pointer-events:none;transform:translateZ(24px)}
+.cinematic-chapter-art{transform-style:preserve-3d;will-change:transform}
+.cinematic-chapter-art svg{filter:drop-shadow(0 38px 42px rgba(7,5,15,.55)) drop-shadow(0 0 28px color-mix(in srgb,var(--accent) 26%,transparent));transform:translateZ(72px) scale(1.02);animation:cinemaSpecimenFloat 9s ease-in-out infinite;backface-visibility:hidden}
+@keyframes cinemaSpecimenFloat{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.cinematic-chapter-stage .chapter-stage-orbit{border-color:rgba(239,225,255,.34);box-shadow:0 0 0 42px rgba(239,225,255,.055),0 0 0 88px rgba(239,225,255,.035),0 0 80px rgba(191,169,222,.14);transform:translate(-50%,-50%) translateZ(16px)}
+.cinematic-chapter-stage .chapter-stage-top,.cinematic-chapter-stage .chapter-stage-foot{color:rgba(245,237,251,.7);text-shadow:0 2px 14px rgba(0,0,0,.3)}
+.cinematic-chapter-stage .chapter-copy{background:linear-gradient(130deg,rgba(45,39,57,.82),rgba(34,30,44,.72));border:1px solid rgba(239,228,250,.2);box-shadow:0 25px 70px rgba(7,5,15,.28);backdrop-filter:blur(24px) saturate(135%);-webkit-backdrop-filter:blur(24px) saturate(135%)}
+.cinematic-chapter-stage .chapter-index{color:#d0bde9}
+.cinematic-chapter-stage .chapter h3,.cinematic-chapter-stage h3{color:#f6f1fa}
+.cinematic-chapter-stage .chapter-lead,.cinematic-chapter-stage .chapter-copy .meta-note{color:#d0c8dc}
+.cinematic-chapter-stage .text-link{color:#f4eff9}
+.cinematic-chapter-stage .text-link span{color:#d6bfe9}
+.cinematic-chapter-stage .chapter-copy .text-link{color:#f4eff9}
+.cinematic-chapter .chapter-material{position:relative}
+.cinematic-chapter .chapter-material-head{border-color:rgba(164,147,190,.24)}
+.cinematic-chapter .chapter-material-head h4{color:var(--ink)}
+.cinematic-lesson-list{perspective:1000px}
+.cinematic-lesson-list details.cinematic-lesson{
+ position:relative;padding:0 16px;margin:9px 0;border:1px solid var(--line);border-radius:15px;
+ background:linear-gradient(125deg,color-mix(in srgb,var(--white) 94%,#bba8d4 6%),color-mix(in srgb,var(--paper2) 90%,var(--white)));
+ box-shadow:0 10px 28px rgba(24,18,38,.045);
+ transform:translateY(24px) rotateX(-3deg);opacity:.68;
+ transition:transform .75s cubic-bezier(.2,.75,.2,1),opacity .65s ease,border-color .5s ease,box-shadow .5s ease;
+ transition-delay:calc(min(var(--lesson-index,0),6)*45ms);
+}
+.cinematic-lesson-list details.cinematic-lesson.lesson-in-view{transform:translateY(0) rotateX(0);opacity:1}
+.cinematic-lesson-list details.cinematic-lesson[open]{border-color:color-mix(in srgb,var(--blue) 34%,var(--line));box-shadow:0 16px 38px rgba(45,34,68,.09)}
+.cinematic-lesson-list details.cinematic-lesson summary{border:0!important;padding:18px 0!important}
+.cinematic-lesson-list .drawer-body{padding:0 0 18px}
+.cinematic-chapter .kingdom-reference,.cinematic-chapter .chapter-activities .interaction{border-color:color-mix(in srgb,var(--blue) 20%,var(--line));box-shadow:0 18px 48px rgba(31,24,45,.07)}
+@media(max-width:760px){
+ .cinematic-chapter-stage{min-height:470px;height:clamp(470px,72svh,620px);border-radius:24px}
+ .cinematic-chapter-art svg{transform:translateZ(28px) scale(.98);max-height:54%}
+ .cinematic-chapter-stage .chapter-copy{left:12px;right:12px;bottom:20px;padding:18px 16px;border-radius:18px}
+ .cinematic-chapter-stage .chapter-stage-top{left:16px;right:16px;top:17px;font-size:7px}
+ .cinematic-chapter-stage .chapter-stage-foot{left:16px;right:16px;font-size:6px}
+ .cinematic-lesson-list details.cinematic-lesson{padding-inline:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .cinematic-chapter-art svg,.cinematic-lesson-list details.cinematic-lesson{animation:none;transition:none;transform:none;opacity:1}
+}
 </style>
 
 </body></html>
