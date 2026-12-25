@@ -984,6 +984,32 @@ body.dark .taxonomy-atlas{background:linear-gradient(135deg,#282630,#222b39 55%,
  margin-inline:auto!important;
 }
 </style>
+
+<style id="taxonomy-card-repair">
+/* Keep Arabic labels in a real text column; prevent per-letter wrapping. */
+.taxonomy-choice{
+ display:grid!important;
+ grid-template-columns:72px 30px minmax(0,1fr) 20px!important;
+ grid-template-rows:auto auto!important;
+ column-gap:10px!important;
+ direction:rtl!important;
+ text-align:right!important;
+ min-height:104px!important;
+}
+.taxonomy-choice-image{grid-column:1!important;grid-row:1/3!important;width:72px!important;height:72px!important;min-width:72px!important;display:block!important;object-fit:cover!important}
+.taxonomy-choice-mark{grid-column:2!important;grid-row:1/3!important}
+.taxonomy-choice-name{grid-column:3!important;grid-row:1!important;min-width:0!important;white-space:normal!important;word-break:normal!important;overflow-wrap:break-word!important;line-height:1.65!important}
+.taxonomy-choice-hint{grid-column:3!important;grid-row:2!important;min-width:0!important;white-space:normal!important;word-break:normal!important;overflow-wrap:break-word!important}
+.taxonomy-choice-arrow{grid-column:4!important;grid-row:1/3!important}
+.taxonomy-leaf-image{display:block!important;max-width:100%!important}
+.taxonomy-image-fallback{object-fit:contain!important;padding:5px!important;background:#e7eaf2!important}
+@media(max-width:600px){
+ .taxonomy-choice{grid-template-columns:58px 26px minmax(0,1fr) 16px!important;min-height:88px!important;padding:11px!important}
+ .taxonomy-choice-image{width:58px!important;height:58px!important;min-width:58px!important}
+ .taxonomy-choice-name{font-size:14px!important}
+}
+</style>
+
 </head>
 <body>
 <div class="top-progress"><span id="scrollProgress"></span></div>
@@ -1501,6 +1527,12 @@ function renderClassificationLibrary(){
   const file=taxImageFiles[name]||'Biology icon.svg';
   return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file);
  }
+ function taxImageFallback(img){
+  img.onerror=null;
+  img.classList.add('taxonomy-image-fallback');
+  img.alt='صورة توضيحية غير متاحة';
+  img.src='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220"><rect width="320" height="220" rx="22" fill="#e7eaf2"/><circle cx="160" cy="94" r="49" fill="#cbd5ee"/><circle cx="145" cy="82" r="12" fill="#7187c5"/><circle cx="177" cy="104" r="8" fill="#7187c5"/><path d="M160 36v-15m0 146v17m64-90h15M81 94H66m139-45 11-11M104 139l-11 11m114 0 11 11M104 49 93 38" stroke="#7187c5" stroke-width="5" stroke-linecap="round"/><text x="160" y="193" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#53648f">BIOLOGY · SPECIMEN</text></svg>');
+ }
  function nodeAt(p){let list=tree,node=null;for(const index of p){node=list[index];list=node.children||[]}return node}
  function draw(){
   const node=path.length?nodeAt(path):null;
@@ -1509,7 +1541,7 @@ function renderClassificationLibrary(){
   const title=node?node.name:words.domains;
   const intro=node?node.desc:words.lead;
   const rankNames=en?['Domain','Kingdom','Phylum','Class','Order','Family','Genus','Species']:['فوق المملكة','المملكة','الشعبة','الطائفة','الرتبة','الفصيلة','الجنس','النوع'];
-  grid.innerHTML='<section class="taxonomy-explorer"><div class="taxonomy-explorer-top"><div class="taxonomy-overline">'+words.title+'</div><div class="taxonomy-explorer-heading">'+title+'</div><p class="taxonomy-explorer-lead">'+intro+'</p><div class="taxonomy-breadcrumb"><button type="button" class="taxonomy-crumb" data-tax-crumb="0">'+words.root+'</button>'+(crumbs?'<span class="taxonomy-crumb-sep">/</span>'+crumbs:'')+'</div></div>'+(path.length?'<button type="button" class="taxonomy-back" data-tax-back>← '+words.back+'</button>':'')+(items.length?'<div class="taxonomy-choice-grid">'+items.map((item,i)=>'<button type="button" class="taxonomy-choice" data-tax-child="'+i+'"><img class="taxonomy-choice-image" src="'+taxImage(item.name)+'" alt="" loading="lazy" onerror="this.classList.add(\'taxonomy-image-missing\');this.removeAttribute(\'src\')"><span class="taxonomy-choice-mark">↳</span><span class="taxonomy-choice-name">'+item.name+'</span><span class="taxonomy-choice-hint">'+(item.children&&item.children.length?words.open:words.leaf)+'</span><span class="taxonomy-choice-arrow">›</span></button>').join('')+'</div>':'<div class="taxonomy-leaf-panel"><img class="taxonomy-leaf-image" src="'+taxImage(node.name)+'" alt="'+node.name+'" loading="lazy" onerror="this.classList.add(\'taxonomy-image-missing\');this.removeAttribute(\'src\')"><div class="taxonomy-leaf-dot">●</div><h3>'+node.name+'</h3><p>'+intro+'</p>'+(node&&node.unit?'<a class="taxonomy-library-link" href="#'+node.unit+'">'+words.lesson+' ↗</a>':'')+'</div>')+(path.length===0?'<div class="taxonomy-ranks"><div class="taxonomy-branch-title">'+words.ranks+'</div><div class="taxonomy-rank-row">'+rankNames.map((x,i)=>'<span class="taxonomy-rank">'+(i?'<i>›</i>':'')+x+'</span>').join('')+'</div><p class="taxonomy-rank-note">'+(en?'Select a domain above to browse its kingdoms and groups.':'اختر مجالًا بالأعلى لاستعراض الممالك والمجموعات التابعة له.')+'</p></div><div class="taxonomy-separate-note">'+words.separate+': '+(en?'Viruses':'الفيروسات')+'</div>':'')+'</section>';
+  grid.innerHTML='<section class="taxonomy-explorer"><div class="taxonomy-explorer-top"><div class="taxonomy-overline">'+words.title+'</div><div class="taxonomy-explorer-heading">'+title+'</div><p class="taxonomy-explorer-lead">'+intro+'</p><div class="taxonomy-breadcrumb"><button type="button" class="taxonomy-crumb" data-tax-crumb="0">'+words.root+'</button>'+(crumbs?'<span class="taxonomy-crumb-sep">/</span>'+crumbs:'')+'</div></div>'+(path.length?'<button type="button" class="taxonomy-back" data-tax-back>← '+words.back+'</button>':'')+(items.length?'<div class="taxonomy-choice-grid">'+items.map((item,i)=>'<button type="button" class="taxonomy-choice" data-tax-child="'+i+'"><img class="taxonomy-choice-image" src="'+taxImage(item.name)+'" alt="" loading="lazy" onerror="taxImageFallback(this)"><span class="taxonomy-choice-mark">↳</span><span class="taxonomy-choice-name">'+item.name+'</span><span class="taxonomy-choice-hint">'+(item.children&&item.children.length?words.open:words.leaf)+'</span><span class="taxonomy-choice-arrow">›</span></button>').join('')+'</div>':'<div class="taxonomy-leaf-panel"><img class="taxonomy-leaf-image" src="'+taxImage(node.name)+'" alt="'+node.name+'" loading="lazy" onerror="taxImageFallback(this)"><div class="taxonomy-leaf-dot">●</div><h3>'+node.name+'</h3><p>'+intro+'</p>'+(node&&node.unit?'<a class="taxonomy-library-link" href="#'+node.unit+'">'+words.lesson+' ↗</a>':'')+'</div>')+(path.length===0?'<div class="taxonomy-ranks"><div class="taxonomy-branch-title">'+words.ranks+'</div><div class="taxonomy-rank-row">'+rankNames.map((x,i)=>'<span class="taxonomy-rank">'+(i?'<i>›</i>':'')+x+'</span>').join('')+'</div><p class="taxonomy-rank-note">'+(en?'Select a domain above to browse its kingdoms and groups.':'اختر مجالًا بالأعلى لاستعراض الممالك والمجموعات التابعة له.')+'</p></div><div class="taxonomy-separate-note">'+words.separate+': '+(en?'Viruses':'الفيروسات')+'</div>':'')+'</section>';
  }
  grid.onclick=e=>{
   const child=e.target.closest('[data-tax-child]');
