@@ -1714,6 +1714,12 @@ function renderClassificationLibrary(){
    else if(/الدعامية/.test(n)){label='BASIDIOMYCOTA · MUSHROOM';art='<path d="M160 118Q165 145 150 202H210Q195 145 200 118Z" fill="#e7d4b9" stroke="#9a8062" stroke-width="4"/><path d="M75 120Q85 42 180 42Q275 42 285 120Q180 155 75 120Z" fill="#c28a73" stroke="#8b5e55" stroke-width="5"/><path d="M100 125q80 30 160 0" stroke="#f7e8d9" stroke-width="5" fill="none"/>';}
    else if(/الناقصة/.test(n)){label='IMPERFECT FUNGI · CONIDIA';art='<path d="M180 200V95m0 60-50-52m50 30 50-55" stroke="#76a38d" stroke-width="8" fill="none"/><path d="M130 103l-20-28m20 28 0-36m100-19-22-27m22 27 0-36" stroke="#8c79b4" stroke-width="6" fill="none"/>'+[[110,75],[130,67],[150,77],[208,22],[230,22],[250,22]].map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="8" fill="#c0a6d8"/>').join('');}
    else{label='FUNGAL GROUP';art='<g fill="#d4b2a4" stroke="#986f64" stroke-width="4"><circle cx="125" cy="100" r="29"/><circle cx="180" cy="75" r="33"/><circle cx="235" cy="105" r="29"/></g><path d="M125 129v60m55-81v81m55-64v64" stroke="#986f64" stroke-width="6"/>';}
+  }else if(n==='أنسجة حقيقية'){
+   label='TRUE TISSUES · ANIMAL ORGANIZATION';
+   art='<g fill="#d9a2a4" stroke="#9b6572" stroke-width="4"><path d="M75 82Q110 40 145 82T215 82T285 82V175Q250 210 215 175T145 175T75 175Z"/><path d="M75 82Q110 120 145 82T215 82T285 82M75 175Q110 137 145 175T215 175T285 175" fill="none" stroke="#f7dfe0" stroke-width="5"/></g><g fill="#f5d7a8"><circle cx="112" cy="126" r="9"/><circle cx="180" cy="126" r="9"/><circle cx="248" cy="126" r="9"/></g>';
+  }else if(n==='تناظر جانبي'){
+   label='BILATERAL SYMMETRY · TWO SIMILAR HALVES';
+   art='<g transform="translate(180 124)"><path d="M0-88C-22-72-65-60-78-10Q-92 44-32 78L0 96Z" fill="#9bb6e8" stroke="#5b78b3" stroke-width="5"/><path d="M0-88C22-72 65-60 78-10Q92 44 32 78L0 96Z" fill="#c2d5f4" stroke="#5b78b3" stroke-width="5"/><path d="M0-102V105" stroke="#d18c63" stroke-width="4" stroke-dasharray="7 6"/></g>';
   }else if(/الإسفنجيات/.test(n)){
    label='PORIFERA · SPONGE';
    art='<path d="M105 198V90Q110 50 180 50T255 90V198Z" fill="#e5b68d" stroke="#9c765d" stroke-width="5"/>'+[[135,100],[180,88],[220,115],[150,145],[205,160],[128,177],[235,185]].map(p=>'<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="9" ry="14" fill="#8c6b55"/>').join('')+'<path d="M180 55V24m-22 38-14-33m44 33 14-33" stroke="#9c765d" stroke-width="5"/>';
