@@ -1543,7 +1543,8 @@ function renderClassificationLibrary(){
   const diatom = /دياتوم|diatom/i.test(n);
   const euglena = /يوجلين|euglena/i.test(n);
   const dinoflagellate = /سوطيات دوارة|dinoflagell/i.test(n);
-  const algae = /طحالب|algae|طحلب/i.test(n);
+  const algae = /طحالب|algae|طحلب|شبيهة بالنباتات|plant-like/i.test(n);
+  const fungusLike = /شبيهة بالفطريات|fungus-like/i.test(n);
   const slimeMold = /العفن الغروي|slime mold/i.test(n);
   const waterMold = /الفطر المائي|العفن المائي|water mold/i.test(n);
   const protist = /طلائعيات|protist|أوليات|protozo|الغروي|مائي/i.test(n);
@@ -1575,6 +1576,8 @@ function renderClassificationLibrary(){
    body='<g transform="translate(180 116)"><path d="M0-68C53-61 68-17 51 23C34 65-21 73-52 34C-82-3-53-58 0-68Z" fill="#d99b77" stroke="#9d654f" stroke-width="4"/><path d="M-54-7Q0 15 56-9M-4-65Q20-5-3 66" fill="none" stroke="#fff0d9" stroke-width="5"/><path d="M-2-65Q-30-115-65-104M55-5Q115-18 121-58" fill="none" stroke="#9d654f" stroke-width="4" stroke-linecap="round"/></g>';
   }else if(algae){
    body='<g fill="none" stroke="#5c9b78" stroke-width="12" stroke-linecap="round"><path d="M180 190 C150 154 160 115 133 84 C112 61 102 45 110 28"><animate attributeName="d" values="M180 190 C150 154 160 115 133 84 C112 61 102 45 110 28;M180 190 C166 154 143 116 154 82 C164 55 179 43 176 25;M180 190 C150 154 160 115 133 84 C112 61 102 45 110 28" dur="4s" repeatCount="indefinite"/></path><path d="M180 190 C205 152 202 119 230 88 C248 67 254 48 246 30"/><path d="M180 190 C175 150 183 112 180 66"/></g><g fill="#83b98e" stroke="#4f8968" stroke-width="2"><ellipse cx="110" cy="31" rx="15" ry="24" transform="rotate(-25 110 31)"/><ellipse cx="246" cy="32" rx="15" ry="24" transform="rotate(25 246 32)"/><ellipse cx="180" cy="66" rx="14" ry="23"/></g>';
+  }else if(fungusLike){
+   body='<g stroke="#8f79a9" stroke-width="9" fill="none" stroke-linecap="round"><path d="M180 196V104m0 50-55-48m55 28 57-55m-57 99-64 22m64-10 65 20"/><path d="M125 106l-20-26m20 26 2-34m55 8-15-31m15 31 23-28m34 0-18-28m18 28 22-20"/></g><g fill="#d6c1e8" stroke="#8f79a9" stroke-width="3"><circle cx="105" cy="80" r="13"/><circle cx="127" cy="72" r="12"/><circle cx="165" cy="53" r="12"/><circle cx="203" cy="51" r="12"/><circle cx="224" cy="29" r="12"/><circle cx="264" cy="42" r="12"/></g>';
   }else if(slimeMold){
    body='<g fill="none" stroke="#d19a55" stroke-width="13" stroke-linecap="round"><path d="M180 195C120 160 122 112 166 93S228 50 250 83M180 195C230 174 250 131 216 111S160 73 130 55M180 195C154 145 190 121 235 139S276 175 300 151M180 195C120 212 84 179 96 145"/></g><g fill="#d8ad69" stroke="#9c713e" stroke-width="3"><circle cx="166" cy="93" r="13"/><circle cx="250" cy="83" r="12"/><circle cx="130" cy="55" r="11"/><circle cx="300" cy="151" r="12"/></g>';
   }else if(waterMold){
@@ -1610,7 +1613,7 @@ function renderClassificationLibrary(){
   }else{
    body='<g transform="translate(180 116)"><path d="M-72 0 C-48-45 35-55 70-8 C89 18 55 59 8 53 C-36 49-87 37-72 0Z" fill="#9bc5bd" stroke="#4d8b83" stroke-width="4"/><ellipse cx="4" cy="0" rx="24" ry="19" fill="#8976b5" stroke="#fff" stroke-width="3"/><path d="M-46-5q28-35 51-6t52 1" fill="none" stroke="#e9fff7" stroke-width="5" stroke-linecap="round"/><g fill="#fff" opacity=".9"><circle cx="-32" cy="22" r="6"/><circle cx="38" cy="-23" r="6"/><circle cx="46" cy="21" r="4"/></g><animateTransform attributeName="transform" type="rotate" values="-3 0 0;3 0 0;-3 0 0" dur="4s" repeatCount="indefinite"/></g>';
   }
-  const label=bacterialShape?(/كروية|cocci/i.test(n)?'COCCI · SPHERICAL':/حلزونية|spirilla/i.test(n)?'SPIRILLA · SPIRAL':'BACILLI · ROD-SHAPED'):bacteria?'BACTERIUM · FLAGELLA':archaea?'ARCHAEA · CELL CLUSTER':virus?'VIRUS · CAPS​​ID':amoeba?'AMOEBA · PSEUDOPODS':paramecium?'PARAMECIUM · CILIA':diatom?'DIATOM · SILICA SHELL':algae?'ALGAE · PHOTOSYNTHESIS':fungus?'FUNGI · FRUITING BODY':animal?'ANIMAL GROUP':cell?'EUKARYOTIC CELL':'MICROSCOPIC SPECIMEN';
+  const label=bacterialShape?(/كروية|cocci/i.test(n)?'COCCI · SPHERICAL':/حلزونية|spirilla/i.test(n)?'SPIRILLA · SPIRAL':'BACILLI · ROD-SHAPED'):bacteria?'BACTERIUM · FLAGELLA':archaea?'ARCHAEA · CELL CLUSTER':virus?'VIRUS · CAPS​​ID':amoeba?'AMOEBA · PSEUDOPODS':paramecium?'PARAMECIUM · CILIA':diatom?'DIATOM · SILICA SHELL':algae?'ALGAE · PHOTOSYNTHESIS':fungusLike?'FUNGUS-LIKE PROTISTS':slimeMold?'SLIME MOLD':waterMold?'WATER MOLD':fungus?'FUNGI · FRUITING BODY':animal?'ANIMAL GROUP':cell?'EUKARYOTIC CELL':'MICROSCOPIC SPECIMEN';
   return wrap(body,label);
  }
  function taxLoadImage(img,name){ img.src=taxImage(name); }
