@@ -926,7 +926,7 @@ body.dark .taxonomy-atlas{background:linear-gradient(135deg,#282630,#222b39 55%,
 .domain-card.bact{border-top:4px solid #7b9ca7}.domain-card.arch{border-top:4px solid #c49a71}.domain-card.euk{border-top:4px solid #8d83bd}
 .taxonomy-note{margin-top:10px}
 @media(max-width:760px){.taxonomy-history,.taxonomy-domain-grid{grid-template-columns:1fr}.taxonomy-hierarchy{grid-template-columns:1fr}.taxonomy-levels{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
+.taxonomy-library-card{min-height:0!important;gap:12px!important}.taxonomy-library-card h3{margin:8px 0 2px!important}.taxonomy-tree{width:100%;display:grid;gap:12px;margin:4px 0 8px}.taxonomy-branch{padding:12px;border:1px solid var(--line);border-radius:15px;background:var(--paper2)}.taxonomy-branch-title{font-size:11px;font-weight:900;color:var(--ink);margin-bottom:9px;text-align:start}.taxonomy-nodes{display:flex;flex-wrap:wrap;gap:7px}.taxonomy-node{display:inline-flex;align-items:center;padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--white);font-size:11px;line-height:1.5;color:var(--ink)}.taxonomy-library-link{margin-top:auto!important;padding-top:8px}</style>
 </head>
 <body>
 <div class="top-progress"><span id="scrollProgress"></span></div>
@@ -1293,7 +1293,7 @@ function renderClassificationLibrary(){
   ['08','المفصليات','القشريات، والعنكبيات، وعديدات الأرجل (ذوات المئة رجل وذوات الألف رجل)، والحشرات؛ والتحول الكامل وغير الكامل.','المفصليات','unit-arthropods']
  ];
  const grid=$('#taxonomyLibraryGrid');if(!grid)return;
- grid.innerHTML=groups.map(g=>`<article class="taxonomy-library-card"><div class="taxonomy-library-number">${g[0]} / ${en?'FIELD':'التصنيف'}</div><h3>${g[1]}</h3><details class="taxonomy-card-details"><summary>${en?'View classification':'عرض التصنيف'} <span>＋</span></summary><div class="taxonomy-card-content"><p>${g[2]}</p><a href="#${g[4]}" class="taxonomy-library-link">${en?'Read the full lesson':'قراءة الدرس الكامل'} <span>↗</span></a></div></details></article>`).join('');
+ grid.innerHTML=groups.map(g=>{const parts=g[2].split(/[؛،;,.]/).map(x=>x.trim()).filter(Boolean);return `<article class="taxonomy-library-card"><div class="taxonomy-library-number">${g[0]} / ${en?'FIELD':'التصنيف'}</div><h3>${g[1]}</h3><div class="taxonomy-tree"><div class="taxonomy-branch"><div class="taxonomy-branch-title">${en?'Classification groups':'المجموعات التصنيفية'}</div><div class="taxonomy-nodes">${parts.map(x=>`<span class="taxonomy-node">${x}</span>`).join('')}</div></div></div><a href="#${g[4]}" class="taxonomy-library-link">${en?'Read the full lesson':'قراءة الدرس الكامل'} <span>↗</span></a></article>`}).join('');
  $('#classificationLibraryKicker').textContent=en?'BIOLOGY 1 / CLASSIFICATION INDEX':'أحياء 1 / فهرس التصنيفات';
  $('#classificationLibraryTitle').innerHTML=en?'A map of<br><em>classification.</em>':'خريطة<br><em>التصنيفات.</em>';
  $('#classificationLibraryLead').textContent=en?'A detailed index of classification systems and organism groups across the course, organized by textbook chapter for review.':'فهرس تفصيلي لأنظمة التصنيف ومجموعات المخلوقات الواردة في دروس المقرر، مرتب حسب فصول الكتاب لتسهيل المراجعة.';
