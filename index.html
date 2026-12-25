@@ -955,6 +955,8 @@ body.dark .taxonomy-atlas{background:linear-gradient(135deg,#282630,#222b39 55%,
 .taxonomy-choice:hover{transform:translateY(-2px);border-color:var(--blue);background:var(--white)}
 .taxonomy-choice-mark{grid-row:1/3;display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--white);color:var(--blue);font-size:17px}
 .taxonomy-choice-name{font-size:14px;font-weight:900;line-height:1.5;overflow-wrap:anywhere}
+.taxonomy-choice-desc{grid-column:3;grid-row:3;font-size:11px;line-height:1.7;color:var(--muted);margin-top:5px;white-space:normal;overflow-wrap:anywhere}
+.taxonomy-definition-label{font-size:10px;letter-spacing:.12em;font-weight:900;color:var(--blue);margin:10px 0 4px}
 .taxonomy-choice-hint{font-size:10px;color:var(--muted);margin-top:3px}
 .taxonomy-choice-arrow{grid-column:3;grid-row:1/3;font-size:22px;color:var(--blue);justify-self:end}
 .taxonomy-leaf-panel{max-width:650px;margin:0 auto;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--paper2);text-align:center}
@@ -990,13 +992,13 @@ body.dark .taxonomy-atlas{background:linear-gradient(135deg,#282630,#222b39 55%,
 .taxonomy-choice{
  display:grid!important;
  grid-template-columns:72px 30px minmax(0,1fr) 20px!important;
- grid-template-rows:auto auto!important;
+ grid-template-rows:auto auto auto!important;
  column-gap:10px!important;
  direction:rtl!important;
  text-align:right!important;
  min-height:104px!important;
 }
-.taxonomy-choice-image{grid-column:1!important;grid-row:1/3!important;width:72px!important;height:72px!important;min-width:72px!important;display:block!important;object-fit:cover!important}
+.taxonomy-choice-image{grid-column:1!important;grid-row:1/4!important;width:72px!important;height:72px!important;min-width:72px!important;display:block!important;object-fit:cover!important}
 .taxonomy-choice-mark{grid-column:2!important;grid-row:1/3!important}
 .taxonomy-choice-name{grid-column:3!important;grid-row:1!important;min-width:0!important;white-space:normal!important;word-break:normal!important;overflow-wrap:break-word!important;line-height:1.65!important}
 .taxonomy-choice-hint{grid-column:3!important;grid-row:2!important;min-width:0!important;white-space:normal!important;word-break:normal!important;overflow-wrap:break-word!important}
@@ -1414,11 +1416,11 @@ function renderClassificationLibrary(){
   {name:'البكتيريا',desc:'مجال البكتيريا، ومخلوقاته بدائية النوى.',unit:'unit-viruses',children:[
    {name:'مملكة البكتيريا',desc:'خلايا بدائية النوى وجدارها يحتوي على الببتيدوجلايكان.',unit:'unit-viruses',children:[
     {name:'أشكال البكتيريا',desc:'تظهر البكتيريا بأشكال كروية وعصوية وحلزونية.',children:['كروية','عصوية','حلزونية'].map(name=>({name,desc:'أحد الأشكال المذكورة للبكتيريا.'}))},
-    {name:'التكاثر',desc:'تتكاثر البكتيريا بالانقسام الثنائي، وقد يحدث الاقتران.',children:['الانقسام الثنائي','الاقتران'].map(name=>({name,desc:'طريقة أو عملية مرتبطة بتكاثر البكتيريا.'}))}
+    {name:'التكاثر',desc:'تتكاثر البكتيريا لاجنسيًا غالبًا بالانقسام الثنائي؛ وقد تتبادل المادة الوراثية بعملية الاقتران.',children:['الانقسام الثنائي','الاقتران'].map(name=>({name,desc:'تنقسم الخلية البكتيرية بعد تضاعف مادتها الوراثية، فتنتج خليتان متماثلتان وراثيًا غالبًا.'}))}
    ]}
   ]},
   {name:'البدائيات',desc:'مجال يضم مخلوقات بدائية النوى، جدارها لا يحتوي على الببتيدوجلايكان.',unit:'unit-classification',children:[
-   {name:'أمثلة البدائيات',desc:'من أمثلتها مخلوقات محبة للظروف القاسية.',children:['محبة للحرارة والحموضة','محبة للملوحة','مولدة للميثان'].map(name=>({name,desc:'مجموعة من أمثلة البدائيات المذكورة في المرجع.'}))}
+   {name:'أمثلة البدائيات',desc:'من أمثلتها مخلوقات محبة للظروف القاسية.',children:['محبة للحرارة والحموضة','محبة للملوحة','مولدة للميثان'].map(name=>({name,desc:'تعيش هذه المجموعة في بيئة ذات ظروف قاسية، وتتميز بخصائص تساعدها على التكيف.'}))}
   ]},
   {name:'حقيقية النوى',desc:'مجال يضم الممالك ذات الخلايا حقيقية النوى.',unit:'unit-classification',children:[
    {name:'الطلائعيات',desc:'تُقسم في المرجع إلى مجموعات شبيهة بالحيوانات والنباتات والفطريات.',unit:'unit-protists',children:[
@@ -1535,8 +1537,8 @@ function renderClassificationLibrary(){
    body+
    '<text x="180" y="231" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" letter-spacing="2" fill="#526487">'+label+'</text></svg>');
   const bacterialShape = /كروية|عصوية|حلزونية|cocci|bacilli|spirilla/i.test(n);
-  const bacteria = /بكتير|bacter/i.test(n) || bacterialShape;
-  const archaea = /بدائي|archaea/i.test(n);
+  const bacteria = /بكتير|bacter|الانقسام الثنائي|الاقتران|التكاثر/i.test(n) || bacterialShape;
+  const archaea = /بدائي|archaea|محبة للحرارة|محبة للملوحة|مولدة للميثان/i.test(n);
   const virus = /فيروس|virus|^DNA$|^RNA$|بريونات|prion|المادة الوراثية|الدورة التحللية|الدورة الاندماجية|التكاثر الفيروسي|lytic cycle|lysogenic cycle/i.test(n);
   const virusDNA = /^DNA$|فيروسات DNA|DNA viruses/i.test(n);
   const virusRNA = /^RNA$|فيروسات RNA|RNA viruses/i.test(n);
@@ -1546,7 +1548,7 @@ function renderClassificationLibrary(){
   const diatom = /دياتوم|diatom/i.test(n);
   const euglena = /يوجلين|euglena/i.test(n);
   const dinoflagellate = /سوطيات دوارة|dinoflagell/i.test(n);
-  const algae = /طحالب|algae|طحلب|شبيهة بالنباتات|plant-like/i.test(n);
+  const algae = /طحالب|algae|طحلب|شبيهة بالنباتات|plant-like|الذهبية/i.test(n);
   const fungusLike = /شبيهة بالفطريات|fungus-like/i.test(n);
   const slimeMold = /العفن الغروي|slime mold/i.test(n);
   const waterMold = /الفطر المائي|العفن المائي|water mold/i.test(n);
@@ -1563,6 +1565,15 @@ function renderClassificationLibrary(){
    }else{
     body='<g transform="translate(180 116) rotate(-18)"><rect x="-82" y="-34" width="164" height="68" rx="34" fill="#83c6b8" stroke="#397f79" stroke-width="4"/><path d="M-42-5 C-8-48 9 43 48-8" fill="none" stroke="#28746f" stroke-width="5" stroke-linecap="round"/><circle cx="-53" cy="-9" r="5" fill="#e7fff8"/><circle cx="52" cy="10" r="5" fill="#e7fff8"/><g stroke="#397f79" stroke-width="2.5" stroke-linecap="round"><path d="M-58-28l-9-15m-12 42-19 4m30 27-8 15M58-28l9-15m12 42 19 4m-30 27 8 15"/></g><path d="M80 0q54-14 72 25t41 0" fill="none" stroke="#397f79" stroke-width="3" stroke-linecap="round"><animate attributeName="d" values="M80 0q54-14 72 25t41 0;M80 0q54 23 72-15t41 0;M80 0q54-14 72 25t41 0" dur="1.5s" repeatCount="indefinite"/></path></g>';
    }
+  }else if(bacteria && /الانقسام الثنائي|التكاثر/i.test(n)){
+   body='<g transform="translate(180 116)"><ellipse cx="-34" cy="0" rx="65" ry="35" fill="#8bc7b8" stroke="#397f79" stroke-width="5"/><ellipse cx="34" cy="0" rx="65" ry="35" fill="#8bc7b8" stroke="#397f79" stroke-width="5"/><path d="M0-33V33" stroke="#397f79" stroke-width="5" stroke-dasharray="5 5"/></g>';
+  }else if(bacteria && /الاقتران/i.test(n)){
+   body='<g transform="translate(180 116)"><rect x="-130" y="-40" width="105" height="58" rx="29" fill="#8bc7b8" stroke="#397f79" stroke-width="4"/><rect x="25" y="-40" width="105" height="58" rx="29" fill="#8bc7b8" stroke="#397f79" stroke-width="4"/><path d="M-25-10Q0-65 25-10" fill="none" stroke="#397f79" stroke-width="6"/></g>';
+  }else if(archaea){
+   if(/محبة للحرارة|therm/i.test(n)) body='<g transform="translate(180 125)"><path d="M-80 55Q-115 0-65-40Q-40-95 0-45Q35-105 72-45Q118 5 70 55Z" fill="#e9a16e" stroke="#a75e45" stroke-width="5"/><path d="M-45 30Q-70-10-25-55M0 35Q-20-10 18-70M42 35Q70-5 40-42" fill="none" stroke="#fff0d8" stroke-width="7"/></g>';
+   else if(/محبة للملوحة|halo/i.test(n)) body='<g transform="translate(180 116)"><path d="M0-75L22-26 76-42 43 4 78 50 21 34 0 78-22 34-78 50-43 4-76-42-22-26Z" fill="#d88ca0" stroke="#98566f" stroke-width="4"/><g fill="#fff1f5"><circle cx="-20" cy="-5" r="7"/><circle cx="20" cy="12" r="7"/></g></g>';
+   else if(/مولدة للميثان|methan/i.test(n)) body='<g transform="translate(180 116)"><path d="M-55 55Q-95 15-45-15Q-50-65 0-82Q42-50 28-18Q88 5 54 55Z" fill="#c4a477" stroke="#826747" stroke-width="5"/><path d="M0 42Q-22 8 0-18Q24-40 5-65" fill="none" stroke="#fff0c8" stroke-width="6"/></g>';
+   else body='<g fill="#d4a56e" stroke="#94683f" stroke-width="3"><circle cx="145" cy="100" r="29"/><circle cx="190" cy="91" r="31"/><circle cx="213" cy="132" r="27"/><circle cx="165" cy="145" r="30"/><circle cx="126" cy="143" r="22"/></g>';
   }else if(archaea){
    body='<g fill="#d4a56e" stroke="#94683f" stroke-width="3"><circle cx="145" cy="100" r="29"><animate attributeName="cy" values="100;96;100" dur="2s" repeatCount="indefinite"/></circle><circle cx="190" cy="91" r="31"/><circle cx="213" cy="132" r="27"/><circle cx="165" cy="145" r="30"/><circle cx="126" cy="143" r="22"/></g><g fill="none" stroke="#94683f" stroke-width="2"><path d="M145 75q-8 22 5 48m35-58q-13 30 6 50m23 4q-20 12-4 36m-57-16q-15-10-26 10"/></g><g stroke="#94683f" stroke-width="2.5" stroke-linecap="round"><path d="M120 91q-28-30-43-6m140-21q26-22 39-2m-15 88q30 13 42 34"/></g>';
   }else if(virus){
@@ -1585,6 +1596,14 @@ function renderClassificationLibrary(){
    body='<path d="M180 47C229 61 247 113 220 160C198 199 148 190 132 151C110 99 132 53 180 47Z" fill="#8fc89b" stroke="#4c8d69" stroke-width="4"/><ellipse cx="177" cy="117" rx="24" ry="18" fill="#6d8ab0"/><circle cx="153" cy="91" r="9" fill="#d98a76"/><path d="M180 49Q210 8 245 22" fill="none" stroke="#4c8d69" stroke-width="4" stroke-linecap="round"/><path d="M151 78q30-18 58 5m-67 57q35 27 69 3" fill="none" stroke="#d9f0c9" stroke-width="5"/>';
   }else if(dinoflagellate){
    body='<g transform="translate(180 116)"><path d="M0-68C53-61 68-17 51 23C34 65-21 73-52 34C-82-3-53-58 0-68Z" fill="#d99b77" stroke="#9d654f" stroke-width="4"/><path d="M-54-7Q0 15 56-9M-4-65Q20-5-3 66" fill="none" stroke="#fff0d9" stroke-width="5"/><path d="M-2-65Q-30-115-65-104M55-5Q115-18 121-58" fill="none" stroke="#9d654f" stroke-width="4" stroke-linecap="round"/></g>';
+  }else if(algae && /ذهبية/i.test(n)){
+   body='<g transform="translate(180 116)"><ellipse cx="0" cy="0" rx="75" ry="42" fill="#d5b86c" stroke="#92743d" stroke-width="4"/><path d="M-65-8Q-30-42 0-8T65-8M-65 13Q-30-20 0 13T65 13" fill="none" stroke="#fff0bd" stroke-width="5"/></g>';
+  }else if(algae && /البنية/i.test(n)){
+   body='<g stroke="#9b7046" stroke-width="8" fill="none" stroke-linecap="round"><path d="M180 205Q155 160 165 120T130 38M180 205Q205 155 200 115T245 35M180 205Q180 145 180 55"/></g><g fill="#bd9869" stroke="#8e6944" stroke-width="3"><ellipse cx="130" cy="40" rx="20" ry="30"/><ellipse cx="245" cy="38" rx="20" ry="30"/><ellipse cx="180" cy="58" rx="18" ry="27"/></g>';
+  }else if(algae && /الحمراء/i.test(n)){
+   body='<g fill="none" stroke="#b65d78" stroke-width="9" stroke-linecap="round"><path d="M180 205V120m0 35-48-43m48 25 53-52m-53 95-65 25m65-14 67 22"/></g><g fill="#d98da4"><circle cx="132" cy="117" r="11"/><circle cx="233" cy="83" r="11"/></g>';
+  }else if(algae && /الخضراء/i.test(n)){
+   body='<g stroke="#4c9b67" stroke-width="9" fill="none" stroke-linecap="round"><path d="M180 205V70m0 95-55-48m55 20 55-54m-55 10-2-60"/></g><g fill="#85c98a" stroke="#4c9b67" stroke-width="3"><ellipse cx="125" cy="117" rx="18" ry="31"/><ellipse cx="235" cy="63" rx="18" ry="31"/></g>';
   }else if(algae){
    body='<g fill="none" stroke="#5c9b78" stroke-width="12" stroke-linecap="round"><path d="M180 190 C150 154 160 115 133 84 C112 61 102 45 110 28"><animate attributeName="d" values="M180 190 C150 154 160 115 133 84 C112 61 102 45 110 28;M180 190 C166 154 143 116 154 82 C164 55 179 43 176 25;M180 190 C150 154 160 115 133 84 C112 61 102 45 110 28" dur="4s" repeatCount="indefinite"/></path><path d="M180 190 C205 152 202 119 230 88 C248 67 254 48 246 30"/><path d="M180 190 C175 150 183 112 180 66"/></g><g fill="#83b98e" stroke="#4f8968" stroke-width="2"><ellipse cx="110" cy="31" rx="15" ry="24" transform="rotate(-25 110 31)"/><ellipse cx="246" cy="32" rx="15" ry="24" transform="rotate(25 246 32)"/><ellipse cx="180" cy="66" rx="14" ry="23"/></g>';
   }else if(fungusLike){
@@ -1666,7 +1685,7 @@ function renderClassificationLibrary(){
   const title=node?node.name:words.domains;
   const intro=node?node.desc:words.lead;
   const rankNames=en?['Domain','Kingdom','Phylum','Class','Order','Family','Genus','Species']:['فوق المملكة','المملكة','الشعبة','الطائفة','الرتبة','الفصيلة','الجنس','النوع'];
-  grid.innerHTML='<section class="taxonomy-explorer"><div class="taxonomy-explorer-top"><div class="taxonomy-overline">'+words.title+'</div><div class="taxonomy-explorer-heading">'+title+'</div><p class="taxonomy-explorer-lead">'+intro+'</p><div class="taxonomy-breadcrumb"><button type="button" class="taxonomy-crumb" data-tax-crumb="0">'+words.root+'</button>'+(crumbs?'<span class="taxonomy-crumb-sep">/</span>'+crumbs:'')+'</div></div>'+(path.length?'<button type="button" class="taxonomy-back" data-tax-back>← '+words.back+'</button>':'')+(items.length?'<div class="taxonomy-choice-grid">'+items.map((item,i)=>'<button type="button" class="taxonomy-choice" data-tax-child="'+i+'"><img class="taxonomy-choice-image" src="'+taxImage(item.name)+'" alt="" loading="lazy" onerror="taxImageFallback(this)"><span class="taxonomy-choice-mark">↳</span><span class="taxonomy-choice-name">'+item.name+'</span><span class="taxonomy-choice-hint">'+(item.children&&item.children.length?words.open:words.leaf)+'</span><span class="taxonomy-choice-arrow">›</span></button>').join('')+'</div>':'<div class="taxonomy-leaf-panel"><img class="taxonomy-leaf-image" src="'+taxImage(node.name)+'" alt="'+node.name+'" loading="lazy" onerror="taxImageFallback(this)"><div class="taxonomy-leaf-dot">●</div><h3>'+node.name+'</h3><p>'+intro+'</p>'+(node&&node.unit?'<a class="taxonomy-library-link" href="#'+node.unit+'">'+words.lesson+' ↗</a>':'')+'</div>')+(path.length===0?'<div class="taxonomy-ranks"><div class="taxonomy-branch-title">'+words.ranks+'</div><div class="taxonomy-rank-row">'+rankNames.map((x,i)=>'<span class="taxonomy-rank">'+(i?'<i>›</i>':'')+x+'</span>').join('')+'</div><p class="taxonomy-rank-note">'+(en?'Select a domain above to browse its kingdoms and groups.':'اختر مجالًا بالأعلى لاستعراض الممالك والمجموعات التابعة له.')+'</p></div><div class="taxonomy-separate-note">'+words.separate+': '+(en?'Viruses':'الفيروسات')+'</div>':'')+'</section>';
+  grid.innerHTML='<section class="taxonomy-explorer"><div class="taxonomy-explorer-top"><div class="taxonomy-overline">'+words.title+'</div><div class="taxonomy-explorer-heading">'+title+'</div><p class="taxonomy-explorer-lead">'+intro+'</p><div class="taxonomy-breadcrumb"><button type="button" class="taxonomy-crumb" data-tax-crumb="0">'+words.root+'</button>'+(crumbs?'<span class="taxonomy-crumb-sep">/</span>'+crumbs:'')+'</div></div>'+(path.length?'<button type="button" class="taxonomy-back" data-tax-back>← '+words.back+'</button>':'')+(items.length?'<div class="taxonomy-choice-grid">'+items.map((item,i)=>'<button type="button" class="taxonomy-choice" data-tax-child="'+i+'"><img class="taxonomy-choice-image" src="'+taxImage(item.name)+'" alt="" loading="lazy" onerror="taxImageFallback(this)"><span class="taxonomy-choice-mark">↳</span><span class="taxonomy-choice-name">'+item.name+'</span><span class="taxonomy-choice-hint">'+(item.children&&item.children.length?words.open:words.leaf)+'</span><span class="taxonomy-choice-desc">'+(item.desc||'')+'</span><span class="taxonomy-choice-arrow">›</span></button>').join('')+'</div>':'<div class="taxonomy-leaf-panel"><img class="taxonomy-leaf-image" src="'+taxImage(node.name)+'" alt="'+node.name+'" loading="lazy" onerror="taxImageFallback(this)"><div class="taxonomy-leaf-dot">●</div><div class="taxonomy-definition-label">'+(en?'DEFINITION':'التعريف العلمي')+'</div><h3>'+node.name+'</h3><p>'+intro+'</p>'+(node&&node.unit?'<a class="taxonomy-library-link" href="#'+node.unit+'">'+words.lesson+' ↗</a>':'')+'</div>')+(path.length===0?'<div class="taxonomy-ranks"><div class="taxonomy-branch-title">'+words.ranks+'</div><div class="taxonomy-rank-row">'+rankNames.map((x,i)=>'<span class="taxonomy-rank">'+(i?'<i>›</i>':'')+x+'</span>').join('')+'</div><p class="taxonomy-rank-note">'+(en?'Select a domain above to browse its kingdoms and groups.':'اختر مجالًا بالأعلى لاستعراض الممالك والمجموعات التابعة له.')+'</p></div><div class="taxonomy-separate-note">'+words.separate+': '+(en?'Viruses':'الفيروسات')+'</div>':'')+'</section>';
   // Attach error handlers programmatically; inline handlers inside innerHTML may be blocked by browser policy.
   grid.querySelectorAll('.taxonomy-choice-image,.taxonomy-leaf-image').forEach(img=>{
    img.addEventListener('error',()=>taxImageFallback(img),{once:true});
