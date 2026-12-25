@@ -1533,6 +1533,15 @@ function renderClassificationLibrary(){
   img.alt='صورة توضيحية غير متاحة';
   img.src='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220"><rect width="320" height="220" rx="22" fill="#e7eaf2"/><circle cx="160" cy="94" r="49" fill="#cbd5ee"/><circle cx="145" cy="82" r="12" fill="#7187c5"/><circle cx="177" cy="104" r="8" fill="#7187c5"/><path d="M160 36v-15m0 146v17m64-90h15M81 94H66m139-45 11-11M104 139l-11 11m114 0 11 11M104 49 93 38" stroke="#7187c5" stroke-width="5" stroke-linecap="round"/><text x="160" y="193" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#53648f">BIOLOGY · SPECIMEN</text></svg>');
  }
+ // Expose the fallback handler so image error events created through innerHTML can call it.
+ window.taxImageFallback=taxImageFallback;
+ // Correct several common Commons filenames used by the taxonomy cards.
+ taxImageFiles['البكتيريا']='Escherichia coli (SEM).jpg';
+ taxImageFiles['Bacteria']='Escherichia coli (SEM).jpg';
+ taxImageFiles['مملكة البكتيريا الحقيقية']='Escherichia coli (SEM).jpg';
+ taxImageFiles['Eubacteria']='Escherichia coli (SEM).jpg';
+ taxImageFiles['الفطريات']='Agaricus bisporus (1).jpg';
+ taxImageFiles['Fungi']='Agaricus bisporus (1).jpg';
  function nodeAt(p){let list=tree,node=null;for(const index of p){node=list[index];list=node.children||[]}return node}
  function draw(){
   const node=path.length?nodeAt(path):null;
