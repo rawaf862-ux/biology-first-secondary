@@ -2356,4 +2356,73 @@ $('#navLinks').innerHTML=chapterNavMarkup(false);renderChapterRail();renderClass
 </script>
 
 
+
+<style id="immersive-scroll-depth">
+/* Scroll-driven depth pass: progressive 3D perspective without WebGL. */
+:root{--scroll-depth:0}
+.hero-art{transform:translate3d(0,calc(var(--hero-shift,0)*1px),0);transform-style:preserve-3d;will-change:transform}
+.hero-art .halo{transform:translateZ(-34px) rotateX(8deg)}
+.hero-art .cell-svg{transform:translateZ(48px);backface-visibility:hidden}
+.story-stage{perspective:1200px;transform-style:preserve-3d}
+.story-stage:before{transform:translateZ(-70px) rotateX(calc(var(--story-tilt,0)*1deg))}
+.story-stage:after{transform:translateZ(35px) rotateX(68deg) rotate(var(--story-orbit,0deg))}
+.story-stage-art{transform-style:preserve-3d;will-change:transform}
+.story-stage-art svg{transform:translateZ(54px);backface-visibility:hidden}
+.chapter-visual{perspective:1100px;transform-style:preserve-3d;will-change:transform;transition:box-shadow .6s ease}
+.chapter-visual svg{transform:translateZ(42px) rotateX(var(--specimen-rx,0deg)) rotateY(var(--specimen-ry,0deg));transform-style:preserve-3d;backface-visibility:hidden}
+.chapter-visual:before{transform:translateZ(-65px) rotateX(68deg)}
+.chapter.is-in-view .chapter-visual{box-shadow:inset 0 0 0 1px #ffffff85,0 36px 90px color-mix(in srgb,var(--accent) 18%,transparent)}
+.story-stage-tag,.story-stage-count,.visual-caption{transform:translateZ(22px)}
+@media(max-width:760px){
+ .hero-art{transform:none!important}
+ .chapter-visual{min-height:350px;perspective:850px}
+ .chapter-visual svg{transform:translateZ(18px)!important}
+ .story-stage{perspective:850px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-art,.story-stage,.story-stage-art,.chapter-visual,.chapter-visual svg{transform:none!important;will-change:auto!important}
+}
+</style>
+
+
+<script id="scroll-driven-depth-engine">
+(()=>{
+ const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce)return;
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+ let raf=0;
+ const hero=document.querySelector('.hero-art');
+ const stage=document.querySelector('.story-stage');
+ const visuals=[...document.querySelectorAll('.chapter-visual')];
+ const chapters=[...document.querySelectorAll('.chapter')];
+ function paint(){
+  raf=0;
+  const vh=window.innerHeight||800;
+  if(hero){
+   const r=hero.getBoundingClientRect();
+   hero.style.setProperty('--hero-shift',String(clamp(-r.top*.055,-26,34)));
+  }
+  if(stage){
+   const r=stage.getBoundingClientRect();
+   const p=clamp((vh*.78-r.top)/(vh+r.height*.35),0,1);
+   stage.style.setProperty('--story-tilt',(p-.5)*-7);
+   stage.style.setProperty('--story-orbit',String((p-.5)*26)+'deg');
+  }
+  visuals.forEach((el)=>{
+   const r=el.getBoundingClientRect();
+   const p=clamp((vh-r.top)/(vh+r.height),0,1);
+   const distance=(p-.5);
+   el.style.transform='perspective(1100px) rotateX('+(distance*-7)+'deg) rotateY('+(distance*5)+'deg) translateY('+(Math.abs(distance)*-10)+'px)';
+   el.style.setProperty('--specimen-rx',(distance*-3)+'deg');
+   el.style.setProperty('--specimen-ry',(distance*4)+'deg');
+   el.closest('.chapter')?.classList.toggle('is-in-view',r.top<vh*.72&&r.bottom>vh*.25);
+  });
+ }
+ function request(){if(!raf)raf=requestAnimationFrame(paint)}
+ window.addEventListener('scroll',request,{passive:true});
+ window.addEventListener('resize',request,{passive:true});
+ paint();
+})();
+</script>
+
 </body></html>
