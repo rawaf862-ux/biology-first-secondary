@@ -1537,7 +1537,10 @@ function renderClassificationLibrary(){
   const bacterialShape = /كروية|عصوية|حلزونية|cocci|bacilli|spirilla/i.test(n);
   const bacteria = /بكتير|bacter/i.test(n) || bacterialShape;
   const archaea = /بدائي|archaea/i.test(n);
-  const virus = /فيروس|virus/i.test(n);
+  const virus = /فيروس|virus|^DNA$|^RNA$|بريونات|prion|المادة الوراثية|الدورة التحللية|الدورة الاندماجية|التكاثر الفيروسي|lytic cycle|lysogenic cycle/i.test(n);
+  const virusDNA = /^DNA$|فيروسات DNA|DNA viruses/i.test(n);
+  const virusRNA = /^RNA$|فيروسات RNA|RNA viruses/i.test(n);
+  const prion = /بريونات|prion/i.test(n);
   const amoeba = /أميبا|اميبا|amoeba|شبيهة بالحيوانات|animal-like/i.test(n);
   const paramecium = /براميسيوم|paramecium|هدبيات|ciliates/i.test(n);
   const diatom = /دياتوم|diatom/i.test(n);
@@ -1549,7 +1552,7 @@ function renderClassificationLibrary(){
   const waterMold = /الفطر المائي|العفن المائي|water mold/i.test(n);
   const protist = /طلائعيات|protist|أوليات|protozo|الغروي|مائي/i.test(n);
   const fungus = /فطر|fung|عفن|mold|خمير|yeast|اقتراني|كيسي|دعامي|ناقص|لزجة|مختلطة/i.test(n);
-  const animal = /حيوان|رخويات|مفصليات|ديدان|إسفنج|لاسعات|حبليات|شوكيات|تناظر|تجويف|أنسجة|الطبقات الجنينية|بدائية الفم|ثانوية الفم|animal|mollusk|arthropod|worm|chordate|spong|cnid|symmetry|coelom|embryonic/i.test(n);
+  const animal = /حيوان|رخويات|مفصليات|ديدان|إسفنج|لاسعات|حبليات|شوكيات|تناظر|تجويف|أنسجة|الطبقات الجنينية|بدائية الفم|ثانوية الفم|الأرجل|الأشواك|الهيودينا|قليلة الأشواك|عديدة الأشواك|بطنيات|مصراع|رأسيات|قشريات|عنكبيات|حشرات|حبليات|لا أنسجة|animal|mollusk|arthropod|worm|chordate|spong|cnid|symmetry|coelom|embryonic|centipede|millipede|insect|crustacean|arachnid/i.test(n);
   const cell = /حقيقية النوى|eukarya|خلية حقيقية/i.test(n);
   let body='';
   if(bacteria){
@@ -1563,7 +1566,15 @@ function renderClassificationLibrary(){
   }else if(archaea){
    body='<g fill="#d4a56e" stroke="#94683f" stroke-width="3"><circle cx="145" cy="100" r="29"><animate attributeName="cy" values="100;96;100" dur="2s" repeatCount="indefinite"/></circle><circle cx="190" cy="91" r="31"/><circle cx="213" cy="132" r="27"/><circle cx="165" cy="145" r="30"/><circle cx="126" cy="143" r="22"/></g><g fill="none" stroke="#94683f" stroke-width="2"><path d="M145 75q-8 22 5 48m35-58q-13 30 6 50m23 4q-20 12-4 36m-57-16q-15-10-26 10"/></g><g stroke="#94683f" stroke-width="2.5" stroke-linecap="round"><path d="M120 91q-28-30-43-6m140-21q26-22 39-2m-15 88q30 13 42 34"/></g>';
   }else if(virus){
-   body='<g transform="translate(180 103)"><path d="M-34-43 0-61 34-43 34-5 0 15-34-5Z" fill="#8e9bdd" stroke="#5368a9" stroke-width="4"/><path d="M-34-43 0-24 34-43M0-24v39" fill="none" stroke="#e9edff" stroke-width="3"/><path d="M0 15v58m-13 0h26m-13 0-25 28m25-28 25 28" fill="none" stroke="#5368a9" stroke-width="5" stroke-linecap="round"/><g stroke="#5368a9" stroke-width="3" stroke-linecap="round"><path d="M-34-5l-26 24m26-24-34-3m102 3 26 24M34-5l34-3"/></g><path d="M-19-38q19-17 38 0t0 25q-19 17-38 0t0-25" fill="none" stroke="#fff" stroke-width="4"><animate attributeName="d" values="M-19-38q19-17 38 0t0 25q-19 17-38 0t0-25;M-19-35q19-12 38 0t0 20q-19 12-38 0t0-20;M-19-38q19-17 38 0t0 25q-19 17-38 0t0-25" dur="3s" repeatCount="indefinite"/></path><animateTransform attributeName="transform" type="rotate" values="-4 0 0;4 0 0;-4 0 0" dur="4s" repeatCount="indefinite"/></g>';
+   if(prion){
+    body='<g transform="translate(180 116)" fill="none" stroke="#a77bb5" stroke-width="13" stroke-linecap="round"><path d="M-90-5 C-70-75-25-55-30 0S10 68 28 8S80-68 92-12"><animate attributeName="d" values="M-90-5 C-70-75-25-55-30 0S10 68 28 8S80-68 92-12;M-90 8 C-70-55-25-75-30-5S10 58 28 0S80-50 92 8;M-90-5 C-70-75-25-55-30 0S10 68 28 8S80-68 92-12" dur="4s" repeatCount="indefinite"/></path><path d="M-60 54q25-40 48 0t50 0 46 0" stroke="#d4a6d9" stroke-width="7"/></g>';
+   }else if(virusDNA){
+    body='<g transform="translate(180 116)"><path d="M-34-43 0-61 34-43 34-5 0 15-34-5Z" fill="#8e9bdd" stroke="#5368a9" stroke-width="4"/><path d="M-34-43 0-24 34-43M0-24v39" fill="none" stroke="#e9edff" stroke-width="3"/><path d="M0 15v58m-13 0h26m-13 0-25 28m25-28 25 28" fill="none" stroke="#5368a9" stroke-width="5" stroke-linecap="round"/><path d="M-19-38q19-17 38 0t0 25q-19 17-38 0t0-25" fill="none" stroke="#fff" stroke-width="4"/></g>';
+   }else if(virusRNA){
+    body='<g transform="translate(180 116)"><circle r="67" fill="#e7a47c" stroke="#a86652" stroke-width="5"/><circle r="52" fill="#f4c9a5" stroke="#fff0df" stroke-width="4"/><path d="M-36-20q22-40 45-5t-2 44q-22 24-40-2t-3-37q18-17 32 3" fill="none" stroke="#a34e6c" stroke-width="6" stroke-linecap="round"/><g stroke="#a86652" stroke-width="5" stroke-linecap="round"><path d="M0-67v-19m45 38 16-13m22 61 18 3M-45 38l-16 13m-22-61-18-3"/></g></g>';
+   }else{
+    body='<g transform="translate(180 103)"><path d="M-34-43 0-61 34-43 34-5 0 15-34-5Z" fill="#8e9bdd" stroke="#5368a9" stroke-width="4"/><path d="M-34-43 0-24 34-43M0-24v39" fill="none" stroke="#e9edff" stroke-width="3"/><path d="M0 15v58m-13 0h26m-13 0-25 28m25-28 25 28" fill="none" stroke="#5368a9" stroke-width="5" stroke-linecap="round"/><g stroke="#5368a9" stroke-width="3" stroke-linecap="round"><path d="M-34-5l-26 24m26-24-34-3m102 3 26 24M34-5l34-3"/></g><path d="M-19-38q19-17 38 0t0 25q-19 17-38 0t0-25" fill="none" stroke="#fff" stroke-width="4"/></g>';
+   }
   }else if(amoeba){
    body='<path d="M90 120 C67 93 96 77 113 67 C111 35 148 39 164 57 C193 33 215 59 211 80 C248 73 271 104 248 127 C276 159 244 184 215 171 C191 203 163 181 149 168 C115 190 91 163 104 143Z" fill="#a8c6ec" stroke="#5f80b7" stroke-width="4"><animate attributeName="d" dur="4s" repeatCount="indefinite" values="M90 120 C67 93 96 77 113 67 C111 35 148 39 164 57 C193 33 215 59 211 80 C248 73 271 104 248 127 C276 159 244 184 215 171 C191 203 163 181 149 168 C115 190 91 163 104 143Z;M83 119 C71 88 108 78 125 61 C143 40 164 53 174 72 C207 41 232 70 220 92 C257 92 263 119 239 140 C249 170 218 186 194 168 C161 194 143 171 131 158 C102 177 78 153 95 137Z;M90 120 C67 93 96 77 113 67 C111 35 148 39 164 57 C193 33 215 59 211 80 C248 73 271 104 248 127 C276 159 244 184 215 171 C191 203 163 181 149 168 C115 190 91 163 104 143Z"/></path><circle cx="177" cy="115" r="19" fill="#826db2" stroke="#fff" stroke-width="4"/><circle cx="142" cy="91" r="8" fill="#fff" opacity=".8"/><circle cx="209" cy="146" r="7" fill="#fff" opacity=".8"/>';
   }else if(paramecium){
@@ -1605,6 +1616,21 @@ function renderClassificationLibrary(){
     body='<path d="M55 134Q85 67 130 126T215 126T305 126" fill="none" stroke="#d89c83" stroke-width="34" stroke-linecap="round"/><path d="M55 134Q85 67 130 126T215 126T305 126" fill="none" stroke="#fff0e6" stroke-width="4" stroke-dasharray="3 13"/><g stroke="#a96f69" stroke-width="2"><path d="M92 101l-7 34m32-16-7 34m39-22-7 34m39-31-7 34m39-31-7 34m39-31-7 34"/></g>';
    }else if(/شوكيات|echinoderm/i.test(n)){
     body='<g transform="translate(180 120)" fill="#e2b17d" stroke="#a77d4e" stroke-width="4"><path d="M0-93L21-31 84-49 39-5 91 34 27 30 0 91-23 30-87 39-39-6-83-53-20-31Z"/><circle r="24" fill="#f1d2a8"/></g>';
+   }else if(/الأرجل المئة|الأرجل الألف|centipede|millipede/i.test(n)){
+    const milli=/الألف|millipede/i.test(n);
+    body='<g fill="none" stroke="#9c755d" stroke-width="5" stroke-linecap="round"><path d="M95 117Q180 65 265 117" stroke-width="28"/>'+Array.from({length:8},(_,i)=>'<path d="M'+(112+i*19)+' 110l-12 '+(milli?34:25)+'m12-25 12 '+(milli?34:25)+'"/>').join('')+'</g><path d="M95 117Q180 65 265 117" fill="none" stroke="#e9c29c" stroke-width="3" stroke-dasharray="5 8"/>';
+   }else if(/القشريات|crustacean/i.test(n)){
+    body='<g fill="#d98b70" stroke="#94594c" stroke-width="4"><ellipse cx="180" cy="133" rx="66" ry="39"/><circle cx="132" cy="111" r="17"/><circle cx="228" cy="111" r="17"/></g><g fill="none" stroke="#94594c" stroke-width="7" stroke-linecap="round"><path d="M128 145l-35 35m58-20-20 38m83-38 20 38m-1-53 35 35M128 110 94 75m138 35 34-35"/></g><path d="M112 100q-30-35-50-9m186 9q30-35 50-9" fill="none" stroke="#94594c" stroke-width="5"/>';
+   }else if(/العنكبيات|arachnid/i.test(n)){
+    body='<g stroke="#806c9f" stroke-width="8" fill="none" stroke-linecap="round"><path d="M145 115L90 70 62 42M145 135L82 151 50 185M160 150L133 201m55-86 55-45 28-28m-28 83 63 16 32 34m-132-5 27 51"/></g><g fill="#b9a3cf" stroke="#806c9f" stroke-width="4"><circle cx="180" cy="92" r="27"/><ellipse cx="180" cy="143" rx="39" ry="47"/></g><circle cx="169" cy="86" r="5" fill="#fff"/><circle cx="191" cy="86" r="5" fill="#fff"/>';
+   }else if(/الحشرات|insect/i.test(n)){
+    body='<g fill="#d7a56f" stroke="#8d694b" stroke-width="4"><ellipse cx="180" cy="129" rx="15" ry="48"/><circle cx="180" cy="76" r="22"/><ellipse cx="142" cy="116" rx="34" ry="19" transform="rotate(-30 142 116)" fill="#d7e4ee"/><ellipse cx="218" cy="116" rx="34" ry="19" transform="rotate(30 218 116)" fill="#d7e4ee"/></g><g stroke="#8d694b" stroke-width="5" fill="none" stroke-linecap="round"><path d="M167 65q-22-32-32-26m58 26q22-32 32-26m-38 73-40 26m56-26 40 26m-54 5-32 35m44-35 32 35"/></g>';
+   }else if(/الهيودينا|العلق|leech/i.test(n)){
+    body='<path d="M65 133C90 72 130 72 150 125S215 183 245 120S286 84 300 119" fill="none" stroke="#8b9b72" stroke-width="28" stroke-linecap="round"/><path d="M65 133C90 72 130 72 150 125S215 183 245 120S286 84 300 119" fill="none" stroke="#d7dfaa" stroke-width="4" stroke-dasharray="4 10"/><circle cx="65" cy="133" r="13" fill="#6f7f59"/>';
+   }else if(/قليلة الأشواك|earthworm/i.test(n)){
+    body='<path d="M55 135Q90 76 132 125T215 125T305 125" fill="none" stroke="#c88770" stroke-width="34" stroke-linecap="round"/><path d="M55 135Q90 76 132 125T215 125T305 125" fill="none" stroke="#f3d1b8" stroke-width="4" stroke-dasharray="4 11"/><path d="M170 104q8 18 0 38" stroke="#995e55" stroke-width="7" fill="none"/>';
+   }else if(/شوكيات|echinoderm/i.test(n)){
+    body='<g transform="translate(180 120)" fill="#e2b17d" stroke="#a77d4e" stroke-width="4"><path d="M0-93L21-31 84-49 39-5 91 34 27 30 0 91-23 30-87 39-39-6-83-53-20-31Z"/><circle r="24" fill="#f1d2a8"/></g>';
    }else{
     body='<g transform="translate(180 120)"><path d="M-78 0Q-40-62 30-40Q93-18 72 35Q15 83-50 42Z" fill="#c5d2e8" stroke="#7187b4" stroke-width="5"/><path d="M48-23l58-35-9 55Z" fill="#d89b80" stroke="#9b6d5b" stroke-width="4"/><circle cx="25" cy="-15" r="6" fill="#26334e"/></g>';
    }
@@ -1613,7 +1639,7 @@ function renderClassificationLibrary(){
   }else{
    body='<g transform="translate(180 116)"><path d="M-72 0 C-48-45 35-55 70-8 C89 18 55 59 8 53 C-36 49-87 37-72 0Z" fill="#9bc5bd" stroke="#4d8b83" stroke-width="4"/><ellipse cx="4" cy="0" rx="24" ry="19" fill="#8976b5" stroke="#fff" stroke-width="3"/><path d="M-46-5q28-35 51-6t52 1" fill="none" stroke="#e9fff7" stroke-width="5" stroke-linecap="round"/><g fill="#fff" opacity=".9"><circle cx="-32" cy="22" r="6"/><circle cx="38" cy="-23" r="6"/><circle cx="46" cy="21" r="4"/></g><animateTransform attributeName="transform" type="rotate" values="-3 0 0;3 0 0;-3 0 0" dur="4s" repeatCount="indefinite"/></g>';
   }
-  const label=bacterialShape?(/كروية|cocci/i.test(n)?'COCCI · SPHERICAL':/حلزونية|spirilla/i.test(n)?'SPIRILLA · SPIRAL':'BACILLI · ROD-SHAPED'):bacteria?'BACTERIUM · FLAGELLA':archaea?'ARCHAEA · CELL CLUSTER':virus?'VIRUS · CAPS​​ID':amoeba?'AMOEBA · PSEUDOPODS':paramecium?'PARAMECIUM · CILIA':diatom?'DIATOM · SILICA SHELL':algae?'ALGAE · PHOTOSYNTHESIS':fungusLike?'FUNGUS-LIKE PROTISTS':slimeMold?'SLIME MOLD':waterMold?'WATER MOLD':fungus?'FUNGI · FRUITING BODY':animal?'ANIMAL GROUP':cell?'EUKARYOTIC CELL':'MICROSCOPIC SPECIMEN';
+  const label=bacterialShape?(/كروية|cocci/i.test(n)?'COCCI · SPHERICAL':/حلزونية|spirilla/i.test(n)?'SPIRILLA · SPIRAL':'BACILLI · ROD-SHAPED'):bacteria?'BACTERIUM · FLAGELLA':archaea?'ARCHAEA · CELL CLUSTER':prion?'PRION · MISFOLDED PROTEIN':virusDNA?'DNA VIRUS · DNA GENOME':virusRNA?'RNA VIRUS · RNA GENOME':virus?'VIRUS · CAPSID':amoeba?'AMOEBA · PSEUDOPODS':paramecium?'PARAMECIUM · CILIA':diatom?'DIATOM · SILICA SHELL':algae?'ALGAE · PHOTOSYNTHESIS':fungusLike?'FUNGUS-LIKE PROTISTS':slimeMold?'SLIME MOLD':waterMold?'WATER MOLD':fungus?'FUNGI · FRUITING BODY':animal?'ANIMAL GROUP':cell?'EUKARYOTIC CELL':'MICROSCOPIC SPECIMEN';
   return wrap(body,label);
  }
  function taxLoadImage(img,name){ img.src=taxImage(name); }
