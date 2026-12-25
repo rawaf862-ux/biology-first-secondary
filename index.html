@@ -1617,13 +1617,22 @@ function renderClassificationLibrary(){
    '<text x="180" y="232" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.5" fill="#526487">'+label+'</text></svg>');
   let art='',label='BIOLOGY · CLASSIFICATION';
   const cell=(x,y,rx,ry,fill,stroke)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="5"/>';
-  if(n==='التكاثر'){
+  if(n==='البكتيريا'){
+   label='BACTERIA · PROKARYOTIC DOMAIN';
+   art='<g fill="#80c1b5" stroke="#397f79" stroke-width="4"><circle cx="95" cy="90" r="22"/><circle cx="145" cy="77" r="22"/><circle cx="198" cy="91" r="22"/><rect x="225" y="125" width="85" height="28" rx="14" transform="rotate(-15 267 139)"/><path d="M60 170Q95 130 130 170T200 170" fill="none" stroke="#397f79" stroke-width="18" stroke-linecap="round"/></g>';
+  }else if(n==='مملكة البكتيريا'){
+   label='EUBACTERIA · CELL WALL';
+   art='<g transform="translate(180 120) rotate(-15)"><rect x="-92" y="-40" width="184" height="80" rx="40" fill="#83c6b8" stroke="#397f79" stroke-width="6"/><rect x="-80" y="-28" width="160" height="56" rx="28" fill="none" stroke="#e9fff8" stroke-width="4"/><path d="M-35 0q35-35 70 0" fill="none" stroke="#28746f" stroke-width="6"/><path d="M92 0q55-25 70 15t40 0" fill="none" stroke="#397f79" stroke-width="3"/></g>';
+  }else if(n==='أشكال البكتيريا'){
+   label='BACTERIAL SHAPES';
+   art='<g fill="#83c6b8" stroke="#397f79" stroke-width="4"><circle cx="95" cy="120" r="24"/><rect x="145" y="101" width="70" height="38" rx="19"/><path d="M245 145C260 72 285 72 300 145" fill="none" stroke="#4d9d91" stroke-width="18" stroke-linecap="round"/></g>';
+  }else if(n==='التكاثر'){
    label='BACTERIAL REPRODUCTION';
    art='<g>'+cell(110,122,48,30,'#8bc7b8','#397f79')+cell(250,122,48,30,'#8bc7b8','#397f79')+'<path d="M158 122h44" stroke="#397f79" stroke-width="5" stroke-dasharray="5 5"/><path d="M180 92v-35m-10 10 10-10 10 10" stroke="#d09a52" stroke-width="4" fill="none"/><path d="M180 152v35m-10-10 10 10 10-10" stroke="#d09a52" stroke-width="4" fill="none"/></g>';
   }else if(/الانقسام الثنائي/.test(n)){
    label='BACTERIAL BINARY FISSION';
    art='<g>'+cell(135,120,65,37,'#8bc7b8','#397f79')+cell(225,120,65,37,'#8bc7b8','#397f79')+'<path d="M180 83v74" stroke="#397f79" stroke-width="5" stroke-dasharray="5 5"/><path d="M95 120q35-24 65 0t65 0 40 0" fill="none" stroke="#eafff8" stroke-width="4"/></g>';
-  }else if(/الاقتران/.test(n)){
+  }else if(/^الاقتران$/.test(n)){
    label='BACTERIAL CONJUGATION';
    art='<g>'+cell(105,122,58,35,'#8bc7b8','#397f79')+cell(255,122,58,35,'#8bc7b8','#397f79')+'<path d="M162 110Q180 60 198 110" fill="none" stroke="#397f79" stroke-width="7"/><path d="M164 122h32" stroke="#d9a45d" stroke-width="5" stroke-dasharray="4 4"/><path d="M180 115l-9-8m9 8 9-8" stroke="#d9a45d" stroke-width="3" fill="none"/></g>';
   }else if(/كروية/.test(n)){
@@ -1636,7 +1645,8 @@ function renderClassificationLibrary(){
    label='SPIRILLA · SPIRAL BACTERIA';
    art='<path d="M55 125C75 48 112 48 135 125S195 202 218 125 278 48 301 125" fill="none" stroke="#4d9d91" stroke-width="22" stroke-linecap="round"/><path d="M55 125C75 48 112 48 135 125S195 202 218 125 278 48 301 125" fill="none" stroke="#e4fff7" stroke-width="4" stroke-dasharray="4 12"/>';
   }else if(/البدائيات|محبة للحرارة|محبة للملوحة|مولدة للميثان/.test(n)){
-   if(/حرارة/.test(n)){label='THERMOPHILE ARCHAEA';art='<path d="M180 190C105 145 150 111 128 80Q115 50 151 32Q150 75 180 84Q190 35 226 24Q215 74 240 95Q270 145 180 190Z" fill="#e79b62" stroke="#a75e45" stroke-width="5"/><path d="M180 168Q150 125 177 95Q200 130 180 168" fill="#ffe4a6"/>';}
+   if(n==='البدائيات'||n==='أمثلة البدائيات'){label='ARCHAEA · PROKARYOTIC CELLS';art='<g fill="#d4a56e" stroke="#94683f" stroke-width="4"><ellipse cx="115" cy="105" rx="39" ry="25" transform="rotate(-22 115 105)"/><ellipse cx="205" cy="92" rx="43" ry="28" transform="rotate(18 205 92)"/><ellipse cx="170" cy="165" rx="38" ry="25" transform="rotate(-12 170 165)"/></g><g fill="none" stroke="#94683f" stroke-width="3"><path d="M85 100q-20-24-34-5m145-22q25-25 42-8m-83 96q-28 20-45 3"/></g>';}
+   else if(/حرارة/.test(n)){label='THERMOPHILE ARCHAEA';art='<path d="M180 190C105 145 150 111 128 80Q115 50 151 32Q150 75 180 84Q190 35 226 24Q215 74 240 95Q270 145 180 190Z" fill="#e79b62" stroke="#a75e45" stroke-width="5"/><path d="M180 168Q150 125 177 95Q200 130 180 168" fill="#ffe4a6"/>';}
    else if(/ملوحة/.test(n)){label='HALOPHILE ARCHAEA';art='<path d="M180 36L205 91 267 75 230 126 268 177 205 160 180 215 155 160 92 177 130 126 93 75 155 91Z" fill="#d88ca0" stroke="#98566f" stroke-width="5"/><g fill="#fff1f5"><circle cx="180" cy="126" r="12"/><circle cx="145" cy="110" r="7"/><circle cx="215" cy="145" r="7"/></g>';}
    else{label='METHANOGEN ARCHAEA';art='<g fill="#d4a56e" stroke="#94683f" stroke-width="4"><circle cx="135" cy="132" r="34"/><circle cx="190" cy="105" r="39"/><circle cx="236" cy="147" r="30"/></g><g fill="none" stroke="#7c9eb2" stroke-width="4"><path d="M125 85Q95 55 125 32M190 60Q170 30 198 18M242 110Q275 78 256 52"/></g><g fill="#9bc4d6"><circle cx="125" cy="32" r="7"/><circle cx="198" cy="18" r="8"/><circle cx="256" cy="52" r="6"/></g>';}
   }else if(/الدياتومات/.test(n)){
@@ -1678,7 +1688,10 @@ function renderClassificationLibrary(){
   }else if(/البراميسيوم/.test(n)){
    label='PARAMECIUM · CILIA';
    art='<g transform="rotate(-16 180 120)">'+cell(180,120,90,48,'#b5d9e8','#4e8da8')+'<ellipse cx="180" cy="120" rx="24" ry="14" fill="#8d78ba"/><path d="M110 110q40-25 80 0t60 20" fill="none" stroke="#4e8da8" stroke-width="5"/>'+Array.from({length:20},(_,i)=>{const a=i*Math.PI/10;return '<path d="M'+(180+90*Math.cos(a))+' '+(120+48*Math.sin(a))+'l'+(12*Math.cos(a))+' '+(12*Math.sin(a))+'" stroke="#4e8da8" stroke-width="2.5"/>';}).join('')+'</g>';
-  }else if(/الأوليات|شبيهة بالحيوانات/.test(n)){
+  }else if(n==='شبيهة بالحيوانات'){
+   label='ANIMAL-LIKE PROTISTS';
+   art='<g>'+cell(120,120,48,38,'#a8c6ec','#5f80b7')+cell(240,120,66,35,'#b5d9e8','#4e8da8')+'<circle cx="120" cy="120" r="13" fill="#826db2"/><ellipse cx="240" cy="120" rx="18" ry="12" fill="#8d78ba"/></g>';
+  }else if(/الأوليات/.test(n)){
    label='PROTOZOA · UNICELLULAR';
    art='<g>'+cell(180,120,80,55,'#b5d9e8','#4e8da8')+'<circle cx="180" cy="120" r="19" fill="#8d78ba"/><circle cx="145" cy="97" r="8" fill="#fff"/><path d="M112 126q65-44 130 0" fill="none" stroke="#4e8da8" stroke-width="4"/></g>';
   }else if(/العفن الغروي/.test(n)){
@@ -1688,7 +1701,8 @@ function renderClassificationLibrary(){
    label='WATER MOLD · HYPHAE';
    art='<g stroke="#6f9d91" stroke-width="9" fill="none" stroke-linecap="round"><path d="M180 208V100m0 60-60-52m60 30 66-62m-66 16-4-62m4 116-70 38m70-20 72 25"/></g><g fill="#d5e6d6" stroke="#6f9d91" stroke-width="3"><circle cx="180" cy="92" r="15"/><circle cx="120" cy="108" r="12"/><circle cx="246" cy="106" r="12"/><circle cx="176" cy="40" r="13"/></g>';
   }else if(/اللزجة المختلطة|الاقترانية|الكيسية|الدعامية|الناقصة/.test(n)){
-   if(/الاقترانية/.test(n)){label='ZYGOMYCETES · BREAD MOLD';art='<path d="M60 198Q120 160 180 198T300 198M135 190V90m90 100V110" stroke="#8d6d9f" stroke-width="7" fill="none"/><g fill="#9c83b4" stroke="#735b8d" stroke-width="4"><circle cx="135" cy="72" r="30"/><circle cx="225" cy="90" r="25"/></g><path d="M105 72h60m-25-25v50m60-7h50" stroke="#fff" stroke-width="3"/>';}
+   if(/اللزجة المختلطة/.test(n)){label='CHYTRID-LIKE FUNGI · SPORES';art='<g stroke="#8f79a9" stroke-width="8" fill="none"><path d="M180 200V90m0 65-55-48m55 25 55-60"/><path d="M180 90q-35-30-12-56m12 56q35-30 12-56"/></g><g fill="#d6c1e8" stroke="#8f79a9" stroke-width="3"><circle cx="168" cy="34" r="13"/><circle cx="192" cy="34" r="13"/><circle cx="125" cy="112" r="12"/><circle cx="235" cy="95" r="12"/></g>';}
+   else if(/الاقترانية/.test(n)){label='ZYGOMYCETES · BREAD MOLD';art='<path d="M60 198Q120 160 180 198T300 198M135 190V90m90 100V110" stroke="#8d6d9f" stroke-width="7" fill="none"/><g fill="#9c83b4" stroke="#735b8d" stroke-width="4"><circle cx="135" cy="72" r="30"/><circle cx="225" cy="90" r="25"/></g><path d="M105 72h60m-25-25v50m60-7h50" stroke="#fff" stroke-width="3"/>';}
    else if(/الكيسية/.test(n)){label='ASCOMYCOTA · SAC FUNGI';art='<g fill="#e6c7a6" stroke="#a77d63" stroke-width="4"><path d="M100 170Q105 78 180 70Q255 78 260 170Z"/><path d="M145 170Q145 112 180 108Q215 112 215 170Z" fill="#f4e4cf"/></g>'+Array.from({length:5},(_,i)=>'<path d="M'+(145+i*17)+' 115v38" stroke="#a77d63" stroke-width="3"/>').join('');}
    else if(/الدعامية/.test(n)){label='BASIDIOMYCOTA · MUSHROOM';art='<path d="M160 118Q165 145 150 202H210Q195 145 200 118Z" fill="#e7d4b9" stroke="#9a8062" stroke-width="4"/><path d="M75 120Q85 42 180 42Q275 42 285 120Q180 155 75 120Z" fill="#c28a73" stroke="#8b5e55" stroke-width="5"/><path d="M100 125q80 30 160 0" stroke="#f7e8d9" stroke-width="5" fill="none"/>';}
    else if(/الناقصة/.test(n)){label='IMPERFECT FUNGI · CONIDIA';art='<path d="M180 200V95m0 60-50-52m50 30 50-55" stroke="#76a38d" stroke-width="8" fill="none"/><path d="M130 103l-20-28m20 28 0-36m100-19-22-27m22 27 0-36" stroke="#8c79b4" stroke-width="6" fill="none"/>'+[[110,75],[130,67],[150,77],[208,22],[230,22],[250,22]].map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="8" fill="#c0a6d8"/>').join('');}
@@ -1712,6 +1726,9 @@ function renderClassificationLibrary(){
   }else if(/الديدان الحلقية|قليلة الأشواك|عديدة الأشواك|الهيودينا/.test(n)){
    if(/الهيودينا/.test(n)){label='HIRUDINEA · LEECH';art='<path d="M75 150Q90 65 145 105T225 105T295 130Q260 190 205 160T110 185Z" fill="#9a7180" stroke="#694c62" stroke-width="5"/><path d="M100 146q80-40 170-5" fill="none" stroke="#e7c1ca" stroke-width="4"/><circle cx="80" cy="150" r="12" fill="#694c62"/>';}
    else{label=/قليلة/.test(n)?'OLIGOCHAETA · EARTHWORM':/عديدة/.test(n)?'POLYCHAETA · BRISTLES':'ANNELIDA · SEGMENTED WORM';art='<path d="M55 140Q90 65 132 125T215 125T305 125" fill="none" stroke="#c98570" stroke-width="34" stroke-linecap="round"/>'+Array.from({length:9},(_,i)=>'<path d="M'+(75+i*26)+' '+(105+(i%2)*8)+'l-7 36" stroke="#8d5a50" stroke-width="3"/>').join('')+( /عديدة/.test(n)?'<g stroke="#8f6558" stroke-width="4"><path d="M115 115l-12-24m40 34-4-29m42 29 8-27m28 29 14-25"/></g>':'');}
+  }else if(n==='الرخويات'){
+   label='MOLLUSCA · SOFT-BODIED ANIMALS';
+   art='<g><path d="M80 160Q95 90 155 105Q205 115 195 165Q145 190 80 160Z" fill="#c89b75" stroke="#8e694f" stroke-width="5"/><path d="M115 145Q125 100 160 115Q185 135 160 155Q130 165 115 145Z" fill="none" stroke="#f3dfc8" stroke-width="6"/><path d="M235 90Q270 60 290 100L280 155 235 170 205 140Z" fill="#b98ba4" stroke="#805b78" stroke-width="4"/></g>';
   }else if(/بطنيات القدم/.test(n)){
    label='GASTROPODA · SNAIL';
    art='<g transform="translate(180 125)"><path d="M-65 45Q-90-25-25-67Q44-94 68-32Q86 18 32 52Q-25 78-65 45Z" fill="#c89b75" stroke="#8e694f" stroke-width="5"/><path d="M-38 27Q-57-22-10-45Q35-60 43-18Q48 16 12 32Q-20 45-38 27Z" fill="none" stroke="#f3dfc8" stroke-width="7"/><path d="M-65 52Q0 75 82 54" fill="none" stroke="#8e694f" stroke-width="8" stroke-linecap="round"/></g>';
@@ -1767,10 +1784,19 @@ function renderClassificationLibrary(){
    else if(/بدائية الفم/.test(n)){label='PROTOSTOME DEVELOPMENT';art='<g fill="#b8d7e4" stroke="#638e9a" stroke-width="4"><circle cx="105" cy="120" r="35"/><circle cx="180" cy="120" r="35"/><circle cx="255" cy="120" r="35"/></g><path d="M70 120h-20m95 0h-20m95 0h-20" stroke="#b65d78" stroke-width="7"/>';}
    else if(/ثانوية الفم/.test(n)){label='DEUTEROSTOME DEVELOPMENT';art='<g fill="#b8d7e4" stroke="#638e9a" stroke-width="4"><circle cx="105" cy="120" r="35"/><circle cx="180" cy="120" r="35"/><circle cx="255" cy="120" r="35"/></g><path d="M70 120h-20m95 0h-20m95 0h-20" stroke="#638e9a" stroke-width="7"/>';}
    else art='<g fill="#b8d7e4" stroke="#638e9a" stroke-width="4"><circle cx="180" cy="120" r="65"/><path d="M180 55V185M115 120H245" stroke="#fff" stroke-width="4"/></g>';
+  }else if(n==='النباتات'){
+   label='PLANT KINGDOM · PHOTOSYNTHESIS';
+   art='<path d="M180 205V55" stroke="#4c9b67" stroke-width="12" stroke-linecap="round"/><g fill="#85c98a" stroke="#4c9b67" stroke-width="4"><path d="M180 140Q85 130 90 60Q165 60 180 140Z"/><path d="M180 115Q195 35 275 45Q270 115 180 115Z"/><path d="M180 185Q110 160 105 115Q170 120 180 185Z"/></g>';
   }else if(/الفطريات/.test(n)){
    label='FUNGI · HYPHAE AND FRUITING BODY';
    art='<path d="M160 120Q165 145 150 202H210Q195 145 200 120Z" fill="#e7d4b9" stroke="#9a8062" stroke-width="4"/><path d="M75 120Q85 42 180 42Q275 42 285 120Q180 155 75 120Z" fill="#c28a73" stroke="#8b5e55" stroke-width="5"/>';
-  }else if(/الفيروسات|DNA|RNA|البريونات|الفيروسات الارتجاعية/.test(n)){
+  }else if(n==='المادة الوراثية'){
+   label='VIRAL GENETIC MATERIAL · DNA OR RNA';
+   art='<path d="M105 55Q255 95 105 185M255 55Q105 95 255 185" fill="none" stroke="#8e9bdd" stroke-width="7"/><path d="M125 70h110m-95 25h80m-65 25h50m-65 25h80m-95 25h110" stroke="#5368a9" stroke-width="4"/>';
+  }else if(n==='الفيروسات الارتجاعية'){
+   label='RETROVIRUS · REVERSE TRANSCRIPTASE';
+   art='<circle cx="180" cy="120" r="70" fill="#e7a47c" stroke="#a86652" stroke-width="5"/><circle cx="180" cy="120" r="48" fill="#f4c9a5" stroke="#fff0df" stroke-width="4"/><path d="M145 105q25-35 48-5t-5 40q-25 18-43-4" fill="none" stroke="#a34e6c" stroke-width="7"/><g stroke="#a86652" stroke-width="5"><path d="M180 50v-20m50 45 18-12m20 57h20m-108 70v20m-50-45-18 12m-20-57h-20"/></g>';
+  }else if(/الفيروسات|DNA|RNA|البريونات/.test(n)){
    label='VIRUS / NON-CELLULAR AGENT';
    if(/DNA/.test(n))art='<g transform="translate(180 120)"><path d="M-34-43 0-61 34-43 34-5 0 15-34-5Z" fill="#8e9bdd" stroke="#5368a9" stroke-width="4"/><path d="M0 15v85m-15-85 15 16 15-16" stroke="#5368a9" stroke-width="5" fill="none"/><path d="M-20-35q20-18 40 0t0 26q-20 18-40 0t0-26" fill="none" stroke="#fff" stroke-width="4"/></g>';
    else if(/RNA/.test(n))art='<circle cx="180" cy="120" r="67" fill="#e7a47c" stroke="#a86652" stroke-width="5"/><path d="M145 100q22-40 45-5t-2 44q-22 24-40-2t-3-37q18-17 32 3" fill="none" stroke="#a34e6c" stroke-width="7"/>';
