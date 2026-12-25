@@ -1293,7 +1293,7 @@ function renderClassificationLibrary(){
   ['08','المفصليات','القشريات، والعنكبيات، وعديدات الأرجل (ذوات المئة رجل وذوات الألف رجل)، والحشرات؛ والتحول الكامل وغير الكامل.','المفصليات','unit-arthropods']
  ];
  const grid=$('#taxonomyLibraryGrid');if(!grid)return;
- grid.innerHTML=groups.map(g=>`<article class="taxonomy-library-card"><div class="taxonomy-library-number">${g[0]} / ${en?'FIELD':'التصنيف'}</div><h3>${g[1]}</h3><p>${g[2]}</p><a href="#${g[4]}" class="taxonomy-library-link">${en?'OPEN RELATED CHAPTER':'الانتقال إلى الفصل'} <span>↗</span></a></article>`).join('');
+ grid.innerHTML=groups.map(g=>`<article class="taxonomy-library-card"><div class="taxonomy-library-number">${g[0]} / ${en?'FIELD':'التصنيف'}</div><h3>${g[1]}</h3><details class="taxonomy-card-details"><summary>${en?'View classification':'عرض التصنيف'} <span>＋</span></summary><div class="taxonomy-card-content"><p>${g[2]}</p><a href="#${g[4]}" class="taxonomy-library-link">${en?'Read the full lesson':'قراءة الدرس الكامل'} <span>↗</span></a></div></details></article>`).join('');
  $('#classificationLibraryKicker').textContent=en?'BIOLOGY 1 / CLASSIFICATION INDEX':'أحياء 1 / فهرس التصنيفات';
  $('#classificationLibraryTitle').innerHTML=en?'A map of<br><em>classification.</em>':'خريطة<br><em>التصنيفات.</em>';
  $('#classificationLibraryLead').textContent=en?'A detailed index of classification systems and organism groups across the course, organized by textbook chapter for review.':'فهرس تفصيلي لأنظمة التصنيف ومجموعات المخلوقات الواردة في دروس المقرر، مرتب حسب فصول الكتاب لتسهيل المراجعة.';
