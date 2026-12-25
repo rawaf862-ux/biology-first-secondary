@@ -1527,6 +1527,20 @@ function renderClassificationLibrary(){
   const file=taxImageFiles[name]||'Biology icon.svg';
   return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file);
  }
+ // Resolve Commons file names through its API instead of relying on Special:FilePath redirects.
+ function taxLoadImage(img,name){
+  const file=taxImageFiles[name]||'Biology icon.svg';
+  const api='https://commons.wikimedia.org/w/api.php?action=query&titles='+encodeURIComponent('File:'+file)+'&prop=imageinfo&iiprop=url&iiurlwidth=640&format=json&origin=*';
+  fetch(api).then(r=>{if(!r.ok)throw new Error('image api');return r.json()})
+   .then(data=>{
+    const pages=data&&data.query&&data.query.pages;
+    const page=pages&&Object.values(pages)[0];
+    const info=page&&page.imageinfo&&page.imageinfo[0];
+    const url=info&&(info.thumburl||info.url);
+    if(!url)throw new Error('image missing');
+    img.src=url;
+   }).catch(()=>{taxImageFallback(img)});
+ }
  function taxImageFallback(img){
   img.onerror=null;
   img.classList.add('taxonomy-image-fallback');
@@ -1554,6 +1568,8 @@ function renderClassificationLibrary(){
   // Attach error handlers programmatically; inline handlers inside innerHTML may be blocked by browser policy.
   grid.querySelectorAll('.taxonomy-choice-image,.taxonomy-leaf-image').forEach(img=>{
    img.addEventListener('error',()=>taxImageFallback(img),{once:true});
+   const name=img.classList.contains('taxonomy-leaf-image')?node.name:img.closest('[data-tax-child]')&&items[+img.closest('[data-tax-child]').dataset.taxChild]?.name;
+   if(name)taxLoadImage(img,name);
   });
  }
  grid.onclick=e=>{
