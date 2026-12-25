@@ -1420,7 +1420,7 @@ function renderClassificationLibrary(){
    ]}
   ]},
   {name:'البدائيات',desc:'مجال يضم مخلوقات بدائية النوى، جدارها لا يحتوي على الببتيدوجلايكان.',unit:'unit-classification',children:[
-   {name:'أمثلة البدائيات',desc:'من أمثلتها مخلوقات محبة للظروف القاسية.',children:['محبة للحرارة والحموضة','محبة للملوحة','مولدة للميثان'].map(name=>({name,desc:'تعيش هذه المجموعة في بيئة ذات ظروف قاسية، وتتميز بخصائص تساعدها على التكيف.'}))}
+   {name:'أمثلة البدائيات',desc:'من أمثلتها مخلوقات محبة للظروف القاسية.',children:['محبة للحرارة والحموضة','محبة للملوحة','مولدة للميثان'].map((name,i)=>({name,desc:['تعيش في بيئات شديدة الحرارة والحموضة، وتتكيف مع هذه الظروف.','تعيش في بيئات ذات تركيزات مرتفعة من الأملاح.','تنتج غاز الميثان في بيئات لا هوائية.'][i]}))}
   ]},
   {name:'حقيقية النوى',desc:'مجال يضم الممالك ذات الخلايا حقيقية النوى.',unit:'unit-classification',children:[
    {name:'الطلائعيات',desc:'تُقسم في المرجع إلى مجموعات شبيهة بالحيوانات والنباتات والفطريات.',unit:'unit-protists',children:[
@@ -1558,7 +1558,11 @@ function renderClassificationLibrary(){
   const cell = /حقيقية النوى|eukarya|خلية حقيقية/i.test(n);
   let body='';
   if(bacteria){
-   if(/كروية|cocci/i.test(n)){
+   if(/الانقسام الثنائي|التكاثر/i.test(n)){
+    body='<g transform="translate(180 116)"><ellipse cx="-34" cy="0" rx="65" ry="35" fill="#8bc7b8" stroke="#397f79" stroke-width="5"/><ellipse cx="34" cy="0" rx="65" ry="35" fill="#8bc7b8" stroke="#397f79" stroke-width="5"/><path d="M0-33V33" stroke="#397f79" stroke-width="5" stroke-dasharray="5 5"/></g>';
+   }else if(/الاقتران/i.test(n)){
+    body='<g transform="translate(180 116)"><rect x="-130" y="-40" width="105" height="58" rx="29" fill="#8bc7b8" stroke="#397f79" stroke-width="4"/><rect x="25" y="-40" width="105" height="58" rx="29" fill="#8bc7b8" stroke="#397f79" stroke-width="4"/><path d="M-25-10Q0-65 25-10" fill="none" stroke="#397f79" stroke-width="6"/></g>';
+   }else if(/كروية|cocci/i.test(n)){
     body='<g fill="#77bdb0" stroke="#397f79" stroke-width="4"><circle cx="122" cy="95" r="25"/><circle cx="166" cy="83" r="25"/><circle cx="207" cy="101" r="25"/><circle cx="145" cy="137" r="25"/><circle cx="190" cy="145" r="25"/><circle cx="232" cy="143" r="25"/></g><g fill="#e9fff8"><circle cx="115" cy="88" r="6"/><circle cx="159" cy="76" r="6"/><circle cx="200" cy="94" r="6"/><circle cx="138" cy="130" r="6"/><circle cx="183" cy="138" r="6"/></g>';
    }else if(/حلزونية|spirilla/i.test(n)){
     body='<path d="M55 125 C75 48 112 48 135 125 S195 202 218 125 S278 48 301 125" fill="none" stroke="#4d9d91" stroke-width="24" stroke-linecap="round"/><path d="M55 125 C75 48 112 48 135 125 S195 202 218 125 S278 48 301 125" fill="none" stroke="#d9fff4" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 12"/><g stroke="#397f79" stroke-width="3" fill="none"><path d="M70 89l-20-18m88 72 18 23m78-42 20-18m62 6 18-16"/></g>';
@@ -1623,10 +1627,20 @@ function renderClassificationLibrary(){
     body='<g><path d="M145 126 C147 151 143 176 135 192 L225 192 C216 170 213 149 215 126Z" fill="#e7d4b9" stroke="#9a8062" stroke-width="4"/><path d="M91 126 C94 83 127 51 180 48 C232 51 265 83 269 126 C222 147 138 147 91 126Z" fill="#c28a73" stroke="#8b5e55" stroke-width="5"/><path d="M115 130q65 28 130 0m-115 8q50 24 100 0m-82 8q32 16 64 0" fill="none" stroke="#f7e8d9" stroke-width="3"/></g>';
    }
   }else if(animal){
-   if(/إسفنج|sponge|لا أنسجة/i.test(n)){
+   if(/الحبليات/i.test(n)){
+    body='<g transform="translate(180 120)"><path d="M-115 0Q-65-62 20-30Q85-8 118 0Q85 8 20 30Q-65 62-115 0Z" fill="#9dbbd8" stroke="#587a9e" stroke-width="5"/><path d="M-85 0H92" stroke="#f7e8c9" stroke-width="7"/><path d="M-35-22l-12-27m40 20-5-28m35 28 5-26" stroke="#587a9e" stroke-width="4"/></g>';
+   }else if(/الديدان المفلطحة/i.test(n)){
+    body='<path d="M68 145Q90 66 180 73Q270 66 292 145Q180 184 68 145Z" fill="#c98b9b" stroke="#8b566b" stroke-width="5"/><path d="M95 139Q180 111 265 139" stroke="#f8dbe3" stroke-width="6" fill="none"/><circle cx="180" cy="112" r="8" fill="#6b4560"/>';
+   }else if(/الديدان الأسطوانية/i.test(n)){
+    body='<path d="M65 145C85 65 120 65 145 130S210 190 235 120S280 65 300 120" fill="none" stroke="#d5a078" stroke-width="19" stroke-linecap="round"/><path d="M65 145C85 65 120 65 145 130S210 190 235 120S280 65 300 120" fill="none" stroke="#f8dfc4" stroke-width="3" stroke-dasharray="3 9"/>';
+   }else if(/الدوارات/i.test(n)){
+    body='<g transform="translate(180 120)"><path d="M-30-48Q-65 0-25 55Q15 75 42 38L30-40Z" fill="#b9d6d9" stroke="#638e9a" stroke-width="4"/><path d="M-30-48Q-60-83-80-55M30-40Q62-77 83-51" stroke="#638e9a" stroke-width="5" fill="none"/><circle cx="0" cy="5" r="10" fill="#8a78b0"/></g>';
+   }else if(/إسفنج|sponge|لا أنسجة/i.test(n)){
     body='<path d="M123 195V91Q126 59 180 59T237 91V195Z" fill="#e5b68d" stroke="#9c765d" stroke-width="5"/><path d="M147 194V112m33 82V93m33 101v-82" stroke="#fff1dc" stroke-width="8"/><g fill="#fff1dc"><circle cx="151" cy="137" r="6"/><circle cx="210" cy="155" r="6"/><circle cx="179" cy="171" r="6"/></g><ellipse cx="180" cy="61" rx="29" ry="9" fill="#bd8c70"/>';
    }else if(/لاسعات|قناديل|جلي|cnid|شعاعي|radial/i.test(n)){
     body='<g stroke="#d28c83" stroke-width="7" fill="none" stroke-linecap="round"><path d="M180 125Q115 65 91 28M180 125Q145 50 151 20M180 125Q215 50 209 20M180 125Q250 65 269 28M180 125Q90 100 58 83M180 125Q270 100 302 83"/></g><path d="M108 125Q180 28 252 125Q243 177 180 180Q117 177 108 125Z" fill="#b8c8e8" stroke="#7589b9" stroke-width="5"/>';
+   }else if(/الديدان الحلقية/i.test(n)){
+    body='<path d="M52 139Q86 66 130 124T215 124T308 124" fill="none" stroke="#c98570" stroke-width="34" stroke-linecap="round"/><path d="M65 127l-8 24m29-45-4 29m34-17-5 31m36-20-4 30m36-20-4 30m36-20-4 30m36-20-4 30" stroke="#8d5a50" stroke-width="3"/>';
    }else if(/رخوي|mollusk|بطنيات|مصراع|رأسيات|snail|clam|octopus/i.test(n)){
     body='<path d="M108 169Q82 111 124 78Q174 37 224 83Q267 123 225 169Z" fill="#d6a77e" stroke="#9d7156" stroke-width="5"/><path d="M124 151Q105 105 146 85Q184 65 211 99Q230 128 205 151Q180 170 151 149Q130 133 145 111Q158 94 178 108" fill="none" stroke="#fff0d9" stroke-width="6"/><path d="M102 178Q180 197 260 178" fill="none" stroke="#8b9dbb" stroke-width="8" stroke-linecap="round"/>';
    }else if(/مفصلي|arthropod|حشرا|قشري|عنكبي|أرجل|centipede|millipede/i.test(n)){
@@ -1658,7 +1672,7 @@ function renderClassificationLibrary(){
   }else{
    body='<g transform="translate(180 116)"><path d="M-72 0 C-48-45 35-55 70-8 C89 18 55 59 8 53 C-36 49-87 37-72 0Z" fill="#9bc5bd" stroke="#4d8b83" stroke-width="4"/><ellipse cx="4" cy="0" rx="24" ry="19" fill="#8976b5" stroke="#fff" stroke-width="3"/><path d="M-46-5q28-35 51-6t52 1" fill="none" stroke="#e9fff7" stroke-width="5" stroke-linecap="round"/><g fill="#fff" opacity=".9"><circle cx="-32" cy="22" r="6"/><circle cx="38" cy="-23" r="6"/><circle cx="46" cy="21" r="4"/></g><animateTransform attributeName="transform" type="rotate" values="-3 0 0;3 0 0;-3 0 0" dur="4s" repeatCount="indefinite"/></g>';
   }
-  const label=bacterialShape?(/كروية|cocci/i.test(n)?'COCCI · SPHERICAL':/حلزونية|spirilla/i.test(n)?'SPIRILLA · SPIRAL':'BACILLI · ROD-SHAPED'):bacteria?'BACTERIUM · FLAGELLA':archaea?'ARCHAEA · CELL CLUSTER':prion?'PRION · MISFOLDED PROTEIN':virusDNA?'DNA VIRUS · DNA GENOME':virusRNA?'RNA VIRUS · RNA GENOME':virus?'VIRUS · CAPSID':amoeba?'AMOEBA · PSEUDOPODS':paramecium?'PARAMECIUM · CILIA':diatom?'DIATOM · SILICA SHELL':algae?'ALGAE · PHOTOSYNTHESIS':fungusLike?'FUNGUS-LIKE PROTISTS':slimeMold?'SLIME MOLD':waterMold?'WATER MOLD':fungus?'FUNGI · FRUITING BODY':animal?'ANIMAL GROUP':cell?'EUKARYOTIC CELL':'MICROSCOPIC SPECIMEN';
+  const label=bacterialShape?(/كروية|cocci/i.test(n)?'COCCI · SPHERICAL':/حلزونية|spirilla/i.test(n)?'SPIRILLA · SPIRAL':'BACILLI · ROD-SHAPED'):bacteria?(/الاقتران/i.test(n)?'BACTERIAL CONJUGATION':/الانقسام|التكاثر/i.test(n)?'BINARY FISSION':'BACTERIUM · FLAGELLA'):archaea?'ARCHAEA · EXTREME ENVIRONMENTS':prion?'PRION · MISFOLDED PROTEIN':virusDNA?'DNA VIRUS · DNA GENOME':virusRNA?'RNA VIRUS · RNA GENOME':virus?'VIRUS · CAPSID':amoeba?'AMOEBA · PSEUDOPODS':paramecium?'PARAMECIUM · CILIA':diatom?'DIATOM · SILICA SHELL':algae?'ALGAE · PHOTOSYNTHESIS':fungusLike?'FUNGUS-LIKE PROTISTS':slimeMold?'SLIME MOLD':waterMold?'WATER MOLD':fungus?'FUNGI · FRUITING BODY':animal?'ANIMAL GROUP':cell?'EUKARYOTIC CELL':'MICROSCOPIC SPECIMEN';
   return wrap(body,label);
  }
  function taxLoadImage(img,name){ img.src=taxImage(name); }
