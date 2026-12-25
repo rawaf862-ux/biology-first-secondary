@@ -1293,7 +1293,36 @@ function renderClassificationLibrary(){
   ['08','المفصليات','القشريات، والعنكبيات، وعديدات الأرجل (ذوات المئة رجل وذوات الألف رجل)، والحشرات؛ والتحول الكامل وغير الكامل.','المفصليات','unit-arthropods']
  ];
  const grid=$('#taxonomyLibraryGrid');if(!grid)return;
- grid.innerHTML=groups.map(g=>{const parts=g[2].split(/[؛،;,.]/).map(x=>x.trim()).filter(Boolean);return `<article class="taxonomy-library-card"><div class="taxonomy-library-number">${g[0]} / ${en?'FIELD':'التصنيف'}</div><h3>${g[1]}</h3><div class="taxonomy-tree"><div class="taxonomy-branch"><div class="taxonomy-branch-title">${en?'Classification groups':'المجموعات التصنيفية'}</div><div class="taxonomy-nodes">${parts.map(x=>`<span class="taxonomy-node">${x}</span>`).join('')}</div></div></div><a href="#${g[4]}" class="taxonomy-library-link">${en?'Read the full lesson':'قراءة الدرس الكامل'} <span>↗</span></a></article>`}).join('');
+ const trees=en?[
+ [['Ranks · specific to broad',['Species','Genus','Family','Order','Class','Phylum','Kingdom','Domain']]],
+ [['Domains',['Bacteria','Archaea','Eukarya']],['Six kingdoms',['Eubacteria','Archaebacteria','Protists','Fungi','Plants','Animals']]],
+ [['Genetic material',['DNA viruses','RNA viruses']],['Replication cycles',['Lytic','Lysogenic']]],
+ [['Shapes',['Cocci · spherical','Bacilli · rod-shaped','Spirilla · spiral']]],
+ [['Animal-like',['Protozoans']],['Plant-like algae',['Diatoms','Dinoflagellates','Red algae','Brown algae','Green algae']],['Fungus-like',['Slime molds','Water molds','Downy mildews']]],
+ [['Fungal groups',['Zygomycetes','Sac fungi','Club fungi','Imperfect fungi']],['Associations',['Lichens','Mycorrhizae']]],
+ [['Symmetry',['Asymmetry','Radial','Bilateral']],['Embryonic layers',['Diploblastic','Triploblastic']],['Body cavity',['Acoelomate','Pseudocoelomate','Coelomate']],['Development',['Protostomes','Deuterostomes']]],
+ [['Major groups',['Sponges','Cnidarians']],['Cnidarian examples',['Hydras','Jellyfish','Corals','Sea anemones']],['Body forms',['Polyp','Medusa']]],
+ [['Groups',['Planarians','Flukes','Tapeworms']]],
+ [['Groups',['Roundworms · Nematodes','Rotifers']]],
+ [['Classes',['Gastropods','Bivalves','Cephalopods']],['Examples',['Snails','Clams','Octopuses','Squids']]],
+ [['Groups',['Earthworms','Polychaetes','Leeches']]],
+ [['Major groups',['Crustaceans','Arachnids','Myriapods','Insects']],['Myriapods',['Centipedes','Millipedes']],['Metamorphosis',['Complete','Incomplete']]]
+]:[
+ [['مستويات التصنيف · من الأخص إلى الأعم',['النوع','الجنس','الفصيلة','الرتبة','الطائفة','الشعبة','المملكة','فوق المملكة']]],
+ [['المجالات الثلاثة',['البكتيريا','البدائيات','حقيقية النوى']],['الممالك الست',['البكتيريا','البدائيات','الطلائعيات','الفطريات','النباتات','الحيوانات']]],
+ [['حسب المادة الوراثية',['فيروسات DNA','فيروسات RNA']],['دورات التكاثر',['التحللية','الاندماجية']]],
+ [['حسب الشكل',['كروية','عصوية','حلزونية']]],
+ [['شبيهة بالحيوانات',['الأوليات']],['طحالب شبيهة بالنباتات',['الدياتومات','السوطيات الدوارة','الحمراء','البنية','الخضراء']],['شبيهة بالفطريات',['العفن الغروي','العفن المائي','البياض الزغبي']]],
+ [['مجموعات الفطريات',['الاقترانية','الكيسية','الدعامية','الناقصة']],['ارتباطات الفطريات',['الأشنات','الفطريات الجذرية']]],
+ [['التناظر',['عديمة التناظر','شعاعية','جانبية']],['الطبقات الجنينية',['ثنائية','ثلاثية']],['التجويف الجسمي',['عديمة التجويف','كاذبة التجويف','حقيقية التجويف']],['التطور الجنيني',['بدائيات الفم','ثانويات الفم']]],
+ [['المجموعات الرئيسة',['الإسفنجيات','اللاسعات']],['أمثلة اللاسعات',['الهيدرا','قناديل البحر','المرجانيات','شقائق النعمان']],['أشكال الجسم',['البوليب','الميدوزا']]],
+ [['المجموعات',['البلاناريا','المثقوبات','الديدان الشريطية']]],
+ [['المجموعات',['الديدان الأسطوانية','الدوارات']]],
+ [['الطوائف',['بطنيات القدم','ذوات المصراعين','رأسيات القدم']],['أمثلة',['الحلزونات','المحار','الأخطبوطات','الحبار']]],
+ [['المجموعات',['ديدان الأرض','عديدات الأشواك','العلق']]],
+ [['المجموعات الرئيسة',['القشريات','العنكبيات','عديدات الأرجل','الحشرات']],['عديدات الأرجل',['ذوات المئة رجل','ذوات الألف رجل']],['التحول',['كامل','غير كامل']]]
+];
+grid.innerHTML=groups.map((g,i)=>'<article class="taxonomy-library-card"><div class="taxonomy-library-number">'+g[0]+' / '+(en?'FIELD':'التصنيف')+'</div><h3>'+g[1]+'</h3><div class="taxonomy-tree">'+trees[i].map(branch=>'<div class="taxonomy-branch"><div class="taxonomy-branch-title">'+branch[0]+'</div><div class="taxonomy-nodes">'+branch[1].map((item,j)=>'<span class="taxonomy-node">'+(j?'<span class="taxonomy-node-arrow">›</span>':'')+item+'</span>').join('')+'</div></div>').join('')+'</div><a href="#'+g[4]+'" class="taxonomy-library-link">'+(en?'Read the full lesson':'قراءة الدرس الكامل')+' <span>↗</span></a></article>').join('');
  $('#classificationLibraryKicker').textContent=en?'BIOLOGY 1 / CLASSIFICATION INDEX':'أحياء 1 / فهرس التصنيفات';
  $('#classificationLibraryTitle').innerHTML=en?'A map of<br><em>classification.</em>':'خريطة<br><em>التصنيفات.</em>';
  $('#classificationLibraryLead').textContent=en?'A detailed index of classification systems and organism groups across the course, organized by textbook chapter for review.':'فهرس تفصيلي لأنظمة التصنيف ومجموعات المخلوقات الواردة في دروس المقرر، مرتب حسب فصول الكتاب لتسهيل المراجعة.';
