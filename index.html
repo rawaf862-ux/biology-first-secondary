@@ -927,6 +927,19 @@ body.dark .taxonomy-atlas{background:linear-gradient(135deg,#282630,#222b39 55%,
 .taxonomy-note{margin-top:10px}
 @media(max-width:760px){.taxonomy-history,.taxonomy-domain-grid{grid-template-columns:1fr}.taxonomy-hierarchy{grid-template-columns:1fr}.taxonomy-levels{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .taxonomy-library-card{min-height:0!important;gap:12px!important}.taxonomy-library-card h3{margin:8px 0 2px!important}.taxonomy-tree{width:100%;display:grid;gap:12px;margin:4px 0 8px}.taxonomy-branch{padding:12px;border:1px solid var(--line);border-radius:15px;background:var(--paper2)}.taxonomy-branch-title{font-size:11px;font-weight:900;color:var(--ink);margin-bottom:9px;text-align:start}.taxonomy-nodes{display:flex;flex-wrap:wrap;gap:7px}.taxonomy-node{display:inline-flex;align-items:center;padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--white);font-size:11px;line-height:1.5;color:var(--ink)}.taxonomy-library-link{margin-top:auto!important;padding-top:8px}
+/* Taxonomy image cards and leaf details */
+.taxonomy-choice{grid-template-columns:72px 30px minmax(0,1fr) 20px;grid-template-rows:auto auto;min-height:104px;align-items:center}
+.taxonomy-choice-image{grid-column:1;grid-row:1/3;width:72px;height:72px;object-fit:cover;border-radius:12px;background:var(--paper);border:1px solid var(--line)}
+.taxonomy-choice-mark{grid-column:2;grid-row:1/3}
+.taxonomy-choice-name{grid-column:3;grid-row:1}
+.taxonomy-choice-hint{grid-column:3;grid-row:2}
+.taxonomy-choice-arrow{grid-column:4;grid-row:1/3}
+.taxonomy-leaf-image{display:block;width:min(100%,420px);height:240px;object-fit:cover;border-radius:16px;margin:0 auto 18px;background:var(--paper);border:1px solid var(--line)}
+.taxonomy-leaf-panel h3{margin:0 0 8px;font-size:22px;color:var(--ink)}
+.taxonomy-image-missing{display:none}
+.taxonomy-choice,.taxonomy-leaf-panel{animation:taxonomyEnter .32s ease both}
+@keyframes taxonomyEnter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.taxonomy-choice{grid-template-columns:58px 26px minmax(0,1fr) 16px;min-height:88px;padding:11px}.taxonomy-choice-image{width:58px;height:58px}.taxonomy-leaf-image{height:190px}}
 /* Interactive taxonomy explorer */
 .taxonomy-explorer{width:min(100%,1000px);margin:0 auto;padding:clamp(18px,4vw,36px);border:1px solid var(--line);border-radius:28px;background:var(--white);box-shadow:0 18px 50px #17244b0c}
 .taxonomy-explorer-top{text-align:center;padding:4px 0 22px}
@@ -1411,6 +1424,41 @@ function renderClassificationLibrary(){
   ]}
  ];
  let path=[];
+ const taxImageFiles={
+  'البكتيريا':'Escherichia coli.jpg','Bacteria':'Escherichia coli.jpg','مملكة البكتيريا الحقيقية':'Escherichia coli.jpg','Eubacteria':'Escherichia coli.jpg',
+  'البدائيات':'Halobacterium salinarum.jpg','Archaea':'Halobacterium salinarum.jpg','مملكة البدائيات':'Halobacterium salinarum.jpg','Archaebacteria':'Halobacterium salinarum.jpg',
+  'حقيقية النوى':'Eukaryotic cell.jpg','Eukarya':'Eukaryotic cell.jpg','الطلائعيات':'Paramecium caudatum.jpg','Protists':'Paramecium caudatum.jpg',
+  'طلائعيات شبيهة بالحيوانات':'Amoeba proteus.jpg','Animal-like protists':'Amoeba proteus.jpg','الأوليات':'Paramecium caudatum.jpg','Protozoans':'Paramecium caudatum.jpg',
+  'طلائعيات شبيهة بالنباتات · الطحالب':'Diatoms through the microscope.jpg','Plant-like protists · algae':'Diatoms through the microscope.jpg',
+  'الدياتومات':'Diatoms through the microscope.jpg','Diatoms':'Diatoms through the microscope.jpg','السوطيات الدوارة':'Ceratium furca.jpg','Dinoflagellates':'Ceratium furca.jpg',
+  'الطحالب الحمراء':'Red algae.jpg','Red algae':'Red algae.jpg','الطحالب البنية':'Brown algae.jpg','Brown algae':'Brown algae.jpg','الطحالب الخضراء':'Spirogyra.jpg','Green algae':'Spirogyra.jpg',
+  'طلائعيات شبيهة بالفطريات':'Physarum polycephalum plasmodium.jpg','Fungus-like protists':'Physarum polycephalum plasmodium.jpg',
+  'العفن الغروي':'Physarum polycephalum plasmodium.jpg','Slime molds':'Physarum polycephalum plasmodium.jpg','العفن المائي':'Saprolegnia.jpg','Water molds':'Saprolegnia.jpg','البياض الزغبي':'Downy mildew on grape.jpg','Downy mildews':'Downy mildew on grape.jpg',
+  'الفطريات':'Agaricus bisporus.jpg','Fungi':'Agaricus bisporus.jpg','مجموعات الفطريات':'Mushroom diversity.jpg','Fungal groups':'Mushroom diversity.jpg',
+  'الفطريات الاقترانية':'Rhizopus stolonifer.jpg','Zygomycetes':'Rhizopus stolonifer.jpg','الفطريات الكيسية':'Saccharomyces cerevisiae.jpg','Sac fungi':'Saccharomyces cerevisiae.jpg',
+  'الفطريات الدعامية':'Agaricus bisporus.jpg','Club fungi':'Agaricus bisporus.jpg','الفطريات الناقصة':'Penicillium.jpg','Imperfect fungi':'Penicillium.jpg',
+  'الأشنات':'Lichen on tree bark.jpg','Lichens':'Lichen on tree bark.jpg','الفطريات الجذرية':'Mycorrhiza.jpg','Mycorrhizae':'Mycorrhiza.jpg',
+  'النباتات':'Plant.jpg','Plants':'Plant.jpg','الحيوانات':'Lion.jpg','Animals':'Lion.jpg',
+  'أنماط بناء أجسام الحيوانات':'Animal symmetry diagram.png','Animal body plans':'Animal symmetry diagram.png',
+  'التناظر':'Animal symmetry.png','Symmetry':'Animal symmetry.png','عديمة التناظر':'Sponge.jpg','Asymmetry':'Sponge.jpg','شعاعية التناظر':'Jellyfish.jpg','Radial symmetry':'Jellyfish.jpg','جانبية التناظر':'Fish.jpg','Bilateral symmetry':'Fish.jpg',
+  'الطبقات الجنينية':'Germ layers.svg','Embryonic layers':'Germ layers.svg','ثنائية الطبقات':'Diploblastic animal.png','Diploblastic':'Diploblastic animal.png','ثلاثية الطبقات':'Triploblastic animal.png','Triploblastic':'Triploblastic animal.png',
+  'التجويف الجسمي':'Coelomate.svg','Body cavity':'Coelomate.svg','عديمة التجويف':'Acoelomate.svg','Acoelomate':'Acoelomate.svg','كاذبة التجويف':'Pseudocoelomate.svg','Pseudocoelomate':'Pseudocoelomate.svg','حقيقية التجويف':'Coelomate.svg','Coelomate':'Coelomate.svg',
+  'التطور الجنيني':'Protostome deuterostome.svg','Development':'Protostome deuterostome.svg','بدائيات الفم':'Protostome.svg','Protostomes':'Protostome.svg','ثانويات الفم':'Deuterostome.svg','Deuterostomes':'Deuterostome.svg',
+  'الإسفنجيات واللاسعات':'Sponge and jellyfish.jpg','Sponges and cnidarians':'Sponge and jellyfish.jpg','الإسفنجيات':'Sponge.jpg','Sponges':'Sponge.jpg','اللاسعات':'Jellyfish.jpg','Cnidarians':'Jellyfish.jpg',
+  'الهيدرا':'Hydra vulgaris.jpg','Hydras':'Hydra vulgaris.jpg','قناديل البحر':'Jellyfish.jpg','Jellyfish':'Jellyfish.jpg','المرجانيات':'Coral reef.jpg','Corals':'Coral reef.jpg','شقائق النعمان':'Sea anemone.jpg','Sea anemones':'Sea anemone.jpg','طور البوليب':'Hydra.jpg','Polyp form':'Hydra.jpg','طور الميدوزا':'Jellyfish.jpg','Medusa form':'Jellyfish.jpg',
+  'الديدان':'Earthworm.jpg','Worms':'Earthworm.jpg','الديدان المفلطحة':'Planaria.jpg','Flatworms':'Planaria.jpg','البلاناريا':'Planaria.jpg','Planarians':'Planaria.jpg','المثقوبات':'Liver fluke.jpg','Flukes':'Liver fluke.jpg','الديدان الشريطية':'Tapeworm.jpg','Tapeworms':'Tapeworm.jpg',
+  'الديدان الأسطوانية والدوارات':'Nematode.jpg','Roundworms and rotifers':'Nematode.jpg','الديدان الأسطوانية · النيماتودا':'Nematode.jpg','Roundworms · nematodes':'Nematode.jpg','الدوارات':'Rotifer.jpg','Rotifers':'Rotifer.jpg',
+  'الديدان الحلقية':'Earthworm.jpg','Annelids':'Earthworm.jpg','ديدان الأرض':'Earthworm.jpg','Earthworms':'Earthworm.jpg','عديدات الأشواك':'Polychaete worm.jpg','Polychaetes':'Polychaete worm.jpg','العلق':'Leech.jpg','Leeches':'Leech.jpg',
+  'الرخويات':'Snail.jpg','Mollusks':'Snail.jpg','بطنيات القدم':'Snail.jpg','Gastropods':'Snail.jpg','ذوات المصراعين':'Clam.jpg','Bivalves':'Clam.jpg','رأسيات القدم':'Octopus.jpg','Cephalopods':'Octopus.jpg',
+  'المفصليات':'Arthropod diversity.jpg','Arthropods':'Arthropod diversity.jpg','القشريات':'Crab.jpg','Crustaceans':'Crab.jpg','العنكبيات':'Spider.jpg','Arachnids':'Spider.jpg','عديدات الأرجل':'Centipede.jpg','Myriapods':'Centipede.jpg','ذوات المئة رجل':'Centipede.jpg','Centipedes':'Centipede.jpg','ذوات الألف رجل':'Millipede.jpg','Millipedes':'Millipede.jpg','الحشرات':'Butterfly.jpg','Insects':'Butterfly.jpg',
+  'التحول الكامل':'Butterfly life cycle.svg','Complete metamorphosis':'Butterfly life cycle.svg','التحول غير الكامل':'Grasshopper nymph.jpg','Incomplete metamorphosis':'Grasshopper nymph.jpg',
+  'الفيروسات':'Bacteriophage.jpg','Viruses':'Bacteriophage.jpg','المادة الوراثية':'Virus structure.svg','Genetic material':'Virus structure.svg','فيروسات DNA':'Adenovirus.jpg','DNA viruses':'Adenovirus.jpg','فيروسات RNA':'Influenza virus.jpg','RNA viruses':'Influenza virus.jpg',
+  'دورات التكاثر':'Bacteriophage replication.svg','Replication cycles':'Bacteriophage replication.svg','الدورة التحللية':'Lytic cycle.svg','Lytic cycle':'Lytic cycle.svg','الدورة الاندماجية':'Lysogenic cycle.svg','Lysogenic cycle':'Lysogenic cycle.svg','الفيروسات العكسية':'HIV virion.jpg','Retroviruses':'HIV virion.jpg'
+ };
+ function taxImage(name){
+  const file=taxImageFiles[name]||'Biology icon.svg';
+  return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file);
+ }
  function nodeAt(p){let list=tree,node=null;for(const index of p){node=list[index];list=node.children||[]}return node}
  function draw(){
   const node=path.length?nodeAt(path):null;
@@ -1419,7 +1467,7 @@ function renderClassificationLibrary(){
   const title=node?node.name:words.domains;
   const intro=node?node.desc:words.lead;
   const rankNames=en?['Domain','Kingdom','Phylum','Class','Order','Family','Genus','Species']:['فوق المملكة','المملكة','الشعبة','الطائفة','الرتبة','الفصيلة','الجنس','النوع'];
-  grid.innerHTML='<section class="taxonomy-explorer"><div class="taxonomy-explorer-top"><div class="taxonomy-overline">'+words.title+'</div><div class="taxonomy-explorer-heading">'+title+'</div><p class="taxonomy-explorer-lead">'+intro+'</p><div class="taxonomy-breadcrumb"><button type="button" class="taxonomy-crumb" data-tax-crumb="0">'+words.root+'</button>'+(crumbs?'<span class="taxonomy-crumb-sep">/</span>'+crumbs:'')+'</div></div>'+(path.length?'<button type="button" class="taxonomy-back" data-tax-back>← '+words.back+'</button>':'')+(items.length?'<div class="taxonomy-choice-grid">'+items.map((item,i)=>'<button type="button" class="taxonomy-choice" data-tax-child="'+i+'"><span class="taxonomy-choice-mark">↳</span><span class="taxonomy-choice-name">'+item.name+'</span><span class="taxonomy-choice-hint">'+(item.children&&item.children.length?words.open:words.leaf)+'</span><span class="taxonomy-choice-arrow">›</span></button>').join('')+'</div>':'<div class="taxonomy-leaf-panel"><div class="taxonomy-leaf-dot">●</div><p>'+intro+'</p>'+(node&&node.unit?'<a class="taxonomy-library-link" href="#'+node.unit+'">'+words.lesson+' ↗</a>':'')+'</div>')+(path.length===0?'<div class="taxonomy-ranks"><div class="taxonomy-branch-title">'+words.ranks+'</div><div class="taxonomy-rank-row">'+rankNames.map((x,i)=>'<span class="taxonomy-rank">'+(i?'<i>›</i>':'')+x+'</span>').join('')+'</div><p class="taxonomy-rank-note">'+(en?'Select a domain above to browse its kingdoms and groups.':'اختر مجالًا بالأعلى لاستعراض الممالك والمجموعات التابعة له.')+'</p></div><div class="taxonomy-separate-note">'+words.separate+': '+(en?'Viruses':'الفيروسات')+'</div>':'')+'</section>';
+  grid.innerHTML='<section class="taxonomy-explorer"><div class="taxonomy-explorer-top"><div class="taxonomy-overline">'+words.title+'</div><div class="taxonomy-explorer-heading">'+title+'</div><p class="taxonomy-explorer-lead">'+intro+'</p><div class="taxonomy-breadcrumb"><button type="button" class="taxonomy-crumb" data-tax-crumb="0">'+words.root+'</button>'+(crumbs?'<span class="taxonomy-crumb-sep">/</span>'+crumbs:'')+'</div></div>'+(path.length?'<button type="button" class="taxonomy-back" data-tax-back>← '+words.back+'</button>':'')+(items.length?'<div class="taxonomy-choice-grid">'+items.map((item,i)=>'<button type="button" class="taxonomy-choice" data-tax-child="'+i+'"><img class="taxonomy-choice-image" src="'+taxImage(item.name)+'" alt="" loading="lazy" onerror="this.classList.add(\'taxonomy-image-missing\');this.removeAttribute(\'src\')"><span class="taxonomy-choice-mark">↳</span><span class="taxonomy-choice-name">'+item.name+'</span><span class="taxonomy-choice-hint">'+(item.children&&item.children.length?words.open:words.leaf)+'</span><span class="taxonomy-choice-arrow">›</span></button>').join('')+'</div>':'<div class="taxonomy-leaf-panel"><img class="taxonomy-leaf-image" src="'+taxImage(node.name)+'" alt="'+node.name+'" loading="lazy" onerror="this.classList.add(\'taxonomy-image-missing\');this.removeAttribute(\'src\')"><div class="taxonomy-leaf-dot">●</div><h3>'+node.name+'</h3><p>'+intro+'</p>'+(node&&node.unit?'<a class="taxonomy-library-link" href="#'+node.unit+'">'+words.lesson+' ↗</a>':'')+'</div>')+(path.length===0?'<div class="taxonomy-ranks"><div class="taxonomy-branch-title">'+words.ranks+'</div><div class="taxonomy-rank-row">'+rankNames.map((x,i)=>'<span class="taxonomy-rank">'+(i?'<i>›</i>':'')+x+'</span>').join('')+'</div><p class="taxonomy-rank-note">'+(en?'Select a domain above to browse its kingdoms and groups.':'اختر مجالًا بالأعلى لاستعراض الممالك والمجموعات التابعة له.')+'</p></div><div class="taxonomy-separate-note">'+words.separate+': '+(en?'Viruses':'الفيروسات')+'</div>':'')+'</section>';
  }
  grid.onclick=e=>{
   const child=e.target.closest('[data-tax-child]');
