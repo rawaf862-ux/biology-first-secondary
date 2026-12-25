@@ -1627,7 +1627,27 @@ function renderClassificationLibrary(){
     body='<g><path d="M145 126 C147 151 143 176 135 192 L225 192 C216 170 213 149 215 126Z" fill="#e7d4b9" stroke="#9a8062" stroke-width="4"/><path d="M91 126 C94 83 127 51 180 48 C232 51 265 83 269 126 C222 147 138 147 91 126Z" fill="#c28a73" stroke="#8b5e55" stroke-width="5"/><path d="M115 130q65 28 130 0m-115 8q50 24 100 0m-82 8q32 16 64 0" fill="none" stroke="#f7e8d9" stroke-width="3"/></g>';
    }
   }else if(animal){
-   if(/الحبليات/i.test(n)){
+   if(/بطنيات القدم/i.test(n)){
+    body='<g transform="translate(180 125)"><path d="M-68 40Q-90-28-24-67Q44-94 68-32Q86 18 32 52Q-25 78-68 40Z" fill="#c89b75" stroke="#8e694f" stroke-width="5"/><path d="M-38 27Q-57-22-10-45Q35-60 43-18Q48 16 12 32Q-20 45-38 27Z" fill="none" stroke="#f3dfc8" stroke-width="7"/><path d="M-65 52Q0 75 82 54" fill="none" stroke="#8e694f" stroke-width="8" stroke-linecap="round"/></g>';
+   }else if(/ذوات المصراعين/i.test(n)){
+    body='<g transform="translate(180 125)"><path d="M-5 0Q-100-110-92 12Q-70 86-5 62Q60 86 88 12Q100-110-5 0Z" fill="#d9b5a0" stroke="#986f64" stroke-width="5"/><path d="M-5 0V61M-5 0Q-68-60-75 12M-5 0Q58-60 72 12" fill="none" stroke="#f8e5d7" stroke-width="5"/></g>';
+   }else if(/رأسيات القدم/i.test(n)){
+    body='<g transform="translate(180 120)"><ellipse cx="0" cy="-8" rx="34" ry="48" fill="#b98ba4" stroke="#805b78" stroke-width="4"/><g fill="none" stroke="#805b78" stroke-width="9" stroke-linecap="round"><path d="M-20 25Q-80 42-95 92M-8 34Q-45 72-42 102M8 34Q35 78 30 105M20 25Q85 45 100 88M-25 18Q-100 0-112 40M25 18Q100 0 112 40"/></g><circle cx="-12" cy="-22" r="5" fill="#fff"/><circle cx="12" cy="-22" r="5" fill="#fff"/></g>';
+   }else if(/القشريات/i.test(n)){
+    body='<g fill="#d98b70" stroke="#94594c" stroke-width="4"><ellipse cx="180" cy="133" rx="66" ry="39"/><circle cx="132" cy="111" r="17"/><circle cx="228" cy="111" r="17"/></g><g fill="none" stroke="#94594c" stroke-width="7" stroke-linecap="round"><path d="M128 145l-35 35m58-20-20 38m83-38 20 38m-1-53 35 35M128 110 94 75m138 35 34-35"/></g>';
+   }else if(/العنكبيات/i.test(n)){
+    body='<g stroke="#806c9f" stroke-width="8" fill="none" stroke-linecap="round"><path d="M145 115L90 70 62 42M145 135L82 151 50 185M160 150L133 201m55-86 55-45 28-28m-28 83 63 16 32 34m-132-5 27 51"/></g><g fill="#b9a3cf" stroke="#806c9f" stroke-width="4"><circle cx="180" cy="92" r="27"/><ellipse cx="180" cy="143" rx="39" ry="47"/></g></g>';
+   }else if(/الحشرات/i.test(n)){
+    body='<g fill="#d7a56f" stroke="#8d694b" stroke-width="4"><ellipse cx="180" cy="129" rx="15" ry="48"/><circle cx="180" cy="76" r="22"/><ellipse cx="142" cy="116" rx="34" ry="19" transform="rotate(-30 142 116)" fill="#d7e4ee"/><ellipse cx="218" cy="116" rx="34" ry="19" transform="rotate(30 218 116)" fill="#d7e4ee"/></g><g stroke="#8d694b" stroke-width="5" fill="none" stroke-linecap="round"><path d="M167 65q-22-32-32-26m58 26q22-32 32-26m-38 73-40 26m56-26 40 26m-54 5-32 35m44-35 32 35"/></g>';
+   }else if(/ذوات الأرجل المئة/i.test(n)){
+    body='<g fill="none" stroke="#b17a59" stroke-width="7" stroke-linecap="round"><path d="M70 110Q180 55 290 110" stroke-width="27"/>'+Array.from({length:9},(_,i)=>'<path d="M'+(85+i*23)+' 105l-16 34m16-34 16 34"/>').join('')+'</g>';
+   }else if(/ذوات الأرجل الألف/i.test(n)){
+    body='<g fill="none" stroke="#8f765d" stroke-width="6" stroke-linecap="round"><path d="M70 110Q180 55 290 110" stroke-width="30"/>'+Array.from({length:9},(_,i)=>'<path d="M'+(85+i*23)+' 105l-18 26m18-26 18 26m-18-26-12 40m12-40 12 40"/>').join('')+'</g>';
+   }else if(/قليلة الأشواك/i.test(n)){
+    body='<path d="M55 135Q90 76 132 125T215 125T305 125" fill="none" stroke="#c88770" stroke-width="34" stroke-linecap="round"/><path d="M55 135Q90 76 132 125T215 125T305 125" fill="none" stroke="#f3d1b8" stroke-width="4" stroke-dasharray="4 11"/><path d="M170 104q8 18 0 38" stroke="#995e55" stroke-width="7" fill="none"/>';
+   }else if(/عديدة الأشواك/i.test(n)){
+    body='<path d="M55 135Q90 76 132 125T215 125T305 125" fill="none" stroke="#bd8c72" stroke-width="30" stroke-linecap="round"/><g stroke="#8f6558" stroke-width="4"><path d="M100 110l-12-24m32 34-4-29m42 29 8-27m28 29 14-25m28 24 18-22"/></g>';
+   }else if(/الحبليات/i.test(n)){
     body='<g transform="translate(180 120)"><path d="M-115 0Q-65-62 20-30Q85-8 118 0Q85 8 20 30Q-65 62-115 0Z" fill="#9dbbd8" stroke="#587a9e" stroke-width="5"/><path d="M-85 0H92" stroke="#f7e8c9" stroke-width="7"/><path d="M-35-22l-12-27m40 20-5-28m35 28 5-26" stroke="#587a9e" stroke-width="4"/></g>';
    }else if(/الديدان المفلطحة/i.test(n)){
     body='<path d="M68 145Q90 66 180 73Q270 66 292 145Q180 184 68 145Z" fill="#c98b9b" stroke="#8b566b" stroke-width="5"/><path d="M95 139Q180 111 265 139" stroke="#f8dbe3" stroke-width="6" fill="none"/><circle cx="180" cy="112" r="8" fill="#6b4560"/>';
