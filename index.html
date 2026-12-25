@@ -1617,7 +1617,10 @@ function renderClassificationLibrary(){
    '<text x="180" y="232" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.5" fill="#526487">'+label+'</text></svg>');
   let art='',label='BIOLOGY · CLASSIFICATION';
   const cell=(x,y,rx,ry,fill,stroke)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="5"/>';
-  if(/الانقسام الثنائي|التكاثر/.test(n)){
+  if(n==='التكاثر'){
+   label='BACTERIAL REPRODUCTION';
+   art='<g>'+cell(110,122,48,30,'#8bc7b8','#397f79')+cell(250,122,48,30,'#8bc7b8','#397f79')+'<path d="M158 122h44" stroke="#397f79" stroke-width="5" stroke-dasharray="5 5"/><path d="M180 92v-35m-10 10 10-10 10 10" stroke="#d09a52" stroke-width="4" fill="none"/><path d="M180 152v35m-10-10 10 10 10-10" stroke="#d09a52" stroke-width="4" fill="none"/></g>';
+  }else if(/الانقسام الثنائي/.test(n)){
    label='BACTERIAL BINARY FISSION';
    art='<g>'+cell(135,120,65,37,'#8bc7b8','#397f79')+cell(225,120,65,37,'#8bc7b8','#397f79')+'<path d="M180 83v74" stroke="#397f79" stroke-width="5" stroke-dasharray="5 5"/><path d="M95 120q35-24 65 0t65 0 40 0" fill="none" stroke="#eafff8" stroke-width="4"/></g>';
   }else if(/الاقتران/.test(n)){
@@ -1633,8 +1636,8 @@ function renderClassificationLibrary(){
    label='SPIRILLA · SPIRAL BACTERIA';
    art='<path d="M55 125C75 48 112 48 135 125S195 202 218 125 278 48 301 125" fill="none" stroke="#4d9d91" stroke-width="22" stroke-linecap="round"/><path d="M55 125C75 48 112 48 135 125S195 202 218 125 278 48 301 125" fill="none" stroke="#e4fff7" stroke-width="4" stroke-dasharray="4 12"/>';
   }else if(/البدائيات|محبة للحرارة|محبة للملوحة|مولدة للميثان/.test(n)){
-   if(/الحرارة/.test(n)){label='THERMOPHILE ARCHAEA';art='<path d="M180 190C105 145 150 111 128 80Q115 50 151 32Q150 75 180 84Q190 35 226 24Q215 74 240 95Q270 145 180 190Z" fill="#e79b62" stroke="#a75e45" stroke-width="5"/><path d="M180 168Q150 125 177 95Q200 130 180 168" fill="#ffe4a6"/>';}
-   else if(/الملوحة/.test(n)){label='HALOPHILE ARCHAEA';art='<path d="M180 36L205 91 267 75 230 126 268 177 205 160 180 215 155 160 92 177 130 126 93 75 155 91Z" fill="#d88ca0" stroke="#98566f" stroke-width="5"/><g fill="#fff1f5"><circle cx="180" cy="126" r="12"/><circle cx="145" cy="110" r="7"/><circle cx="215" cy="145" r="7"/></g>';}
+   if(/حرارة/.test(n)){label='THERMOPHILE ARCHAEA';art='<path d="M180 190C105 145 150 111 128 80Q115 50 151 32Q150 75 180 84Q190 35 226 24Q215 74 240 95Q270 145 180 190Z" fill="#e79b62" stroke="#a75e45" stroke-width="5"/><path d="M180 168Q150 125 177 95Q200 130 180 168" fill="#ffe4a6"/>';}
+   else if(/ملوحة/.test(n)){label='HALOPHILE ARCHAEA';art='<path d="M180 36L205 91 267 75 230 126 268 177 205 160 180 215 155 160 92 177 130 126 93 75 155 91Z" fill="#d88ca0" stroke="#98566f" stroke-width="5"/><g fill="#fff1f5"><circle cx="180" cy="126" r="12"/><circle cx="145" cy="110" r="7"/><circle cx="215" cy="145" r="7"/></g>';}
    else{label='METHANOGEN ARCHAEA';art='<g fill="#d4a56e" stroke="#94683f" stroke-width="4"><circle cx="135" cy="132" r="34"/><circle cx="190" cy="105" r="39"/><circle cx="236" cy="147" r="30"/></g><g fill="none" stroke="#7c9eb2" stroke-width="4"><path d="M125 85Q95 55 125 32M190 60Q170 30 198 18M242 110Q275 78 256 52"/></g><g fill="#9bc4d6"><circle cx="125" cy="32" r="7"/><circle cx="198" cy="18" r="8"/><circle cx="256" cy="52" r="6"/></g>';}
   }else if(/الدياتومات/.test(n)){
    label='DIATOMS · SILICA SHELL';
@@ -1736,11 +1739,21 @@ function renderClassificationLibrary(){
   }else if(/الديدان/.test(n)){
    label='WORMS · BODY FORM';
    art='<path d="M55 140Q90 65 132 125T215 125T305 125" fill="none" stroke="#c98570" stroke-width="30" stroke-linecap="round"/><path d="M75 130l0 20m42-38-2 28m42-17-2 28m42-17-2 28m42-17-2 28" stroke="#8d5a50" stroke-width="3"/>';
-  }else if(/تصنيف الحيوانات حسب|التناظر|الأنسجة|التجويف|الطبقات الجنينية|عديمة التجويف|تجويف|بدائية الفم|ثانوية الفم|لا أنسجة|تناظر شعاعي|عديمة التناظر|تناظر جانبي/.test(n)){
+  }else if(n==='الحيوانات'){
+   label='ANIMAL KINGDOM · DIVERSITY';
+   art='<g fill="#9dbbd8" stroke="#587a9e" stroke-width="4"><path d="M65 130Q95 72 155 108Q185 125 220 110Q260 92 295 125Q260 160 220 145Q185 130 155 150Q95 185 65 130Z"/><circle cx="130" cy="118" r="5" fill="#fff"/></g><g fill="#b9a3cf" stroke="#806c9f" stroke-width="4"><circle cx="95" cy="65" r="20"/><path d="M95 85v55m-25-25h50m-40 25-18 30m33-30 18 30"/></g>';
+  }else if(/تصنيف الحيوانات حسب|التناظر|الأنسجة|التجويف|الطبقات الجنينية|عديمة التجويف|تجويف|بدائية الفم|ثانوية الفم|لا أنسجة|تناظر شعاعي|عديمة التناظر|تناظر جانبي|ثنائية الطبقات|ثلاثية الطبقات/.test(n)){
    label='ANIMAL BODY PLAN';
    if(/شعاعي/.test(n))art='<circle cx="180" cy="120" r="55" fill="#b7a4d6" stroke="#806c9f" stroke-width="4"/>'+Array.from({length:8},(_,i)=>'<path d="M180 120L'+(180+95*Math.cos(i*Math.PI/4))+' '+(120+95*Math.sin(i*Math.PI/4))+'" stroke="#806c9f" stroke-width="4"/>').join('');
-   else if(/جانبي/.test(n))art='<path d="M65 120Q180 45 295 120Q180 195 65 120Z" fill="#9dbbd8" stroke="#587a9e" stroke-width="5"/><path d="M75 120H285" stroke="#f7e8c9" stroke-width="5"/>';
-   else if(/تجويف/.test(n))art='<g><ellipse cx="180" cy="120" rx="105" ry="62" fill="#e9c7a6" stroke="#9a8062" stroke-width="5"/><ellipse cx="180" cy="120" rx="62" ry="34" fill="#b8d7e4" stroke="#638e9a" stroke-width="5"/></g>';
+   else if(/جانبي/.test(n)){label='BILATERAL SYMMETRY';art='<path d="M65 120Q180 45 295 120Q180 195 65 120Z" fill="#9dbbd8" stroke="#587a9e" stroke-width="5"/><path d="M75 120H285" stroke="#f7e8c9" stroke-width="5"/>';}
+   else if(/عديمة التناظر|لا أنسجة/.test(n)){label='ASYMMETRY · SPONGE BODY';art='<path d="M105 195V88Q110 48 180 48T255 88V195Z" fill="#e5b68d" stroke="#9c765d" stroke-width="5"/>'+[[135,100],[180,88],[220,115],[150,145],[205,160],[128,177],[235,185]].map(p=>'<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="9" ry="14" fill="#8c6b55"/>').join('');}
+   else if(/ثنائية الطبقات/.test(n)){label='DIPLOBLASTIC · TWO GERM LAYERS';art='<ellipse cx="180" cy="120" rx="100" ry="65" fill="#e8a9a0" stroke="#9d6667" stroke-width="6"/><ellipse cx="180" cy="120" rx="72" ry="42" fill="#f4d9a8" stroke="#b48b55" stroke-width="6"/>';}
+   else if(/ثلاثية الطبقات/.test(n)){label='TRIPLOBLASTIC · THREE GERM LAYERS';art='<ellipse cx="180" cy="120" rx="105" ry="68" fill="#e8a9a0" stroke="#9d6667" stroke-width="6"/><ellipse cx="180" cy="120" rx="78" ry="49" fill="#f4d9a8" stroke="#b48b55" stroke-width="6"/><ellipse cx="180" cy="120" rx="49" ry="28" fill="#b8d7e4" stroke="#638e9a" stroke-width="5"/>';}
+   else if(/عديمة التجويف/.test(n)){label='ACOELOMATE · NO BODY CAVITY';art='<ellipse cx="180" cy="120" rx="105" ry="62" fill="#e9c7a6" stroke="#9a8062" stroke-width="5"/><ellipse cx="180" cy="120" rx="78" ry="40" fill="#c98b9b" stroke="#8b566b" stroke-width="4"/>';}
+   else if(/كاذب/.test(n)){label='PSEUDOCOELOMATE · PARTIAL LINING';art='<ellipse cx="180" cy="120" rx="105" ry="62" fill="#e9c7a6" stroke="#9a8062" stroke-width="5"/><ellipse cx="180" cy="120" rx="62" ry="34" fill="#b8d7e4" stroke="#638e9a" stroke-width="5"/><path d="M120 120q60-55 120 0" fill="none" stroke="#b48b55" stroke-width="6"/>';}
+   else if(/تجويف/.test(n)){label='COELOMATE · TRUE BODY CAVITY';art='<ellipse cx="180" cy="120" rx="105" ry="62" fill="#e9c7a6" stroke="#9a8062" stroke-width="5"/><ellipse cx="180" cy="120" rx="62" ry="34" fill="#b8d7e4" stroke="#638e9a" stroke-width="5"/><ellipse cx="180" cy="120" rx="72" ry="44" fill="none" stroke="#b48b55" stroke-width="6"/>';}
+   else if(/بدائية الفم/.test(n)){label='PROTOSTOME DEVELOPMENT';art='<g fill="#b8d7e4" stroke="#638e9a" stroke-width="4"><circle cx="105" cy="120" r="35"/><circle cx="180" cy="120" r="35"/><circle cx="255" cy="120" r="35"/></g><path d="M70 120h-20m95 0h-20m95 0h-20" stroke="#b65d78" stroke-width="7"/>';}
+   else if(/ثانوية الفم/.test(n)){label='DEUTEROSTOME DEVELOPMENT';art='<g fill="#b8d7e4" stroke="#638e9a" stroke-width="4"><circle cx="105" cy="120" r="35"/><circle cx="180" cy="120" r="35"/><circle cx="255" cy="120" r="35"/></g><path d="M70 120h-20m95 0h-20m95 0h-20" stroke="#638e9a" stroke-width="7"/>';}
    else art='<g fill="#b8d7e4" stroke="#638e9a" stroke-width="4"><circle cx="180" cy="120" r="65"/><path d="M180 55V185M115 120H245" stroke="#fff" stroke-width="4"/></g>';
   }else if(/الفطريات/.test(n)){
    label='FUNGI · HYPHAE AND FRUITING BODY';
