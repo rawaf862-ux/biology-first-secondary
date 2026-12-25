@@ -1264,27 +1264,39 @@ function classificationPanel(en){
 function renderClassificationLibrary(){
  const en=lang==='en';
  const groups=en?[
-  ['02','Taxonomy foundations','Classification history; taxonomic ranks; three domains and six kingdoms.','Classification of life','unit-classification'],
-  ['03','Viruses and bacteria','Viruses: genetic material and structure. Bacteria: cocci, bacilli, and spiral forms; prokaryotic groups.','Viruses & bacteria','unit-viruses'],
-  ['04','Protist groups','Animal-like, plant-like, and fungus-like protists.','Protists','unit-protists'],
-  ['05','Fungi groups','Chytrids, zygomycetes, sac fungi, club fungi, and imperfect fungi.','Fungi','unit-fungi'],
-  ['06','Animal body plans','Symmetry, tissue layers, body cavities, and major invertebrate groups.','Animal introduction','unit-animals'],
-  ['07','Worms and mollusks','Flatworms: planarians, flukes, tapeworms. Roundworms and rotifers. Mollusks: gastropods, bivalves, cephalopods. Annelids: polychaetes, oligochaetes, leeches.','Worms & mollusks','unit-worms'],
-  ['08','Arthropod groups','Crustaceans, arachnids, centipedes, millipedes, and insects; complete and incomplete metamorphosis.','Arthropods','unit-arthropods']
+  ['02','Taxonomy foundations','Aristotle and Linnaeus; binomial nomenclature; taxonomic ranks from species to domain.','Classification of life','unit-classification'],
+  ['02','Three domains and six kingdoms','Bacteria, Archaea, and Eukarya; the six kingdoms: Eubacteria, Archaebacteria, Protists, Fungi, Plants, and Animals. Viruses are non-cellular and are not placed in the six kingdoms.','Classification of life','unit-classification'],
+  ['03','Viruses','DNA and RNA viruses, capsids, host cells, lytic and lysogenic cycles, and retroviruses.','Viruses & bacteria','unit-viruses'],
+  ['03','Bacteria','Prokaryotic bacteria; cocci, bacilli, and spirilla; binary fission, nutrition, flagella, endospores, and conjugation.','Viruses & bacteria','unit-viruses'],
+  ['04','Protists','Animal-like protozoans; plant-like algae including diatoms, dinoflagellates, and red, brown, and green algae; fungus-like slime molds, water molds, and downy mildews.','Protists','unit-protists'],
+  ['05','Fungi','The course groups: slime-mix fungi, zygomycetes, sac fungi, club fungi, and imperfect fungi; lichens and mycorrhizae.','Fungi','unit-fungi'],
+  ['06','Animal body plans','Asymmetry, radial and bilateral symmetry; diploblastic and triploblastic animals; acoelomate, pseudocoelomate, and coelomate body cavities; protostomes and deuterostomes.','Animal introduction','unit-animals'],
+  ['06','Sponges and cnidarians','Sponges; cnidarians including hydras, jellyfish, corals, and sea anemones; polyp and medusa forms.','Animal introduction','unit-animals'],
+  ['07','Flatworms','Planarians, flukes, and tapeworms.','Worms & mollusks','unit-worms'],
+  ['07','Roundworms and rotifers','Roundworms (nematodes) and rotifers.','Worms & mollusks','unit-worms'],
+  ['07','Mollusks','Gastropods, bivalves, and cephalopods; examples include snails, clams, octopuses, and squids.','Worms & mollusks','unit-worms'],
+  ['07','Annelids','Earthworms, marine bristle worms (polychaetes), and leeches.','Worms & mollusks','unit-worms'],
+  ['08','Arthropods','Crustaceans, arachnids, myriapods (centipedes and millipedes), and insects; complete and incomplete metamorphosis.','Arthropods','unit-arthropods']
  ]:[
-  ['02','أسس التصنيف','تاريخ التصنيف، مستويات التصنيف، المجالات الثلاثة والممالك الست.','تنظيم تنوع الحياة','unit-classification'],
-  ['03','الفيروسات والبكتيريا','الفيروسات: المادة الوراثية والتركيب. البكتيريا: المكورات والعصيات والحلزونية، ومجموعات بدائيات النوى.','الفيروسات والبكتيريا','unit-viruses'],
-  ['04','مجموعات الطلائعيات','طلائعيات شبيهة بالحيوانات، وأخرى شبيهة بالنباتات، وأخرى شبيهة بالفطريات.','الطلائعيات','unit-protists'],
-  ['05','مجموعات الفطريات','الفطريات الكيتريدية، والاقترانية، والكيسية، والدعامية، والناقصة.','الفطريات','unit-fungi'],
-  ['06','أنماط بناء أجسام الحيوانات','التناظر، والطبقات النسيجية، والتجاويف الجسمية، والمجموعات الرئيسة للافقاريات.','مدخل إلى الحيوانات','unit-animals'],
-  ['07','الديدان والرخويات','المفلطحة: التربلاريا والمثقوبات والديدان الشريطية. الأسطوانية والدوارات. الرخويات: بطنيات القدم وذوات المصراعين ورأسيات القدم. الحلقية: عديدة الأشواك وقليلة الأشواك والعلقيات.','الديدان والرخويات','unit-worms'],
-  ['08','مجموعات المفصليات','القشريات، والعنكبيات، ومئويات الأرجل، وألفيات الأرجل، والحشرات؛ والتحول الكامل وغير الكامل.','المفصليات','unit-arthropods']
+  ['02','أسس التصنيف','أرسطو ولينيوس، والتسمية الثنائية، ومستويات التصنيف من النوع إلى فوق المملكة.','تنظيم تنوع الحياة','unit-classification'],
+  ['02','المجالات الثلاثة والممالك الست','مجالات البكتيريا والبدائيات وحقيقية النوى؛ والممالك الست: البكتيريا والبدائيات والطلائعيات والفطريات والنباتات والحيوانات. الفيروسات غير خلوية ولا تُدرج ضمن الممالك الست.','تنظيم تنوع الحياة','unit-classification'],
+  ['03','الفيروسات','فيروسات DNA وRNA، والغلاف البروتيني، والعائل، والدورتان التحللية والاندماجية، والفيروسات العكسية.','الفيروسات والبكتيريا','unit-viruses'],
+  ['03','البكتيريا','أشكال البكتيريا: كروية، وعصوية، وحلزونية؛ والانشطار الثنائي، والتغذية، والأسواط، والأبواغ الداخلية، والاقتران.','الفيروسات والبكتيريا','unit-viruses'],
+  ['04','الطلائعيات','الأوليات الشبيهة بالحيوانات؛ والطحالب الشبيهة بالنباتات، ومنها الدياتومات والسوطيات الدوارة والطحالب الحمراء والبنية والخضراء؛ والطلائعيات الشبيهة بالفطريات كالعفن الغروي والمائي والبياض الزغبي.','الطلائعيات','unit-protists'],
+  ['05','الفطريات','الفطريات اللزجة المختلطة، والاقترانية، والكيسية، والدعامية، والناقصة؛ والأشنات والفطريات الجذرية.','الفطريات','unit-fungi'],
+  ['06','أنماط بناء أجسام الحيوانات','عديمة التناظر، وشعاعية التناظر، وجانبية التناظر؛ ثنائية وثلاثية الطبقات الجنينية؛ عديمة التجويف وكاذبة التجويف وحقيقية التجويف؛ بدائيات الفم وثانويات الفم.','مدخل إلى الحيوانات','unit-animals'],
+  ['06','الإسفنجيات واللاسعات','الإسفنجيات؛ واللاسعات مثل الهيدرا وقناديل البحر والمرجانيات وشقائق النعمان؛ وشكلا البوليب والميدوزا.','مدخل إلى الحيوانات','unit-animals'],
+  ['07','الديدان المفلطحة','البلاناريا، والمثقوبات، والديدان الشريطية.','الديدان والرخويات','unit-worms'],
+  ['07','الديدان الأسطوانية والدوارات','الديدان الأسطوانية (النيماتودا) والدوارات.','الديدان والرخويات','unit-worms'],
+  ['07','الرخويات','بطنيات القدم، وذوات المصراعين، ورأسيات القدم؛ مثل الحلزونات والمحار والأخطبوطات والحبار.','الديدان والرخويات','unit-worms'],
+  ['07','الديدان الحلقية','ديدان الأرض، والديدان البحرية عديدة الأشواك، والعلق.','الديدان والرخويات','unit-worms'],
+  ['08','المفصليات','القشريات، والعنكبيات، وعديدات الأرجل (ذوات المئة رجل وذوات الألف رجل)، والحشرات؛ والتحول الكامل وغير الكامل.','المفصليات','unit-arthropods']
  ];
  const grid=$('#taxonomyLibraryGrid');if(!grid)return;
- grid.innerHTML=groups.map(g=>`<article class="taxonomy-library-card"><div class="taxonomy-library-number">${g[0]} / FIELD</div><h3>${g[1]}</h3><p>${g[2]}</p><a href="#${g[4]}" class="taxonomy-library-link">${en?'OPEN RELATED CHAPTER':'الانتقال إلى الفصل'} <span>↗</span></a></article>`).join('');
+ grid.innerHTML=groups.map(g=>`<article class="taxonomy-library-card"><div class="taxonomy-library-number">${g[0]} / ${en?'FIELD':'التصنيف'}</div><h3>${g[1]}</h3><p>${g[2]}</p><a href="#${g[4]}" class="taxonomy-library-link">${en?'OPEN RELATED CHAPTER':'الانتقال إلى الفصل'} <span>↗</span></a></article>`).join('');
  $('#classificationLibraryKicker').textContent=en?'BIOLOGY 1 / CLASSIFICATION INDEX':'أحياء 1 / فهرس التصنيفات';
  $('#classificationLibraryTitle').innerHTML=en?'A map of<br><em>classification.</em>':'خريطة<br><em>التصنيفات.</em>';
- $('#classificationLibraryLead').textContent=en?'A dedicated space collecting the classification systems and organism groups covered across the textbook, organized for easier review and comparison.':'مساحة مستقلة تجمع التصنيفات والمجموعات الواردة في موضوعات الكتاب، مرتبة حسب المجال لتسهيل المراجعة والمقارنة.';
+ $('#classificationLibraryLead').textContent=en?'A detailed index of classification systems and organism groups across the course, organized by textbook chapter for review.':'فهرس تفصيلي لأنظمة التصنيف ومجموعات المخلوقات الواردة في دروس المقرر، مرتب حسب فصول الكتاب لتسهيل المراجعة.';
 }
 function renderChapters(){
  const unitsById=Object.fromEntries(UNITS.map(u=>[u.id,u]));
