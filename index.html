@@ -1742,8 +1742,8 @@ function renderClassificationLibrary(){
   }else if(/الدوارات/.test(n)){
    label='ROTIFERA · CROWN OF CILIA';
    art='<path d="M145 85Q180 55 215 85L225 178Q180 215 135 178Z" fill="#b9d6d9" stroke="#638e9a" stroke-width="5"/><path d="M145 85Q110 45 100 72m115 13q35-40 45-13" stroke="#638e9a" stroke-width="5" fill="none"/><circle cx="180" cy="120" r="12" fill="#8a78b0"/>';
-  }else if(/الديدان الحلقية|قليلة الأشواك|عديدة الأشواك|الهيودينا/.test(n)){
-   if(/الهيودينا/.test(n)){label='HIRUDINEA · LEECH';art='<path d="M75 150Q90 65 145 105T225 105T295 130Q260 190 205 160T110 185Z" fill="#9a7180" stroke="#694c62" stroke-width="5"/><path d="M100 146q80-40 170-5" fill="none" stroke="#e7c1ca" stroke-width="4"/><circle cx="80" cy="150" r="12" fill="#694c62"/>';}
+  }else if(/الديدان الحلقية|قليلة الأشواك|عديدة الأشواك|العلقيات/.test(n)){
+   if(/العلقيات/.test(n)){label='HIRUDINEA · LEECH';art='<path d="M75 150Q90 65 145 105T225 105T295 130Q260 190 205 160T110 185Z" fill="#9a7180" stroke="#694c62" stroke-width="5"/><path d="M100 146q80-40 170-5" fill="none" stroke="#e7c1ca" stroke-width="4"/><circle cx="80" cy="150" r="12" fill="#694c62"/>';}
    else{label=/قليلة/.test(n)?'OLIGOCHAETA · EARTHWORM':/عديدة/.test(n)?'POLYCHAETA · BRISTLES':'ANNELIDA · SEGMENTED WORM';art='<path d="M55 140Q90 65 132 125T215 125T305 125" fill="none" stroke="#c98570" stroke-width="34" stroke-linecap="round"/>'+Array.from({length:9},(_,i)=>'<path d="M'+(75+i*26)+' '+(105+(i%2)*8)+'l-7 36" stroke="#8d5a50" stroke-width="3"/>').join('')+( /عديدة/.test(n)?'<g stroke="#8f6558" stroke-width="4"><path d="M115 115l-12-24m40 34-4-29m42 29 8-27m28 29 14-25"/></g>':'');}
   }else if(n==='الرخويات'){
    label='MOLLUSCA · SOFT-BODIED ANIMALS';
